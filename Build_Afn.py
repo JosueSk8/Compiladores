@@ -2,6 +2,7 @@ from Estados import Estado
 from Transicion import Transicion
 from AFN import AFN
 
+#Backend
 #Crear un AFn Basico
 def crear_Afn(simbolo):
     q0 = Estado()
@@ -37,7 +38,6 @@ def union_afn(afn1, afn2):
 
 #Cerradura *
 def cierre_kleene(afn):
-    """Construye el AFN resultante de la operación de cierre de Kleene (a | b)*."""
     nuevo_inicial = Estado()  # Nuevo estado inicial
     nuevo_final = Estado(es_aceptacion=True)  # Nuevo estado de aceptación
 
