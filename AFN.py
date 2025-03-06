@@ -1,17 +1,26 @@
 from graphviz import Digraph
 
 class AFN:
-    contador = 0
+    contador = 1
     def __init__(self, estado_inicial, estado_aceptacion, transiciones):
         self.id = f"AFN {AFN.contador}"
         AFN.contador += 1
         self.estado_inicial = estado_inicial
         self.estado_aceptacion = estado_aceptacion
         self.transiciones = transiciones
+        self.alfabeto = set() # un conjunto para eliminar repiticiones y lo pasamos a lista
+
+
+        for transicion in transiciones:
+            #if transicion.simbolo != 'ε':  # No incluir transiciones epsilon en el alfabeto
+            self.alfabeto.add(transicion.simbolo)
+
+
 
     def __str__(self):
         resultado = f"AFN:\nEstado Inicial: {self.estado_inicial.nombre}\n"
         resultado += f"Estado de Aceptación: {self.estado_aceptacion.nombre}\n"
+        resultado += f"Alfabeto: Σ = {self.alfabeto}\n"
         resultado += "Transiciones:\n" + "\n".join(str(t) for t in self.transiciones)
         return resultado
 

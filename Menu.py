@@ -4,7 +4,7 @@ from os import system
 #Frontend
 AFNS = []
 
-titulo = """
+tituloThomson = """
 ████████╗██╗  ██╗ ██████╗ ███╗   ███╗███████╗ ██████╗ ███╗   ██╗
 ╚══██╔══╝██║  ██║██╔═══██╗████╗ ████║██╔════╝██╔═══██╗████╗  ██║
    ██║   ███████║██║   ██║██╔████╔██║███████╗██║   ██║██╔██╗ ██║
@@ -15,7 +15,9 @@ titulo = """
                                             <Josue_Sk8>
         """
 
-def menu():
+
+
+def menuThomson():
     texto = """
         [1] Crear AFN Basico
         [2] Unir 2 AFN's
@@ -28,7 +30,7 @@ def menu():
     while True:
         system("color 2")
 
-        print(titulo)
+        print(tituloThomson)
         print(texto)
 
         try:
@@ -128,8 +130,9 @@ def menu():
 
                 system("pause")
                 system("cls")
+
             case 7:
-                system("color 8")
+                system("color 7")
                 print("\n\tFin del programa\n")
                 system("pause")
                 system("cls")
@@ -143,7 +146,8 @@ def menu():
 def seleccionarAFN():
 
     while True: #bucle para mandar un indice del afn existentes
-        print("\n\tSeleccione el id del afn\n\n ")
+        system("color 2")
+        print("\n\tSeleccione el id del AFN\n\n ")
         rango = range(len(AFNS))
         for i in rango:
             print(f"\t[{i}] .- {AFNS[i].getID()}")
@@ -157,8 +161,8 @@ def seleccionarAFN():
             system("cls")
             continue
 
-        if indice in rango: #si el indice introducido esta en el rango del afn
-                return AFNS[indice] #entonces devolvemos el afn
+        if indice in rango:#si el indice introducido esta en el rango del afn
+            return AFNS[indice] #entonces devolvemos el afn
         else:
             system("color 4")
             print("\n\tNo existe el AFN\n") # si el indice no existe, volvemos pedir hasta que sea valido
@@ -173,4 +177,4 @@ def verificarLongitud(n):
 
 
 if __name__ == "__main__":#funcion principal
-    menu()
+    menuThomson()
