@@ -2,7 +2,7 @@
 from Build_Afn import *
 from os import system
 #Frontend
-AFNS = []
+AFNS = [] #lista de los AFN's
 
 tituloThomson = """
 ████████╗██╗  ██╗ ██████╗ ███╗   ███╗███████╗ ██████╗ ███╗   ██╗
@@ -15,10 +15,7 @@ tituloThomson = """
                                             <Josue_Sk8>
         """
 
-
-
-def menuThomson():
-    texto = """
+menu_opciones = """
         [1] Crear AFN Basico
         [2] Unir 2 AFN's
         [3] Concatenar 2 AFN´s
@@ -27,11 +24,13 @@ def menuThomson():
         [6] Operador ?
         [7] Salir """
 
+def menuThomson():
+
     while True:
         system("color 2")
 
         print(tituloThomson)
-        print(texto)
+        print(menu_opciones)
 
         try:
             opcion = int(input("\n\n>> "))
@@ -45,94 +44,28 @@ def menuThomson():
 
         match opcion:
             case 1:
-                simbolo = input("Digite el simbolo de transicion: ")
-                afn = crear_Afn(simbolo[0])
-                AFNS.append(afn)
-                afn.generar_diagrama("afn basico")
-                print("Nuevo AFN creado")
-                system("pause")
-                system("cls")
+                try:
+                    crear_AFN_Basico_1()
+                except IndexError:
+                    system("color 4")
+                    print("\n\tNo se permite la entrada de una cadena vacia\n")
+                    system("pause")
+                    system("cls")
+                    continue
             case 2:
-                if verificarLongitud(2): #verificamos que al menos existan 2 AFN´s
-
-                    Afn_b = seleccionarAFN()
-                    Afn_a = seleccionarAFN()
-
-
-                    union_Afn = union_afn(Afn_a, Afn_b)
-                    union_Afn.generar_diagrama()
-                    AFNS.append(union_Afn)
-                    print(union_Afn)
-
-                else:
-                    system("color 4")
-                    print("\n\tNecesitas por lo menos crear 2 AFn´s para concatenar\n")
-
-                system("pause")
-                system("cls")
+                unir_2_AFNS_2()
             case 3:
-                if verificarLongitud(2):
-
-                    Afn_a = seleccionarAFN()
-                    Afn_b = seleccionarAFN()
-
-                    concatenar_Afn = operador_concatenacion(Afn_a, Afn_b)
-                    concatenar_Afn.generar_diagrama()
-                    AFNS.append(concatenar_Afn)
-                    print(concatenar_Afn)
-                else:
-                    system("color 4")
-                    print("\n\tNecesitas por lo menos crear 2 AFn´s para concatenar\n")
-
-                system("pause")
-                system("cls")
+                concatenar_2_AFN_3()
             case 4:
-                if verificarLongitud(1):
-
-                    Afn_a = seleccionarAFN()
-
-                    cerradura_Afn = operador_mas(Afn_a)
-                    cerradura_Afn.generar_diagrama()
-                    AFNS.append(cerradura_Afn)
-                    print(cerradura_Afn)
-                else:
-                    system("color 4")
-                    print("\n\tPrimero debes de crear un AFN\n")
-                system("pause")
-                system("cls")
+                cerradura_mas()
             case 5:
-                if verificarLongitud(1):
+                cerradura_kleen()
 
-                    Afn_a = seleccionarAFN()
-
-                    cerradura_Afn = cierre_kleene(Afn_a)
-                    cerradura_Afn.generar_diagrama()
-                    AFNS.append(cerradura_Afn)
-                    print(cerradura_Afn)
-                else:
-                    system("color 4")
-                    print("\n\tPrimero debes de crear un AFN\n")
-
-                system("pause")
-                system("cls")
             case 6:
-                if verificarLongitud(1):
-
-                    Afn_a = seleccionarAFN()
-
-                    opcional_Afn = operador_integorracion(Afn_a)
-                    opcional_Afn.generar_diagrama()
-                    AFNS.append(opcional_Afn)
-                    print(opcional_Afn)
-                else:
-                    system("color 4")
-                    print("\n\tPrimero debes de crear un AFN\n")
-
-                system("pause")
-                system("cls")
+                operador_pregunta()
 
             case 7:
-                system("color 7")
+                system("color 17")
                 print("\n\tFin del programa\n")
                 system("pause")
                 system("cls")
@@ -142,6 +75,102 @@ def menuThomson():
                 print("\n\tOpcion invalida, vuelva a introducir una opcion\n\n")
                 system("pause")
                 system("cls")
+
+def crear_AFN_Basico_1():
+
+    simbolo = input("Digite el simbolo de transicion: ")
+    afn = crear_Afn(simbolo[0])
+
+    afn = crear_Afn(simbolo[0])
+    AFNS.append(afn)
+    afn.generar_diagrama("afn basico")
+    print("\t\nNuevo AFN creado\n")
+    print(f"\t\nEstado inicial: {afn.estado_inicial}\n")
+    print(f"\t\nEstado final: {afn.estado_aceptacion}\n")
+    print(f"\t\nTransicion: {afn.transiciones}")  # Lista [ ]
+    system("pause")
+    system("cls")
+
+def unir_2_AFNS_2():
+    if verificarLongitud(2):  # verificamos que al menos existan 2 AFN´s
+
+        Afn_b = seleccionarAFN()
+        Afn_a = seleccionarAFN()
+
+        union_Afn = union_afn(Afn_a, Afn_b)
+        union_Afn.generar_diagrama()
+        AFNS.append(union_Afn)
+        print(union_Afn)
+
+    else:
+        system("color 4")
+        print("\n\tNecesitas por lo menos crear 2 AFn´s para concatenar\n")
+
+    system("pause")
+    system("cls")
+
+def concatenar_2_AFN_3():
+    if verificarLongitud(2):
+
+        Afn_a = seleccionarAFN()
+        Afn_b = seleccionarAFN()
+
+        concatenar_Afn = operador_concatenacion(Afn_a, Afn_b)
+        concatenar_Afn.generar_diagrama()
+        AFNS.append(concatenar_Afn)
+        print(concatenar_Afn)
+    else:
+        system("color 4")
+        print("\n\tNecesitas por lo menos crear 2 AFn´s para concatenar\n")
+
+    system("pause")
+    system("cls")
+
+def cerradura_mas():
+    if verificarLongitud(1):
+
+        Afn_a = seleccionarAFN()
+
+        cerradura_Afn = operador_mas(Afn_a)
+        cerradura_Afn.generar_diagrama()
+        AFNS.append(cerradura_Afn)
+        print(cerradura_Afn)
+    else:
+        system("color 4")
+        print("\n\tPrimero debes de crear un AFN\n")
+    system("pause")
+    system("cls")
+
+def cerradura_kleen():
+    if verificarLongitud(1):
+
+        Afn_a = seleccionarAFN()
+
+        cerradura_Afn = cierre_kleene(Afn_a)
+        cerradura_Afn.generar_diagrama()
+        AFNS.append(cerradura_Afn)
+        print(cerradura_Afn)
+    else:
+        system("color 4")
+        print("\n\tPrimero debes de crear un AFN\n")
+    system("pause")
+    system("cls")
+
+def operador_pregunta():
+    if verificarLongitud(1):
+
+        Afn_a = seleccionarAFN()
+
+        opcional_Afn = operador_integorracion(Afn_a)
+        opcional_Afn.generar_diagrama()
+        AFNS.append(opcional_Afn)
+        print(opcional_Afn)
+    else:
+        system("color 4")
+        print("\n\tPrimero debes de crear un AFN\n")
+
+    system("pause")
+    system("cls")
 
 def seleccionarAFN():
 
@@ -168,6 +197,7 @@ def seleccionarAFN():
             print("\n\tNo existe el AFN\n") # si el indice no existe, volvemos pedir hasta que sea valido
             system("pause")
             system("cls")
+
 def verificarLongitud(n):
 
     if len(AFNS) >= n:

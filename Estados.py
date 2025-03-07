@@ -9,5 +9,6 @@ class Estado:
         self.es_aceptacion = es_aceptacion
 
     def __str__(self):
-        return f"Estado: ({self.nombre}, Aceptación: {self.es_aceptacion})"
+        #return f"Estado: ({self.nombre}, Aceptación: {self.es_aceptacion})"
+        return self.nombre
 

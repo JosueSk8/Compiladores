@@ -9,19 +9,19 @@ class AFN:
         self.estado_aceptacion = estado_aceptacion
         self.transiciones = transiciones
         self.alfabeto = set() # un conjunto para eliminar repiticiones y lo pasamos a lista
-
+        self.exprecion_regular = ""
 
         for transicion in transiciones:
             #if transicion.simbolo != 'ε':  # No incluir transiciones epsilon en el alfabeto
             self.alfabeto.add(transicion.simbolo)
 
 
-
     def __str__(self):
         resultado = f"AFN:\nEstado Inicial: {self.estado_inicial.nombre}\n"
         resultado += f"Estado de Aceptación: {self.estado_aceptacion.nombre}\n"
-        resultado += f"Alfabeto: Σ = {self.alfabeto}\n"
-        resultado += "Transiciones:\n" + "\n".join(str(t) for t in self.transiciones)
+        resultado += f"Alfabeto: Σ = {self.alfabeto}\n\n"
+        resultado  += f"Expresion regular : {self.exprecion_regular}\n"
+        resultado += "Transiciones:\n\n" + "\n".join(str(t) for t in self.transiciones)+"\n"
         return resultado
 
     def getID(self):

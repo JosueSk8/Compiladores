@@ -10,4 +10,4 @@ class Transicion:
 
     def __str__(self):
         return f"{self.origen.nombre} --{self.simbolo}--> {self.destino.nombre}"
-
+        #return self.simbolo
