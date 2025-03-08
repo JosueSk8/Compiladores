@@ -1,6 +1,7 @@
 
 import Menu_Thomson as Thomson
 
+#backend
 def prefijos(expresion): #convertir la expresion a una notacion posfija
     precedencia = {'*':3,'+':3,'?':3,'.':2,'|':1}
 
