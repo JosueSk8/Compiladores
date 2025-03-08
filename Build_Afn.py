@@ -10,7 +10,7 @@ def crear_Afn(simbolo):
 
     return AFN(q0, q1,[Transicion(q0,simbolo,q1)])
 
-#Unir 2 afns
+#a|b
 def union_afn(afn1, afn2):
     """Construye el AFN resultante de la unión (a | b)."""
     nuevo_inicial = Estado()  # Nuevo estado inicial
@@ -38,7 +38,7 @@ def union_afn(afn1, afn2):
 
     return AFN(nuevo_inicial, nuevo_final, transiciones)
 
-#Cerradura *
+#a*
 def cierre_kleene(afn):
     nuevo_inicial = Estado()  # Nuevo estado inicial
     nuevo_final = Estado(es_aceptacion=True)  # Nuevo estado de aceptación
@@ -58,7 +58,7 @@ def cierre_kleene(afn):
 
     return AFN(nuevo_inicial, nuevo_final, transiciones)
 
-#Opcional ?
+# a?
 def operador_integorracion(afn):
     """Construye el AFN resultante de la operación de cierre opcional (a? o (a|b)?)."""
     nuevo_inicial = Estado()  # Nuevo estado inicial
@@ -84,7 +84,7 @@ def operador_integorracion(afn):
     # Crear el nuevo AFN con las transiciones agregadas
     return AFN(nuevo_inicial, nuevo_final, transiciones)#op
 
-#Cerradura +
+#a+
 def operador_mas(afn):
     """Construye el AFN resultante de la operación de cierre `e+`."""
     # Crear un nuevo estado inicial
@@ -114,7 +114,7 @@ def operador_mas(afn):
     # Crear el nuevo AFN que representa `e+`
     return AFN(nuevo_inicial, nuevo_final, transiciones)
 
-#Concatenar 2 afns
+# afns ab
 def operador_concatenacion(afn1, afn2):
     """Construye el AFN resultante de la operación de concatenación `e1°e2`."""
     # Crear un nuevo estado inicial

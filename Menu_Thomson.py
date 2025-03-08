@@ -1,6 +1,7 @@
 
 from Build_Afn import *
 from os import system
+from Expresion_regular import *
 #Frontend
 AFNS = [] #lista de los AFN's
 
@@ -22,7 +23,8 @@ menu_opciones = """
         [4] Cerradura + de un AFN
         [5] Cerradura * de un AFN
         [6] Operador ?
-        [7] Salir """
+        [7] Crear AFN Por exprecion Regular
+        [8] Salir """
 
 def menuThomson():
 
@@ -65,7 +67,11 @@ def menuThomson():
                 operador_pregunta()
 
             case 7:
-                system("color 17")
+                crear_AFN_desde_ER()
+
+
+            case 8:
+                system("color 7")
                 print("\n\tFin del programa\n")
                 system("pause")
                 system("cls")
@@ -79,15 +85,17 @@ def menuThomson():
 def crear_AFN_Basico_1():
 
     simbolo = input("Digite el simbolo de transicion: ")
-    afn = crear_Afn(simbolo[0])
 
     afn = crear_Afn(simbolo[0])
+    afn.tipo = "BASICO"
+    afn.operandos = [simbolo[0]]
     AFNS.append(afn)
     afn.generar_diagrama("afn basico")
     print("\t\nNuevo AFN creado\n")
+    print(f"\t\nAlfabeto : {afn.alfabeto}\n")
     print(f"\t\nEstado inicial: {afn.estado_inicial}\n")
     print(f"\t\nEstado final: {afn.estado_aceptacion}\n")
-    print(f"\t\nTransicion: {afn.transiciones}")  # Lista [ ]
+    print(f"\t\nExprecion Regular: {afn.expresion_regular()}")  # Lista [ ]
     system("pause")
     system("cls")
 
@@ -98,6 +106,9 @@ def unir_2_AFNS_2():
         Afn_a = seleccionarAFN()
 
         union_Afn = union_afn(Afn_a, Afn_b)
+        union_Afn.tipo = "UNION"
+        union_Afn.operandos = [Afn_a,Afn_b]
+
         union_Afn.generar_diagrama()
         AFNS.append(union_Afn)
         print(union_Afn)
@@ -116,6 +127,8 @@ def concatenar_2_AFN_3():
         Afn_b = seleccionarAFN()
 
         concatenar_Afn = operador_concatenacion(Afn_a, Afn_b)
+        concatenar_Afn.tipo = "CONCATENACION"
+        concatenar_Afn.operandos = [Afn_a,Afn_b]
         concatenar_Afn.generar_diagrama()
         AFNS.append(concatenar_Afn)
         print(concatenar_Afn)
@@ -132,8 +145,11 @@ def cerradura_mas():
         Afn_a = seleccionarAFN()
 
         cerradura_Afn = operador_mas(Afn_a)
-        cerradura_Afn.generar_diagrama()
+        cerradura_Afn.tipo = "MAS"
+        cerradura_Afn.operandos = [Afn_a]
         AFNS.append(cerradura_Afn)
+
+        cerradura_Afn.generar_diagrama()
         print(cerradura_Afn)
     else:
         system("color 4")
@@ -141,12 +157,14 @@ def cerradura_mas():
     system("pause")
     system("cls")
 
+#no funciona aun
 def cerradura_kleen():
     if verificarLongitud(1):
-
         Afn_a = seleccionarAFN()
 
         cerradura_Afn = cierre_kleene(Afn_a)
+        cerradura_Afn.tipo = "KLEENE"
+        cerradura_Afn.operandos = [Afn_a]
         cerradura_Afn.generar_diagrama()
         AFNS.append(cerradura_Afn)
         print(cerradura_Afn)
@@ -162,6 +180,8 @@ def operador_pregunta():
         Afn_a = seleccionarAFN()
 
         opcional_Afn = operador_integorracion(Afn_a)
+        opcional_Afn.tipo = "OPCIONAL"
+        opcional_Afn.operandos = [Afn_a]
         opcional_Afn.generar_diagrama()
         AFNS.append(opcional_Afn)
         print(opcional_Afn)
@@ -169,6 +189,21 @@ def operador_pregunta():
         system("color 4")
         print("\n\tPrimero debes de crear un AFN\n")
 
+    system("pause")
+    system("cls")
+
+def crear_AFN_desde_ER():
+    exprecion = input("Ingrese la expresión regular: ")
+    afn = construir_AFN(exprecion)
+    afn.generar_diagrama("AFN desde ER")
+    AFNS.append(afn)
+    print("\t\nNuevo AFN creado\n")
+    print(f"\t\nAlfabeto : {afn.alfabeto}\n")
+    print(f"\t\nEstado inicial: {afn.estado_inicial}\n")
+    print(f"\t\nEstado final: {afn.estado_aceptacion}\n")
+    print(f"\t\nExprecion Regular: {afn.expresion_regular()}")  # Lis
+
+    print("\nAFN generado con expresión regular:", afn.expresion_regular())
     system("pause")
     system("cls")
 
