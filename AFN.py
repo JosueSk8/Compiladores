@@ -29,6 +29,50 @@ class AFN:
     def getID(self):
         return self.id
 
+    def procesar_cadena(self, cadena):
+        # Empezamos con el cierre epsilon del estado inicial
+        estados_activados = self.obtener_cierre_epsilon({self.estado_inicial})
+
+        # Procesar la cadena
+        for simbolo in cadena:
+            nuevos_estados = set()
+            # Para cada estado actual, buscamos las transiciones correspondientes
+            for estado in estados_activados:
+                for transicion in self.transiciones:
+                    if transicion.origen == estado and transicion.simbolo == simbolo:
+                        nuevos_estados.add(transicion.destino)
+
+            # Si no hay nuevos estados, la cadena no es aceptada
+            if not nuevos_estados:
+                return False
+
+            # Obtener el cierre epsilon de los nuevos estados
+            estados_activados = self.obtener_cierre_epsilon(nuevos_estados)
+
+        # Verificamos si alguno de los estados alcanzados es un estado de aceptación
+        for estado in estados_activados:
+            if estado.es_aceptacion:
+                return True
+
+        # Si no llegamos a un estado de aceptación, la cadena no es aceptada
+        return False
+
+    def obtener_cierre_epsilon(self, estados):
+        """Dado un conjunto de estados, devuelve su cierre epsilon (todos los estados alcanzables por epsilon)"""
+        cierre = set(estados)  # Empezamos con los estados dados
+
+        pila = list(estados)  # Usamos una pila para expandir el cierre epsilon
+        while pila:
+            estado = pila.pop()
+            # Buscamos transiciones epsilon desde este estado
+            for transicion in self.transiciones:
+                if transicion.origen == estado and transicion.simbolo == 'ε':  # Solo transiciones epsilon
+                    if transicion.destino not in cierre:
+                        cierre.add(transicion.destino)
+                        pila.append(transicion.destino)
+
+        return cierre
+
     #generar la exprecion regular, segun el tipo que le damos
     def expresion_regular(self):
         """Genera la expresión regular del AFN según su tipo de operación"""

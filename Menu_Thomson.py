@@ -24,7 +24,8 @@ menu_opciones = """
         [5] Cerradura * de un AFN
         [6] Operador ?
         [7] Crear AFN Por exprecion Regular
-        [8] Salir """
+        [8] Leer una cadena de una AFN
+        [9] Regresar al menu principal """
 
 def menuThomson():
 
@@ -68,11 +69,11 @@ def menuThomson():
 
             case 7:
                 crear_AFN_desde_ER()
-
-
             case 8:
-                system("color 7")
-                print("\n\tFin del programa\n")
+                leer_cadena_afn()
+            case 9:
+                system("color 4")
+                print("\n\tRegresando al menu principal\n")
                 system("pause")
                 system("cls")
                 break
@@ -207,6 +208,35 @@ def crear_AFN_desde_ER():
     system("pause")
     system("cls")
 
+def leer_cadena_afn():
+    if verificarLongitud(1):
+        afn = seleccionarAFN()
+        cadena = input("Ingrese la cadena: ")
+        alfabeto = list(afn.alfabeto)
+        print(f"Cadena: {cadena}")
+        print(f"Alfabeto: {alfabeto}")
+
+        # Verificar si todos los caracteres de la cadena están en el alfabeto
+        if all(caracter in alfabeto for caracter in cadena):
+            # Si la cadena está formada solo por caracteres del alfabeto, procesamos la cadena
+            if afn.procesar_cadena(cadena):
+                system("color 5")
+                print("\t\nCadena aceptada\n")
+            else:
+                system("color 4")
+                print("\t\nCadena no aceptada\n")
+        else:
+            print("\t\nAlfabeto invalido: la cadena contiene caracteres no permitidos\n")
+
+    else:
+        system("color 4")
+        print("\n\tPrimero debes de crear un AFN\n")
+
+    system("pause")
+    system("cls")
+
+
+
 def seleccionarAFN():
 
     while True: #bucle para mandar un indice del afn existentes
@@ -241,5 +271,3 @@ def verificarLongitud(n):
         return False
 
 
-if __name__ == "__main__":#funcion principal
-    menuThomson()
