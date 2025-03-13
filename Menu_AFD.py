@@ -1,6 +1,7 @@
 
 from os import system
-from Menu_Thomson import Seleccionar, crear_AFN_desde_ER
+from Menu_Thomson import Seleccionar
+from Menu_Thomson import construir_AFN
 from AFD import AFD
 from Menu_Thomson import verificarLongitud
 from Menu_Thomson import AFNS
@@ -43,7 +44,14 @@ def menuAFD():
             continue
         match opcion:
             case 1:
-                CrearAFD_ER()
+                try:
+                    CrearAFD_ER()
+                except:
+                    system("color 4")
+                    print("\t\nExpresion invalida\t\n")
+
+                system("pause")
+                system("cls")
             case 2:
                 convertirAFN_AFD()
             case 3:
@@ -64,9 +72,15 @@ def menuAFD():
                 system("cls")
 
 def CrearAFD_ER():
-    print("\n\tEn Programacion\n\t")
-    system("pause")
-    system("cls")
+    #se crea primer el afn y luego se pasa a afd reciclando las funciones
+    expresion = input("Digite la expresion: ")
+    afn = construir_AFN(expresion)
+    nuevoAFD = AFD(afn)
+    nuevoAFD.imprimir_tabla_transiciones()
+    AFDS.append(nuevoAFD)
+    print(nuevoAFD)
+
+
 
 
 def convertirAFN_AFD():
@@ -74,7 +88,7 @@ def convertirAFN_AFD():
         afn = Seleccionar(AFNS)
         nuevoAFD = AFD(afn)
         nuevoAFD.imprimir_tabla_transiciones()  # Imprimir la tabla de transiciones
-        nuevoAFD.generar_diagrama("mi_afd")
+        #nuevoAFD.generar_diagrama("mi_afd")
         AFDS.append(nuevoAFD)
     else:
         system("color 4")
@@ -87,13 +101,39 @@ def mostrarAFD():
     if verificarLongitud(1, AFDS):
         afd = Seleccionar(AFDS)
         afd.generar_diagrama("mi_afd")
+        print(afd)
     else:
         system("color 4")
         print("\t\nNo existe ningun AFD\n\t")
     system("pause")
     system("cls")
 
+
 def LeerCadenaAFD():
-    print("\n\tEn Programacion\n\t")
+    if verificarLongitud(1, AFDS):
+        afd = Seleccionar(AFDS)
+        cadena = input("Ingrese la cadena: ")
+        alfabeto = list(afd.alfabeto)  # Convertimos el conjunto en lista solo para imprimirlo
+        print(f"Cadena: {cadena}")
+        print(f"Alfabeto: {alfabeto}")
+
+        # Verificar si todos los caracteres de la cadena están en el alfabeto
+        if all(caracter in afd.alfabeto for caracter in cadena):
+            # Si la cadena está formada solo por caracteres del alfabeto, procesamos la cadena
+            if afd.procesar_cadena(cadena):
+                system("color 5")
+                print("\t\nCadena aceptada\n")
+                print(afd)
+            else:
+                system("color 4")
+                print("\t\nCadena no aceptada\n")
+        else:
+            system("color 4")
+            print("\t\nError: La cadena contiene caracteres fuera del alfabeto\n")
+
+    else:
+        system("color 4")
+        print("\n\tPrimero debes crear un AFD\n")
+
     system("pause")
     system("cls")

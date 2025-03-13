@@ -25,7 +25,8 @@ menu_opciones = """
         [6] Operador ?
         [7] Crear AFN Por expresion Regular
         [8] Leer una cadena de una AFN
-        [9] Regresar al menu principal """
+        [9] Mostrar  diagrama del AFN 
+        [0] Regresar al menu principal """
 
 def menuThomson():
 
@@ -78,6 +79,8 @@ def menuThomson():
             case 8:
                 leer_cadena_afn()
             case 9:
+                 mostrarAFN()
+            case 0:
                 system("color 4")
                 print("\n\tRegresando al menu principal\n")
                 system("pause")
@@ -97,7 +100,7 @@ def crear_AFN_Basico_1():
     afn.tipo = "BASICO"
     afn.operandos = [simbolo[0]]
     AFNS.append(afn)
-    afn.generar_diagrama("afn basico")
+    #afn.generar_diagrama("afn basico")
     print("\t\nNuevo AFN creado\n")
     print(f"\t\nAlfabeto : {afn.alfabeto}\n")
     print(f"\t\nEstado inicial: {afn.estado_inicial}\n")
@@ -116,7 +119,7 @@ def unir_2_AFNS_2():
         union_Afn.tipo = "UNION"
         union_Afn.operandos = [Afn_a,Afn_b]
 
-        union_Afn.generar_diagrama()
+        #union_Afn.generar_diagrama()
         AFNS.append(union_Afn)
         print(union_Afn)
 
@@ -136,7 +139,7 @@ def concatenar_2_AFN_3():
         concatenar_Afn = operador_concatenacion(Afn_a, Afn_b)
         concatenar_Afn.tipo = "CONCATENACION"
         concatenar_Afn.operandos = [Afn_a,Afn_b]
-        concatenar_Afn.generar_diagrama()
+        #concatenar_Afn.generar_diagrama()
         AFNS.append(concatenar_Afn)
         print(concatenar_Afn)
     else:
@@ -156,7 +159,7 @@ def cerradura_mas():
         cerradura_Afn.operandos = [Afn_a]
         AFNS.append(cerradura_Afn)
 
-        cerradura_Afn.generar_diagrama()
+       # cerradura_Afn.generar_diagrama()
         print(cerradura_Afn)
     else:
         system("color 4")
@@ -171,7 +174,7 @@ def cerradura_kleen():
         cerradura_Afn = cierre_kleene(Afn_a)
         cerradura_Afn.tipo = "KLEENE"
         cerradura_Afn.operandos = [Afn_a]
-        cerradura_Afn.generar_diagrama()
+        #cerradura_Afn.generar_diagrama()
         AFNS.append(cerradura_Afn)
         print(cerradura_Afn)
     else:
@@ -188,7 +191,7 @@ def operador_pregunta():
         opcional_Afn = operador_integorracion(Afn_a)
         opcional_Afn.tipo = "OPCIONAL"
         opcional_Afn.operandos = [Afn_a]
-        opcional_Afn.generar_diagrama()
+        #opcional_Afn.generar_diagrama()
         AFNS.append(opcional_Afn)
         print(opcional_Afn)
     else:
@@ -199,9 +202,9 @@ def operador_pregunta():
     system("cls")
 
 def crear_AFN_desde_ER():
-    exprecion = input("Ingrese la expresión regular: ")
-    afn = construir_AFN(exprecion)
-    afn.generar_diagrama("AFN desde ER")
+    expresion = input("Ingrese la expresión regular: ")
+    afn = construir_AFN(expresion)
+    #afn.generar_diagrama("AFN desde ER")
     AFNS.append(afn)
     print("\t\nNuevo AFN creado\n")
     print(f"\t\nAlfabeto : {afn.alfabeto}\n")
@@ -241,7 +244,6 @@ def leer_cadena_afn():
     system("pause")
     system("cls")
 
-#reutilizar este codigo
 def Seleccionar(lista):
 
     while True: #bucle para mandar un indice del afn existentes
@@ -275,4 +277,14 @@ def verificarLongitud(n,lista):
     else:
         return False
 
+def mostrarAFN():
+    if verificarLongitud(1,AFNS):
+        afn = Seleccionar(AFNS)
+        afn.generar_diagrama("AFN desde ER")
+        print(afn)
+    else:
+        system("color 4")
+        print("\n\tNo hay AFNS por mostrar\t\n")
 
+    system("pause")
+    system("cls")

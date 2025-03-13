@@ -3,6 +3,7 @@ import itertools
 from Estados import Estado
 from Transicion import Transicion
 
+#imprimir clausuras
 
 class AFD:
     contador = 1
@@ -17,12 +18,25 @@ class AFD:
         self.estados_aceptacion = set()
         self.nombre_generador = self.generar_nombres()  # Generador de nombres de estado
         self.expresion = AFN.expresion_regular()
+        self.alfabeto = {simbolo for simbolo in AFN.alfabeto if simbolo != "ε"}
 
         self.construir_AFD()
 
     def __str__(self):
-        resultado = f"Expresion Regular: {self.expresion}\n"
-        #resultado += f"Alfabeto : Σ = {self.alfabeto}"
+        resultado = f"AFD:\n"
+        resultado += f"Estado Inicial: {self.estado_inicial.nombre}\n"
+
+        # Estados de Aceptación
+        estados_aceptacion_nombres = {estado.nombre for estado in self.estados_AFD.values() if estado.es_aceptacion}
+        resultado += f"Estados de Aceptación: [{', '.join(estados_aceptacion_nombres)}]\n"
+
+        resultado += f"Alfabeto: Σ = {self.alfabeto}\n\n"
+        resultado += f"Expresión Regular: {self.expresion}\n\n"
+
+        # Transiciones
+        resultado += "Transiciones:\n\n"
+        resultado += "\n".join(str(t) for t in self.transiciones_AFD) + "\n"
+
         return resultado
 
     def getID(self):
@@ -116,6 +130,26 @@ class AFD:
         for transicion in self.transiciones_AFD:
             print(f"{transicion.origen.nombre:<10} {transicion.simbolo:<10} {transicion.destino.nombre}")
         print("=" * 40)
+
+    def procesar_cadena(self, cadena):
+        """ Procesa una cadena en el AFD y devuelve True si es aceptada, False en caso contrario """
+        estado_actual = self.estado_inicial  # Iniciar en el estado inicial
+
+        for simbolo in cadena:
+            transicion_valida = None
+
+            # Buscar la transición correspondiente al símbolo
+            for transicion in self.transiciones_AFD:
+                if transicion.origen == estado_actual and transicion.simbolo == simbolo:
+                    transicion_valida = transicion
+                    break
+
+            if transicion_valida:
+                estado_actual = transicion_valida.destino  # Avanzar al siguiente estado
+            else:
+                return False  # No hay transición válida, la cadena es rechazada
+
+        return estado_actual.es_aceptacion  # Devuelve True si terminó en estado de aceptación
 
     def generar_diagrama(self, filename="afd"):
         """ Genera un diagrama visual del AFD """

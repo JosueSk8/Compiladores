@@ -10,14 +10,14 @@ titulo = """
 ██║╚██╔╝██║██╔══╝  ██║╚██╗██║██║   ██║
 ██║ ╚═╝ ██║███████╗██║ ╚████║╚██████╔╝
 ╚═╝     ╚═╝╚══════╝╚═╝  ╚═══╝ ╚═════╝ 
-                                      
+                                     
                             <Josue_Sk8>
           
                              """
 
 menu_opciones = """
     [1] Construir AFN con construcion Thomsom
-    [2] Crear AFD
+    [2] Construir AFD
     [3] Salir
 """
 
