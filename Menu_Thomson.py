@@ -68,7 +68,13 @@ def menuThomson():
                 operador_pregunta()
 
             case 7:
-                crear_AFN_desde_ER()
+                try:
+                    crear_AFN_desde_ER()
+                except IndexError:
+                    system("color 4")
+                    print("\n\tExpresion invalida\n")
+                    system("pause")
+                    system("cls")
             case 8:
                 leer_cadena_afn()
             case 9:
