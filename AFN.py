@@ -8,14 +8,24 @@ class AFN:
         self.estado_inicial = estado_inicial
         self.estado_aceptacion = estado_aceptacion
         self.transiciones = transiciones
-        self.alfabeto = set() # un conjunto para eliminar repiticiones y lo pasamos a lista
+        self.alfabeto = set() # un conjunto para eliminar repiticiones
         self.tipo = tipo
         self.operando = operandos
+        #Guardamos los estados del afn en una lista
+        self.estados =  set() #conjunto de estados
+
+        self.estados.add(estado_inicial)
+        self.estados.add(estado_aceptacion)
+
 
 
         for transicion in transiciones:
             #if transicion.simbolo != 'ε':  # No incluir transiciones epsilon en el alfabeto
             self.alfabeto.add(transicion.simbolo)
+            self.estados.add(transicion.origen)
+            self.estados.add(transicion.destino)
+
+        self.estados = list(self.estados) #convertir el conjunto a una lista
 
 
     def __str__(self):
@@ -25,6 +35,12 @@ class AFN:
         resultado  += f"Expresion regular : {self.expresion_regular()}\n"
         resultado += "Transiciones:\n\n" + "\n".join(str(t) for t in self.transiciones)+"\n"
         return resultado
+
+    def agregar_estado(self, estado): #agregar dinamicamente estados nuevos si el afn creece
+        if estado not in self.estados:
+            self.estados.append(estado)
+    #pendiente programar para agregar las transiciones dinamicas del nuevo afn
+
 
     def getID(self):
         return self.id

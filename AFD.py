@@ -1,0 +1,139 @@
+from graphviz import Digraph
+import itertools
+from Estados import Estado
+from Transicion import Transicion
+
+
+class AFD:
+    contador = 1
+    def __init__(self, AFN):
+        self.id = f"AFD {AFD.contador}"
+        AFD.contador += 1
+        self.AFN = AFN
+        self.estados_AFD = {}  # Clave: conjunto de estados del AFN, Valor: nuevo estado del AFD
+        self.transiciones_AFD = []  # Lista de transiciones en el AFD
+        self.nombres_estados_AFD = {}  # Asignamos nombres únicos (A, B, C...) a los estados del AFD
+        self.estado_inicial = None
+        self.estados_aceptacion = set()
+        self.nombre_generador = self.generar_nombres()  # Generador de nombres de estado
+        self.expresion = AFN.expresion_regular()
+
+        self.construir_AFD()
+
+    def __str__(self):
+        resultado = f"Expresion Regular: {self.expresion}\n"
+        #resultado += f"Alfabeto : Σ = {self.alfabeto}"
+        return resultado
+
+    def getID(self):
+        return self.id
+
+    def construir_AFD(self):
+        """ Algoritmo de subconjuntos para construir el AFD """
+        estados_pendientes = []  # Estados por procesar
+
+        #  Estado inicial del AFD = ε-clausura del estado inicial del AFN
+        estado_inicial_clausura = frozenset(self.epsilon_clausura({self.AFN.estado_inicial}))
+        nuevo_estado = Estado(es_aceptacion=self.verificar_aceptacion(estado_inicial_clausura))
+
+        nombre_estado = next(self.nombre_generador)  # Obtener el primer nombre
+        self.estados_AFD[estado_inicial_clausura] = nuevo_estado
+        self.nombres_estados_AFD[estado_inicial_clausura] = nombre_estado
+        nuevo_estado.nombre = nombre_estado  # Asignar nombre
+
+        self.estado_inicial = nuevo_estado
+        estados_pendientes.append(estado_inicial_clausura)
+
+        #  Procesamos cada conjunto de estados
+        while estados_pendientes:
+            conjunto_actual = estados_pendientes.pop(0)
+            estado_actual = self.estados_AFD[conjunto_actual]
+
+            for simbolo in self.AFN.alfabeto:
+                if simbolo == "ε":
+                    continue  # No procesamos epsilon
+
+                #  Mover y clausura
+                alcanzables = self.mover(conjunto_actual, simbolo)
+                nueva_clausura = frozenset(self.epsilon_clausura(alcanzables))
+
+                if not nueva_clausura:
+                    continue  # No hay transición válida
+
+                #  Si el estado no existe en el AFD, lo creamos
+                if nueva_clausura not in self.estados_AFD:
+                    nuevo_nombre = next(self.nombre_generador)
+                    nuevo_estado = Estado(es_aceptacion=self.verificar_aceptacion(nueva_clausura))
+                    nuevo_estado.nombre = nuevo_nombre  # Asignar nombre
+
+                    self.estados_AFD[nueva_clausura] = nuevo_estado
+                    self.nombres_estados_AFD[nueva_clausura] = nuevo_nombre
+                    estados_pendientes.append(nueva_clausura)
+
+                # Agregar la transición
+                estado_destino = self.estados_AFD[nueva_clausura]
+                self.transiciones_AFD.append(Transicion(estado_actual, simbolo, estado_destino))
+
+    def epsilon_clausura(self, conjunto_estados):
+        """ Devuelve la ε-clausura de un conjunto de estados """
+        clausura = set(conjunto_estados)
+        stack = list(conjunto_estados)
+
+        while stack:
+            estado = stack.pop()
+            for transicion in self.AFN.transiciones:
+                if transicion.origen == estado and transicion.simbolo == "ε":
+                    if transicion.destino not in clausura:
+                        clausura.add(transicion.destino)
+                        stack.append(transicion.destino)
+
+        return clausura
+
+    def mover(self, conjunto_estados, simbolo):
+        """ Devuelve el conjunto de estados alcanzables con un símbolo """
+        resultado = set()
+        for estado in conjunto_estados:
+            for transicion in self.AFN.transiciones:
+                if transicion.origen == estado and transicion.simbolo == simbolo:
+                    resultado.add(transicion.destino)
+        return resultado
+
+    def verificar_aceptacion(self, conjunto_estados):
+        """ Si cualquier estado en el conjunto es de aceptación, todo el conjunto lo es """
+        return any(estado.es_aceptacion for estado in conjunto_estados)
+
+    def generar_nombres(self):
+        """ Generador de nombres A, B, C... Z, AA, AB... """
+        for longitud in range(1, 3):  # Hasta 2 letras
+            for letras in itertools.product("ABCDEFGHIJKLMNOPQRSTUVWXYZ", repeat=longitud):
+                yield "".join(letras)
+
+    def imprimir_tabla_transiciones(self):
+        """ Imprime la tabla de transiciones del AFD """
+        print("\nTabla de Transiciones del AFD:")
+        print(f"{'Estado':<10} {'Símbolo':<10} {'Nuevo Estado'}")
+        print("=" * 40)
+        for transicion in self.transiciones_AFD:
+            print(f"{transicion.origen.nombre:<10} {transicion.simbolo:<10} {transicion.destino.nombre}")
+        print("=" * 40)
+
+    def generar_diagrama(self, filename="afd"):
+        """ Genera un diagrama visual del AFD """
+        dot = Digraph(format="pdf")
+        dot.attr(rankdir="LR")
+
+        # Estado inicial fantasma
+        dot.node("", shape="point")
+        dot.edge("", self.estado_inicial.nombre)
+
+        # Crear nodos para cada estado
+        for conjunto, estado in self.estados_AFD.items():
+            forma = "doublecircle" if estado.es_aceptacion else "circle"
+            dot.node(estado.nombre, shape=forma)
+
+        # Agregar transiciones
+        for transicion in self.transiciones_AFD:
+            dot.edge(transicion.origen.nombre, transicion.destino.nombre, label=transicion.simbolo)
+
+        # Generar el diagrama
+        dot.render(filename, view=True)

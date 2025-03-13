@@ -23,7 +23,7 @@ menu_opciones = """
         [4] Cerradura + de un AFN
         [5] Cerradura * de un AFN
         [6] Operador ?
-        [7] Crear AFN Por exprecion Regular
+        [7] Crear AFN Por expresion Regular
         [8] Leer una cadena de una AFN
         [9] Regresar al menu principal """
 
@@ -101,10 +101,10 @@ def crear_AFN_Basico_1():
     system("cls")
 
 def unir_2_AFNS_2():
-    if verificarLongitud(2):  # verificamos que al menos existan 2 AFN´s
+    if verificarLongitud(2,AFNS):  # verificamos que al menos existan 2 AFN´s
 
-        Afn_b = seleccionarAFN()
-        Afn_a = seleccionarAFN()
+        Afn_b = Seleccionar(AFNS)
+        Afn_a = Seleccionar(AFNS)
 
         union_Afn = union_afn(Afn_a, Afn_b)
         union_Afn.tipo = "UNION"
@@ -122,10 +122,10 @@ def unir_2_AFNS_2():
     system("cls")
 
 def concatenar_2_AFN_3():
-    if verificarLongitud(2):
+    if verificarLongitud(2,AFNS):
 
-        Afn_a = seleccionarAFN()
-        Afn_b = seleccionarAFN()
+        Afn_a = Seleccionar(AFNS)
+        Afn_b = Seleccionar(AFNS)
 
         concatenar_Afn = operador_concatenacion(Afn_a, Afn_b)
         concatenar_Afn.tipo = "CONCATENACION"
@@ -141,9 +141,9 @@ def concatenar_2_AFN_3():
     system("cls")
 
 def cerradura_mas():
-    if verificarLongitud(1):
+    if verificarLongitud(1,AFNS):
 
-        Afn_a = seleccionarAFN()
+        Afn_a = Seleccionar(AFNS)
 
         cerradura_Afn = operador_mas(Afn_a)
         cerradura_Afn.tipo = "MAS"
@@ -158,10 +158,9 @@ def cerradura_mas():
     system("pause")
     system("cls")
 
-#no funciona aun
 def cerradura_kleen():
-    if verificarLongitud(1):
-        Afn_a = seleccionarAFN()
+    if verificarLongitud(1,AFNS):
+        Afn_a = Seleccionar(AFNS)
 
         cerradura_Afn = cierre_kleene(Afn_a)
         cerradura_Afn.tipo = "KLEENE"
@@ -176,9 +175,9 @@ def cerradura_kleen():
     system("cls")
 
 def operador_pregunta():
-    if verificarLongitud(1):
+    if verificarLongitud(1,AFNS):
 
-        Afn_a = seleccionarAFN()
+        Afn_a = Seleccionar(AFNS)
 
         opcional_Afn = operador_integorracion(Afn_a)
         opcional_Afn.tipo = "OPCIONAL"
@@ -209,8 +208,8 @@ def crear_AFN_desde_ER():
     system("cls")
 
 def leer_cadena_afn():
-    if verificarLongitud(1):
-        afn = seleccionarAFN()
+    if verificarLongitud(1,AFNS):
+        afn = Seleccionar(AFNS)
         cadena = input("Ingrese la cadena: ")
         alfabeto = list(afn.alfabeto)
         print(f"Cadena: {cadena}")
@@ -226,6 +225,7 @@ def leer_cadena_afn():
                 system("color 4")
                 print("\t\nCadena no aceptada\n")
         else:
+            system("color 4")
             print("\t\nAlfabeto invalido: la cadena contiene caracteres no permitidos\n")
 
     else:
@@ -235,16 +235,15 @@ def leer_cadena_afn():
     system("pause")
     system("cls")
 
-
-
-def seleccionarAFN():
+#reutilizar este codigo
+def Seleccionar(lista):
 
     while True: #bucle para mandar un indice del afn existentes
         system("color 2")
-        print("\n\tSeleccione el id del AFN\n\n ")
-        rango = range(len(AFNS))
+        print("\n\tSeleccione el id\n\n ")
+        rango = range(len(lista))
         for i in rango:
-            print(f"\t[{i}] .- {AFNS[i].getID()}")
+            print(f"\t[{i}] .- {lista[i].getID()}")
 
         try:
             indice = int(input("\n>> "))
@@ -256,16 +255,16 @@ def seleccionarAFN():
             continue
 
         if indice in rango:#si el indice introducido esta en el rango del afn
-            return AFNS[indice] #entonces devolvemos el afn
+            return lista[indice] #entonces devolvemos el afn
         else:
             system("color 4")
-            print("\n\tNo existe el AFN\n") # si el indice no existe, volvemos pedir hasta que sea valido
+            print("\n\tNo existe el elemento seleccionado\n") # si el indice no existe, volvemos pedir hasta que sea valido
             system("pause")
             system("cls")
 
-def verificarLongitud(n):
+def verificarLongitud(n,lista):
 
-    if len(AFNS) >= n:
+    if len(lista) >= n:
         return True
     else:
         return False
