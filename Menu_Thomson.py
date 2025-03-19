@@ -112,8 +112,8 @@ def crear_AFN_Basico_1():
 def unir_2_AFNS_2():
     if verificarLongitud(2,AFNS):  # verificamos que al menos existan 2 AFN´s
 
-        Afn_b = Seleccionar(AFNS)
-        Afn_a = Seleccionar(AFNS)
+        Afn_b = getAFN(AFNS)
+        Afn_a = getAFN(AFNS)
 
         union_Afn = union_afn(Afn_a, Afn_b)
         union_Afn.tipo = "UNION"
@@ -133,8 +133,8 @@ def unir_2_AFNS_2():
 def concatenar_2_AFN_3():
     if verificarLongitud(2,AFNS):
 
-        Afn_a = Seleccionar(AFNS)
-        Afn_b = Seleccionar(AFNS)
+        Afn_a = getAFN(AFNS)
+        Afn_b = getAFN(AFNS)
 
         concatenar_Afn = operador_concatenacion(Afn_a, Afn_b)
         concatenar_Afn.tipo = "CONCATENACION"
@@ -152,7 +152,7 @@ def concatenar_2_AFN_3():
 def cerradura_mas():
     if verificarLongitud(1,AFNS):
 
-        Afn_a = Seleccionar(AFNS)
+        Afn_a = getAFN(AFNS)
 
         cerradura_Afn = operador_mas(Afn_a)
         cerradura_Afn.tipo = "MAS"
@@ -169,7 +169,7 @@ def cerradura_mas():
 
 def cerradura_kleen():
     if verificarLongitud(1,AFNS):
-        Afn_a = Seleccionar(AFNS)
+        Afn_a = getAFN(AFNS)
 
         cerradura_Afn = cierre_kleene(Afn_a)
         cerradura_Afn.tipo = "KLEENE"
@@ -186,7 +186,7 @@ def cerradura_kleen():
 def operador_pregunta():
     if verificarLongitud(1,AFNS):
 
-        Afn_a = Seleccionar(AFNS)
+        Afn_a = getAFN(AFNS)
 
         opcional_Afn = operador_integorracion(Afn_a)
         opcional_Afn.tipo = "OPCIONAL"
@@ -244,31 +244,42 @@ def leer_cadena_afn():
     system("pause")
     system("cls")
 
-def Seleccionar(lista):
+#reutilizacion de codigo para 2 funciones
+def seleccion_decorador(func):
+    def wrapper(lista):
+        while True:
+            system("color 2")
+            print("\n\tSeleccione el id\n\n ")
+            rango = range(len(lista))
+            for i in rango:
+                print(f"\t[{i}] .- {lista[i].getID()}")
 
-    while True: #bucle para mandar un indice del afn existentes
-        system("color 2")
-        print("\n\tSeleccione el id\n\n ")
-        rango = range(len(lista))
-        for i in rango:
-            print(f"\t[{i}] .- {lista[i].getID()}")
+            try:
+                indice = int(input("\n>> "))
+            except ValueError:
+                system("color 4")
+                print("\n\tError de entrada, digite un valor entero\n")
+                system("pause")
+                system("cls")
+                continue
 
-        try:
-            indice = int(input("\n>> "))
-        except ValueError:
-            system("color 4")
-            print("\n\tError de entrada digite un valor entero\n")
-            system("pause")
-            system("cls")
-            continue
+            if indice in rango:
+                return func(lista, indice)  # Llamamos a la función original pasando el índice
+            else:
+                system("color 4")
+                print("\n\tNo existe el elemento seleccionado\n")
+                system("pause")
+                system("cls")
+    return wrapper
 
-        if indice in rango:#si el indice introducido esta en el rango del afn
-            return lista[indice] #entonces devolvemos el afn
-        else:
-            system("color 4")
-            print("\n\tNo existe el elemento seleccionado\n") # si el indice no existe, volvemos pedir hasta que sea valido
-            system("pause")
-            system("cls")
+@seleccion_decorador
+def Seleccionar(lista, indice):
+    return lista[indice]  # Devuelve el elemento sin eliminarlo
+
+@seleccion_decorador
+def getAFN(lista, indice):
+    return lista.pop(indice)  # Elimina y devuelve el elemento
+
 
 def verificarLongitud(n,lista):
 

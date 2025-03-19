@@ -3,7 +3,6 @@ import itertools
 from Estados import Estado
 from Transicion import Transicion
 
-#imprimir clausuras
 
 class AFD:
     contador = 1
@@ -123,12 +122,25 @@ class AFD:
                 yield "".join(letras)
 
     def imprimir_tabla_transiciones(self):
-        """ Imprime la tabla de transiciones del AFD """
+        """ Imprime la tabla de transiciones del AFD junto con las clausuras ε de los estados del AFN """
+
+        # Imprimir las ε-clausuras de los estados del AFN
+        print("\nε-Clausuras de los estados del AFN:")
+        print("=" * 50)
+        for estado in self.AFN.estados:
+            clausura = self.epsilon_clausura({estado})  # Obtener clausura ε del estado
+            clausura_str = "{" + ", ".join(e.nombre for e in clausura) + "}"
+            print(f"ε-Clausura({estado.nombre}): {clausura_str}")
+        print("=" * 50)
+
+        # Imprimir la tabla de transiciones del AFD
         print("\nTabla de Transiciones del AFD:")
         print(f"{'Estado':<10} {'Símbolo':<10} {'Nuevo Estado'}")
         print("=" * 40)
+
         for transicion in self.transiciones_AFD:
             print(f"{transicion.origen.nombre:<10} {transicion.simbolo:<10} {transicion.destino.nombre}")
+
         print("=" * 40)
 
     def procesar_cadena(self, cadena):
