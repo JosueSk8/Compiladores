@@ -2,9 +2,11 @@ from graphviz import Digraph
 
 class AFN:
     contador = 1
+
     def __init__(self, estado_inicial, estado_aceptacion, transiciones,tipo = None,operandos=None):
         self.id = f"AFN {AFN.contador}"
         AFN.contador += 1
+
         self.estado_inicial = estado_inicial
         self.estado_aceptacion = estado_aceptacion
         self.transiciones = transiciones
@@ -27,19 +29,60 @@ class AFN:
 
         self.estados = list(self.estados) #convertir el conjunto a una lista
 
+        
 
-    def __str__(self):
+    """def __str__(self):
         resultado = f"AFN:\nEstado Inicial: {self.estado_inicial.nombre}\n"
         resultado += f"Estado de Aceptación: {self.estado_aceptacion.nombre}\n"
         resultado += f"Alfabeto: Σ = {self.alfabeto}\n\n"
         resultado  += f"Expresion regular : {self.expresion_regular()}\n"
         resultado += "Transiciones:\n\n" + "\n".join(str(t) for t in self.transiciones)+"\n"
-        return resultado
+        return resultado"""
+    
+    """def __str__(self):
+        resultado = "Estados: "
+        for estado in self.estados:
+            resultado += f"{estado.nombre} "
+        
+        # Verificamos si el estado_aceptacion no es None antes de acceder a él
+        if self.estado_aceptacion is not None:
+            resultado += f"\nEstado de Aceptación: {self.estado_aceptacion.nombre}\n"
+        else:
+            resultado += "\nEstado de Aceptación: No definido\n"
+        
+        # Resto del código de representación...
+        return resultado"""
+    
+    def __str__(self):
+        resultado = "Estados: "
+        for estado in self.estados:
+            resultado += f"{estado.nombre} "
+        
+        # Verificamos si el estado_aceptacion es una lista
+        if isinstance(self.estado_aceptacion, list):
+            if self.estado_aceptacion:
+                resultado += "\nEstados de Aceptación: " + ", ".join([estado.nombre for estado in self.estado_aceptacion]) + "\n"
+            else:
+                resultado += "\nEstados de Aceptación: No definidos\n"
+        elif self.estado_aceptacion is not None:
+            resultado += f"\nEstado de Aceptación: {self.estado_aceptacion.nombre}\n"
+        else:
+            resultado += "\nEstado de Aceptación: No definido\n"
+
+        if self.estado_aceptacion is not None:
+            resultado += f"\nEstado de Aceptación: {self.estado_aceptacion.nombre}\n"
+        else:
+            resultado += "\nEstado de Aceptación: No definido\n"
+        
+        resultado += f"Alfabeto: Σ = {self.alfabeto}\n\n"
+        resultado += f"Expresion regular : {self.expresion_regular()}\n"
+        resultado += "Transiciones:\n\n" + "\n".join(str(t) for t in self.transiciones) + "\n"
+        
+        return resultado 
 
     def agregar_estado(self, estado): #agregar dinamicamente estados nuevos si el afn creece
         if estado not in self.estados:
             self.estados.append(estado)
-    #pendiente programar para agregar las transiciones dinamicas del nuevo afn
 
 
     def getID(self):

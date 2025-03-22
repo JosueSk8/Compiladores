@@ -8,31 +8,37 @@ from Menu_Thomson import AFNS
 
 AFDS = [] #Lista de AFDS
 
-titulo_menu = """
-███╗   ███╗███████╗███╗   ██╗██╗   ██╗     █████╗ ███████╗██████╗ 
-████╗ ████║██╔════╝████╗  ██║██║   ██║    ██╔══██╗██╔════╝██╔══██╗
-██╔████╔██║█████╗  ██╔██╗ ██║██║   ██║    ███████║█████╗  ██║  ██║
-██║╚██╔╝██║██╔══╝  ██║╚██╗██║██║   ██║    ██╔══██║██╔══╝  ██║  ██║
-██║ ╚═╝ ██║███████╗██║ ╚████║╚██████╔╝    ██║  ██║██║     ██████╔╝
-╚═╝     ╚═╝╚══════╝╚═╝  ╚═══╝ ╚═════╝     ╚═╝  ╚═╝╚═╝     ╚═════╝ 
-                                                                
-                                            <Josue_Sk8>
+titulo = """
+
+
+\033[38;5;226m    ███╗   ███╗\033[38;5;196m███████╗ \033[38;5;208m███╗   ██╗██╗   ██╗     █████╗ ███████ ██████╗ 
+\033[38;5;226m    ████╗ ████║\033[38;5;196m██╔════╝ \033[38;5;208m████╗  ██║██║   ██║    ██╔══██╗██╔════╝██╔══██╗
+\033[38;5;226m    ██╔████╔██║\033[38;5;196m█████╗   \033[38;5;208m██╔██╗ ██║██║   ██║    ███████║█████╗  ██║  ██║
+\033[38;5;226m    ██║╚██╔╝██║\033[38;5;196m██╔══╝   \033[38;5;208m██║╚██╗██║██║   ██║    ██╔══██║██╔══╝  ██║  ██║
+\033[38;5;226m    ██║ ╚═╝ ██║\033[38;5;196m███████╗ \033[38;5;208m██║ ╚████║╚██████╔╝    ██║  ██║██║     ██████╔╝
+\033[38;5;226m    ╚═╝     ╚═╝\033[38;5;196m╚══════╝ \033[38;5;208m╚═╝  ╚═══╝ ╚═════╝     ╚═╝  ╚═╝╚═╝     ╚═════╝ 
+                              \033[38;5;226m<Josue_Sk8>
 """
 
+
+
 menu_opciones = """
-    [1] Crear AFD mediante Expresion Regular
-    [2] Convertir AFN a AFD
-    [3] Mostrar AFD
-    [4] Leer cadena Mediante AFD
-    [5] Regresar al menu principal
+\033[97m    [1] Crear AFD mediante Expresión Regular
+\033[97m    [2] Convertir AFN a AFD
+\033[97m    [3] Mostrar AFD
+\033[97m    [4] Leer cadena mediante AFD
+\033[97m    [5] Regresar al menú principal
+\033[0m
 """
+
+
 
 
 def menuAFD():
 
     while True:
         system("color 1")
-        print(titulo_menu)
+        print(titulo)
         print(menu_opciones)
         try:
             opcion = int(input(">> "))
@@ -100,6 +106,7 @@ def convertirAFN_AFD():
 def mostrarAFD():
     if verificarLongitud(1, AFDS):
         afd = Seleccionar(AFDS)
+        print("...Generando Diagrama...")
         afd.generar_diagrama("mi_afd")
         print(afd)
     else:

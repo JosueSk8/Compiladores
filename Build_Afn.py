@@ -7,7 +7,7 @@ from AFN import AFN
 def crear_Afn(simbolo):
     q0 = Estado()
     q1 = Estado(es_aceptacion=True)
-
+    
     return AFN(q0, q1,[Transicion(q0,simbolo,q1)])
 
 #a|b
@@ -145,10 +145,4 @@ def operador_concatenacion(afn1, afn2):
 
     # Crear el nuevo AFN que representa la concatenación de e1°e2
     return AFN(nuevo_inicial, nuevo_final, transiciones)
-
-
-
-
-
-
 

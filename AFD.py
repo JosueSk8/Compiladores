@@ -18,7 +18,6 @@ class AFD:
         self.nombre_generador = self.generar_nombres()  # Generador de nombres de estado
         self.expresion = AFN.expresion_regular()
         self.alfabeto = {simbolo for simbolo in AFN.alfabeto if simbolo != "ε"}
-
         self.construir_AFD()
 
     def __str__(self):
@@ -28,7 +27,6 @@ class AFD:
         # Estados de Aceptación
         estados_aceptacion_nombres = {estado.nombre for estado in self.estados_AFD.values() if estado.es_aceptacion}
         resultado += f"Estados de Aceptación: [{', '.join(estados_aceptacion_nombres)}]\n"
-
         resultado += f"Alfabeto: Σ = {self.alfabeto}\n\n"
         resultado += f"Expresión Regular: {self.expresion}\n\n"
 
