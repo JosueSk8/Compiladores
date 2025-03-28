@@ -30,28 +30,6 @@ class AFN:
         self.estados = list(self.estados) #convertir el conjunto a una lista
 
         
-
-    """def __str__(self):
-        resultado = f"AFN:\nEstado Inicial: {self.estado_inicial.nombre}\n"
-        resultado += f"Estado de Aceptación: {self.estado_aceptacion.nombre}\n"
-        resultado += f"Alfabeto: Σ = {self.alfabeto}\n\n"
-        resultado  += f"Expresion regular : {self.expresion_regular()}\n"
-        resultado += "Transiciones:\n\n" + "\n".join(str(t) for t in self.transiciones)+"\n"
-        return resultado"""
-    
-    """def __str__(self):
-        resultado = "Estados: "
-        for estado in self.estados:
-            resultado += f"{estado.nombre} "
-        
-        # Verificamos si el estado_aceptacion no es None antes de acceder a él
-        if self.estado_aceptacion is not None:
-            resultado += f"\nEstado de Aceptación: {self.estado_aceptacion.nombre}\n"
-        else:
-            resultado += "\nEstado de Aceptación: No definido\n"
-        
-        # Resto del código de representación...
-        return resultado"""
     
     def __str__(self):
         resultado = "Estados: "

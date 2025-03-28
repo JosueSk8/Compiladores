@@ -20,16 +20,16 @@ titulo = f"""
 """
 
 menu_opciones = """
-        [1] Crear AFN Basico
-        [2] Unir 2 AFN's
-        [3] Concatenar 2 AFN´s
-        [4] Cerradura + de un AFN
-        [5] Cerradura * de un AFN
-        [6] Operador ?
-        [7] Crear AFN Por expresion Regular
-        [8] Leer una cadena de una AFN
-        [9] Mostrar  diagrama del AFN 
-        [0] Regresar al menu principal """
+        \033[38;5;208m[\033[97m1\033[38;5;208m] \033[97mCrear AFN Basico
+        \033[38;5;208m[\033[97m2\033[38;5;208m] \033[97mUnir 2 AFN's
+        \033[38;5;208m[\033[97m3\033[38;5;208m] \033[97mConcatenar 2 AFN´s
+        \033[38;5;208m[\033[97m4\033[38;5;208m] \033[97mCerradura + de un AFN
+        \033[38;5;208m[\033[97m5\033[38;5;208m] \033[97mCerradura * de un AFN
+        \033[38;5;208m[\033[97m6\033[38;5;208m] \033[97mOperador ?
+        \033[38;5;208m[\033[97m7\033[38;5;208m] \033[97mCrear AFN Por expresion Regular
+        \033[38;5;208m[\033[97m8\033[38;5;208m] \033[97mLeer una cadena de una AFN
+        \033[38;5;208m[\033[97m9\033[38;5;208m] \033[97mMostrar  diagrama del AFN 
+        \033[38;5;208m[\033[97m0\033[38;5;208m] \033[97mRegresar al menu principal """
 
 def menuThomson():
 
@@ -108,7 +108,7 @@ def crear_AFN_Basico_1():
     print(f"\t\nAlfabeto : {afn.alfabeto}\n")
     print(f"\t\nEstado inicial: {afn.estado_inicial}\n")
     print(f"\t\nEstado final: {afn.estado_aceptacion}\n")
-    print(f"\t\nExprecion Regular: {afn.expresion_regular()}")  # Lista [ ]
+    print(f"\t\nExpresion Regular: {afn.expresion_regular()}")  # Lista [ ]
     system("pause")
     system("cls")
 
@@ -128,7 +128,7 @@ def unir_2_AFNS_2():
 
     else:
         system("color 4")
-        print("\n\tNecesitas por lo menos crear 2 AFn´s para concatenar\n")
+        print("\n\tNecesitas por lo menos crear 2 AFN´s para concatenar\n")
 
     system("pause")
     system("cls")
@@ -295,8 +295,8 @@ def mostrarAFN():
     if verificarLongitud(1,AFNS):
         afn = Seleccionar(AFNS)
         print("\t\n...Generando Diagrama...")
-        afn.generar_diagrama("AFN desde ER")
-        print("\n\tDiagrama generado\n\n")
+        afn.generar_diagrama("AFN")
+        print("\n\tDiagrama generado con exito\n\n")
         print(afn)
     else:
         system("color 4")

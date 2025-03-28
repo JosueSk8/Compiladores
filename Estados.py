@@ -6,6 +6,7 @@ class Estado:
     def __init__(self, es_aceptacion=False):
         self.nombre = f"q{Estado.contador}"  # Nombre único
         Estado.contador += 1
+        self.token = None
         self.es_aceptacion = es_aceptacion
 
     def __str__(self):
@@ -18,3 +19,5 @@ class Estado:
     def __lt__(self, otro):
         return int(self.nombre[1:]) < int(otro.nombre[1:])  # Comparación numérica
 
+    def setToken(self,token):
+        self.token = token

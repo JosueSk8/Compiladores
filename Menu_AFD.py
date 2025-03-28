@@ -23,11 +23,11 @@ titulo = """
 
 
 menu_opciones = """
-\033[97m    [1] Crear AFD mediante Expresión Regular
-\033[97m    [2] Convertir AFN a AFD
-\033[97m    [3] Mostrar AFD
-\033[97m    [4] Leer cadena mediante AFD
-\033[97m    [5] Regresar al menú principal
+    \033[38;5;226m[\033[97m1\033[38;5;226m]\033[97m Crear AFD mediante Expresión Regular
+    \033[38;5;226m[\033[97m2\033[38;5;226m]\033[97m Convertir AFN a AFD
+    \033[38;5;226m[\033[97m3\033[38;5;226m]\033[97m Mostrar AFD
+    \033[38;5;226m[\033[97m4\033[38;5;226m]\033[97m Leer cadena mediante AFD
+    \033[38;5;226m[\033[97m5\033[38;5;226m] \033[97mRegresar al menú principal
 \033[0m
 """
 
