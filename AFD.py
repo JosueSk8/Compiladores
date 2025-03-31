@@ -2,6 +2,7 @@ from graphviz import Digraph
 import itertools
 from Estados import Estado
 from Transicion import Transicion
+import json
 
 
 class AFD:
@@ -19,12 +20,25 @@ class AFD:
         self.expresion = AFN.expresion_regular()
         self.alfabeto = {simbolo for simbolo in AFN.alfabeto if simbolo != "ε"}
         self.construir_AFD()
+        
+
+
+        self.estados = set(self.estados_AFD.values())
+
+    
+    
+
 
     def __str__(self):
         resultado = f"AFD:\n"
-        resultado += f"Estado Inicial: {self.estado_inicial.nombre}\n"
+        
+        # Verificar si hay un estado inicial
+        if self.estado_inicial:
+            resultado += f"Estado Inicial: {self.estado_inicial.nombre}\n"
+        else:
+            resultado += "Estado Inicial: None\n"
 
-        # Estados de Aceptación
+        # Estados de aceptación
         estados_aceptacion_nombres = {estado.nombre for estado in self.estados_AFD.values() if estado.es_aceptacion}
         resultado += f"Estados de Aceptación: [{', '.join(estados_aceptacion_nombres)}]\n"
         resultado += f"Alfabeto: Σ = {self.alfabeto}\n\n"
@@ -35,6 +49,111 @@ class AFD:
         resultado += "\n".join(str(t) for t in self.transiciones_AFD) + "\n"
 
         return resultado
+    
+    
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "estados": [estado.nombre for estado in self.estados_AFD.values()],
+            "alfabeto": list(self.alfabeto),
+            "estado_inicial": self.estado_inicial.nombre if self.estado_inicial else None,
+            "estados_aceptacion": [estado.nombre for estado in self.estados_aceptacion],
+            "transiciones": [
+                {
+                    "origen": trans.origen.nombre,
+                    "simbolo": trans.simbolo,
+                    "destino": trans.destino.nombre
+                }
+                for trans in self.transiciones_AFD
+            ],
+            "expresion": self.expresion
+        }
+
+    
+    @classmethod
+    def from_json(cls, data):
+        afd = cls.__new__(cls)  # Crear instancia sin llamar __init__
+        afd.id = data["id"]
+        afd.alfabeto = set(data["alfabeto"])
+
+        # Crear estados
+        afd.estados_AFD = {nombre: Estado(nombre) for nombre in data["estados"]}
+
+        # Estado inicial
+        afd.estado_inicial = afd.estados_AFD[data["estado_inicial"]]
+
+        # Estados de aceptación
+        afd.estados_aceptacion = {
+            afd.estados_AFD[nombre] for nombre in data["estados_aceptacion"]
+        }
+
+        # Transiciones
+        afd.transiciones_AFD = [
+            Transicion(
+                afd.estados_AFD[t["origen"]],
+                t["simbolo"],
+                afd.estados_AFD[t["destino"]]
+            )
+            for t in data["transiciones"]
+        ]
+
+        # Expresión regular
+        afd.expresion = data["expresion"]
+
+        return afd
+
+
+    def guardar_json(self, filename="afd.json"):
+        """ Guarda el AFD en un archivo JSON """
+        with open(filename, "w", encoding="utf-8") as file:
+            json.dump(self.to_dict(), file, indent=4)
+        print(f"AFD guardado en {filename}")
+
+    @classmethod
+    def cargar_desde_json(cls, filename="afd.json"):
+        """ Carga un AFD desde un archivo JSON """
+        with open(filename, "r", encoding="utf-8") as file:
+            data = json.load(file)
+        return cls.from_json(data)
+
+    def construir_AFD(self):
+        """ Algoritmo de subconjuntos para construir el AFD """
+        estados_pendientes = []
+        estado_inicial_clausura = frozenset(self.epsilon_clausura({self.AFN.estado_inicial}))
+        nuevo_estado = Estado(es_aceptacion=self.verificar_aceptacion(estado_inicial_clausura))
+
+        nombre_estado = next(self.nombre_generador)
+        self.estados_AFD[estado_inicial_clausura] = nuevo_estado
+        self.nombres_estados_AFD[estado_inicial_clausura] = nombre_estado
+        nuevo_estado.nombre = nombre_estado
+
+        self.estado_inicial = nuevo_estado
+        estados_pendientes.append(estado_inicial_clausura)
+
+        while estados_pendientes:
+            conjunto_actual = estados_pendientes.pop(0)
+            estado_actual = self.estados_AFD[conjunto_actual]
+
+            for simbolo in self.alfabeto:
+                alcanzables = self.mover(conjunto_actual, simbolo)
+                nueva_clausura = frozenset(self.epsilon_clausura(alcanzables))
+
+                if not nueva_clausura:
+                    continue
+
+                if nueva_clausura not in self.estados_AFD:
+                    nuevo_nombre = next(self.nombre_generador)
+                    nuevo_estado = Estado(es_aceptacion=self.verificar_aceptacion(nueva_clausura))
+                    nuevo_estado.nombre = nuevo_nombre
+
+                    self.estados_AFD[nueva_clausura] = nuevo_estado
+                    self.nombres_estados_AFD[nueva_clausura] = nuevo_nombre
+                    estados_pendientes.append(nueva_clausura)
+
+                estado_destino = self.estados_AFD[nueva_clausura]
+                self.transiciones_AFD.append(Transicion(estado_actual, simbolo, estado_destino))
+
+
 
     def getID(self):
         return self.id

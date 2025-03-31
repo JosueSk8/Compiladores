@@ -21,3 +21,11 @@ class Estado:
 
     def setToken(self,token):
         self.token = token
+    
+    def to_dict(self):
+        return {
+            "estado": self.nombre,              
+            "es_aceptacion": self.es_aceptacion 
+        }
+
+     

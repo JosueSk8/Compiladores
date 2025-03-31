@@ -5,8 +5,10 @@ from Menu_Thomson import construir_AFN
 from AFD import AFD
 from Menu_Thomson import verificarLongitud
 from Menu_Thomson import AFNS
+from GuardarAFD import*
 
-AFDS = [] #Lista de AFDS
+AFDS = cargar_afds()
+
 
 titulo = """
 
@@ -32,8 +34,6 @@ menu_opciones = """
 """
 
 
-
-
 def menuAFD():
 
     while True:
@@ -52,10 +52,10 @@ def menuAFD():
             case 1:
                 try:
                     CrearAFD_ER()
-                except:
+                except IndexError:
                     system("color 4")
                     print("\t\nExpresion invalida\t\n")
-
+                
                 system("pause")
                 system("cls")
             case 2:
@@ -78,27 +78,28 @@ def menuAFD():
                 system("cls")
 
 def CrearAFD_ER():
-    #se crea primer el afn y luego se pasa a afd reciclando las funciones
-    expresion = input("Digite la expresion: ")
+    # Se crea primero el AFN y luego se pasa a AFD reciclando las funciones
+    expresion = input("Digite la expresión: ")
     afn = construir_AFN(expresion)
     nuevoAFD = AFD(afn)
+    
     nuevoAFD.imprimir_tabla_transiciones()
-    AFDS.append(nuevoAFD)
+    AFDS.append(nuevoAFD)  # Agregar a la lista actual
+    guardar_afns_json(nuevoAFD)  # Guardar solo el nuevo AFD sin sobrescribir
     print(nuevoAFD)
-
-
 
 
 def convertirAFN_AFD():
     if verificarLongitud(1, AFNS):
         afn = Seleccionar(AFNS)
         nuevoAFD = AFD(afn)
-        nuevoAFD.imprimir_tabla_transiciones()  # Imprimir la tabla de transiciones
-        #nuevoAFD.generar_diagrama("mi_afd")
-        AFDS.append(nuevoAFD)
+        
+        nuevoAFD.imprimir_tabla_transiciones()
+        AFDS.append(nuevoAFD)  # Agregar a la lista actual
+        guardar_afns_json(nuevoAFD)  # Guardar solo el nuevo AFD sin sobrescribir
     else:
         system("color 4")
-        print("\t\nNo existe ningun AFN. Primero debes crear uno\n")
+        print("\t\nNo existe ningún AFN. Primero debes crear uno\n")
 
     system("pause")
     system("cls")

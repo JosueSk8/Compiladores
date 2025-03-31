@@ -3,6 +3,7 @@ from Menu_Thomson import menuThomson
 from Menu_AFD import  menuAFD
 from Unir_Automatas import unirAutomatas
 from Menu_Thomson import AFNS
+from GuardarAFD import cargar_afds
 
 
 titulo = """
