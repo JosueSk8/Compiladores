@@ -1,4 +1,4 @@
-from os import system
+from os import (system)
 from Menu_Thomson import menuThomson
 from Menu_AFD import  menuAFD
 from Unir_Automatas import unirAutomatas
@@ -24,7 +24,7 @@ titulo = """
 menu_opciones = """
     \033[38;5;226m[\033[97m1\033[38;5;226m] \033[97mConstruir AFN mediante Thomsom
     \033[38;5;226m[\033[97m2\033[38;5;226m] \033[97mConstruir AFD
-    \033[38;5;226m[\033[97m3\033[38;5;226m] \033[97mUnir Autómatas (AFN's)
+    \033[38;5;226m[\033[97m3\033[38;5;226m] \033[97mUnion de Autómatas para Analizador Lexico
     \033[38;5;226m[\033[97m4\033[38;5;226m] \033[97mSalir
 \033[0m
 """
