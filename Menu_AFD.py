@@ -96,7 +96,7 @@ def convertirAFN_AFD():
         
         nuevoAFD.imprimir_tabla_transiciones()
         AFDS.append(nuevoAFD)  # Agregar a la lista actual
-        guardar_afns_json(nuevoAFD)  # Guardar solo el nuevo AFD sin sobrescribir
+        guardar_afns_json([nuevoAFD])  # Guardar solo el nuevo AFD sin sobrescribir
     else:
         system("color 4")
         print("\t\nNo existe ningún AFN. Primero debes crear uno\n")

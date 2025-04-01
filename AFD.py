@@ -5,9 +5,10 @@ from Transicion import Transicion
 import json
 
 
+
 class AFD:
     contador = 1
-    def __init__(self, AFN):
+    def __init__(self, AFN =None):
         self.id = f"AFD {AFD.contador}"
         AFD.contador += 1
         self.AFN = AFN
@@ -20,7 +21,8 @@ class AFD:
         self.expresion = AFN.expresion_regular()
         self.alfabeto = {simbolo for simbolo in AFN.alfabeto if simbolo != "ε"}
         self.construir_AFD()
-        
+        self.cargado_desde_json = AFN is None  # True si es desde JSON, False si es desde un AFN
+
 
 
         self.estados = set(self.estados_AFD.values())
@@ -72,8 +74,8 @@ class AFD:
     
     @classmethod
     def from_json(cls, data):
-        afd = cls.__new__(cls)  # Crear una instancia vacía sin llamar __init__
-    
+        afd = cls.__new__(cls)  # Crear instancia vacía
+
         # Inicializar atributos manualmente
         afd.id = data["id"]
         afd.alfabeto = set(data["alfabeto"])
@@ -83,32 +85,33 @@ class AFD:
         afd.estados_AFD = {}
         afd.nombres_estados_AFD = {}
         afd.nombre_generador = afd.generar_nombres()
-    
+        afd.cargado_desde_json = True  # Indicar que viene de JSON
+
+        afd.estados_aceptacion = set()
+
         # Crear estados
         nombre_a_estado = {}
         for nombre in data["estados"]:
             es_aceptacion = nombre in data["estados_aceptacion"]
             estado = Estado(es_aceptacion, nombre=nombre)
+
             afd.estados.add(estado)
             nombre_a_estado[nombre] = estado
-    
+
             if es_aceptacion:
-                # Agregar a la lista de estados de aceptación
                 afd.estados_aceptacion.add(estado)
-    
+
         # Crear transiciones
         for transicion in data["transiciones"]:
             origen = nombre_a_estado[transicion["origen"]]
             destino = nombre_a_estado[transicion["destino"]]
             simbolo = transicion["simbolo"]
             afd.transiciones_AFD.append(Transicion(origen, simbolo, destino))
-    
-        # Establecer el estado inicial
+
         afd.estado_inicial = nombre_a_estado[data["estado_inicial"]]
-    
+
         return afd
-    
-    
+
 
     def guardar_json(self, filename="afd.json"):
         """ Guarda el AFD en un archivo JSON """
@@ -287,8 +290,8 @@ class AFD:
 
         return estado_actual.es_aceptacion  # Devuelve True si terminó en estado de aceptación
 
-    def generar_diagrama(self, filename="afd"):
-        """ Genera un diagrama visual del AFD """
+    
+    def generar_diagrama_1(self, filename="afd"): #primera vez al iniciar el programa
         dot = Digraph(format="pdf")
         dot.attr(rankdir="LR")
 
@@ -307,3 +310,31 @@ class AFD:
 
         # Generar el diagrama
         dot.render(filename, view=True)
+
+        
+    def generar_diagrama_2(self, filename="afd"): #despues de reiniciar el programa
+        dot = Digraph(format="pdf")
+        dot.attr(rankdir="LR")
+    
+        # Estado inicial fantasma
+        dot.node("", shape="point")
+        dot.edge("", self.estado_inicial.nombre)
+    
+        # Crear nodos para cada estado
+        for estado in self.estados:
+            forma = "doublecircle" if estado in self.estados_aceptacion else "circle"
+            dot.node(estado.nombre, shape=forma)
+    
+        # Agregar transiciones
+        for transicion in self.transiciones_AFD:
+            dot.edge(transicion.origen.nombre, transicion.destino.nombre, label=transicion.simbolo)
+    
+        # Generar el diagrama
+        dot.render(filename, view=True)
+
+    def generar_diagrama(self, filename="afd"):
+        """ Genera el diagrama correcto según el origen del AFD """
+        if self.cargado_desde_json:
+            self.generar_diagrama_2(filename)
+        else:
+            self.generar_diagrama_1(filename)
