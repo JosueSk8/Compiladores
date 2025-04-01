@@ -85,7 +85,7 @@ def CrearAFD_ER():
     
     nuevoAFD.imprimir_tabla_transiciones()
     AFDS.append(nuevoAFD)  # Agregar a la lista actual
-    guardar_afns_json(nuevoAFD)  # Guardar solo el nuevo AFD sin sobrescribir
+    guardar_afns_json([nuevoAFD])  # Guardar solo el nuevo AFD sin sobrescribir
     print(nuevoAFD)
 
 

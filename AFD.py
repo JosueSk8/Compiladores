@@ -54,9 +54,9 @@ class AFD:
     def to_dict(self):
         return {
             "id": self.id,
-            "estados": [estado.nombre for estado in self.estados_AFD.values()],
+            "estados": [estado.nombre for estado in self.estados],
             "alfabeto": list(self.alfabeto),
-            "estado_inicial": self.estado_inicial.nombre if self.estado_inicial else None,
+            "estado_inicial": self.estado_inicial.nombre,
             "estados_aceptacion": [estado.nombre for estado in self.estados_aceptacion],
             "transiciones": [
                 {
@@ -72,36 +72,43 @@ class AFD:
     
     @classmethod
     def from_json(cls, data):
-        afd = cls.__new__(cls)  # Crear instancia sin llamar __init__
+        afd = cls.__new__(cls)  # Crear una instancia vacía sin llamar __init__
+    
+        # Inicializar atributos manualmente
         afd.id = data["id"]
         afd.alfabeto = set(data["alfabeto"])
-
-        # Crear estados
-        afd.estados_AFD = {nombre: Estado(nombre) for nombre in data["estados"]}
-
-        # Estado inicial
-        afd.estado_inicial = afd.estados_AFD[data["estado_inicial"]]
-
-        # Estados de aceptación
-        afd.estados_aceptacion = {
-            afd.estados_AFD[nombre] for nombre in data["estados_aceptacion"]
-        }
-
-        # Transiciones
-        afd.transiciones_AFD = [
-            Transicion(
-                afd.estados_AFD[t["origen"]],
-                t["simbolo"],
-                afd.estados_AFD[t["destino"]]
-            )
-            for t in data["transiciones"]
-        ]
-
-        # Expresión regular
         afd.expresion = data["expresion"]
-
+        afd.estados = set()
+        afd.transiciones_AFD = []
+        afd.estados_AFD = {}
+        afd.nombres_estados_AFD = {}
+        afd.nombre_generador = afd.generar_nombres()
+    
+        # Crear estados
+        nombre_a_estado = {}
+        for nombre in data["estados"]:
+            es_aceptacion = nombre in data["estados_aceptacion"]
+            estado = Estado(es_aceptacion, nombre=nombre)
+            afd.estados.add(estado)
+            nombre_a_estado[nombre] = estado
+    
+            if es_aceptacion:
+                # Agregar a la lista de estados de aceptación
+                afd.estados_aceptacion.add(estado)
+    
+        # Crear transiciones
+        for transicion in data["transiciones"]:
+            origen = nombre_a_estado[transicion["origen"]]
+            destino = nombre_a_estado[transicion["destino"]]
+            simbolo = transicion["simbolo"]
+            afd.transiciones_AFD.append(Transicion(origen, simbolo, destino))
+    
+        # Establecer el estado inicial
+        afd.estado_inicial = nombre_a_estado[data["estado_inicial"]]
+    
         return afd
-
+    
+    
 
     def guardar_json(self, filename="afd.json"):
         """ Guarda el AFD en un archivo JSON """

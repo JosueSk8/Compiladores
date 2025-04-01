@@ -3,8 +3,8 @@ import os
 from Transicion import Transicion
 from AFD import AFD
 
-def guardar_afns_json(nuevo_afd, filename="afds.json"):
-    """Guarda un AFD en un archivo JSON, sin sobrescribir los anteriores."""
+"""def guardar_afns_json(nuevo_afd, filename="afds.json"):
+    Guarda un AFD en un archivo JSON, sin sobrescribir los anteriores.
     
     # Verificar si el archivo existe
     if os.path.exists(filename):
@@ -24,7 +24,38 @@ def guardar_afns_json(nuevo_afd, filename="afds.json"):
     with open(filename, "w", encoding="utf-8") as file:
         json.dump(afds, file, indent=4, ensure_ascii=False)
 
-    print(f"\n AFD guardado correctamente en {filename}")
+    print(f"\n AFD guardado correctamente en {filename}")"""
+
+
+def guardar_afns_json(afds, archivo="afds.json"):
+    datos = []
+    for afd in afds:
+        transiciones = [
+            {
+                "origen": trans.origen.nombre,
+                "simbolo": trans.simbolo,
+                "destino": trans.destino.nombre
+            }
+            for trans in afd.transiciones_AFD
+        ]
+
+        # Convertir objetos Estado a nombres
+        estados_aceptacion = [estado.nombre for estado in afd.estados if estado.es_aceptacion]
+
+        datos.append({
+            "id": afd.id,
+            "estados": [estado.nombre for estado in afd.estados],
+            "alfabeto": list(afd.alfabeto),
+            "estado_inicial": afd.estado_inicial.nombre,
+            "estados_aceptacion": estados_aceptacion,  # Guardar los nombres correctamente
+            "transiciones": transiciones,
+            "expresion": afd.expresion
+        })
+
+    # Guardar el JSON
+    with open(archivo, "w") as f:
+        json.dump(datos, f, indent=4)
+    print(f"AFD guardado correctamente en {archivo}")
 
 
 def cargar_afds():
