@@ -27,22 +27,19 @@ class AFD:
 
         self.estados = set(self.estados_AFD.values())
 
-    
-    
-
-
     def __str__(self):
         resultado = f"AFD:\n"
-        
+
         # Verificar si hay un estado inicial
         if self.estado_inicial:
             resultado += f"Estado Inicial: {self.estado_inicial.nombre}\n"
         else:
             resultado += "Estado Inicial: None\n"
 
-        # Estados de aceptación
-        estados_aceptacion_nombres = {estado.nombre for estado in self.estados_AFD.values() if estado.es_aceptacion}
+        # Estados de aceptación (corregido)
+        estados_aceptacion_nombres = {estado.nombre for estado in self.estados if estado.es_aceptacion}
         resultado += f"Estados de Aceptación: [{', '.join(estados_aceptacion_nombres)}]\n"
+
         resultado += f"Alfabeto: Σ = {self.alfabeto}\n\n"
         resultado += f"Expresión Regular: {self.expresion}\n\n"
 
@@ -51,8 +48,7 @@ class AFD:
         resultado += "\n".join(str(t) for t in self.transiciones_AFD) + "\n"
 
         return resultado
-    
-    
+
     def to_dict(self):
         return {
             "id": self.id,
@@ -71,7 +67,6 @@ class AFD:
             "expresion": self.expresion
         }
 
-    
     @classmethod
     def from_json(cls, data):
         afd = cls.__new__(cls)  # Crear instancia vacía
@@ -111,7 +106,6 @@ class AFD:
         afd.estado_inicial = nombre_a_estado[data["estado_inicial"]]
 
         return afd
-
 
     def guardar_json(self, filename="afd.json"):
         """ Guarda el AFD en un archivo JSON """
@@ -162,8 +156,6 @@ class AFD:
 
                 estado_destino = self.estados_AFD[nueva_clausura]
                 self.transiciones_AFD.append(Transicion(estado_actual, simbolo, estado_destino))
-
-
 
     def getID(self):
         return self.id
@@ -328,7 +320,7 @@ class AFD:
         # Agregar transiciones
         for transicion in self.transiciones_AFD:
             dot.edge(transicion.origen.nombre, transicion.destino.nombre, label=transicion.simbolo)
-    
+
         # Generar el diagrama
         dot.render(filename, view=True)
 
