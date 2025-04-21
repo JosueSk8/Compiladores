@@ -28,22 +28,26 @@ def guardar_afns_json(nuevos_afds, archivo=ARCHIVO_JSON):
             for trans in afd.transiciones_AFD
         ]
 
+        estados = [
+            {"nombre": estado.nombre, "token": estado.getToken()} for estado in afd.estados
+        ]
         estados_aceptacion = [estado.nombre for estado in afd.estados if estado.es_aceptacion]
 
         datos.append({
             "id": afd.id,
-            "estados": [estado.nombre for estado in afd.estados],
+            "estados": estados,
             "alfabeto": list(afd.alfabeto),
             "estado_inicial": afd.estado_inicial.nombre,
             "estados_aceptacion": estados_aceptacion,
             "transiciones": transiciones,
-            "expresion": afd.expresion
+            "expresion": afd.expresion,
+
         })
 
     # Guardar todos los AFDs (nuevos + existentes)
     with open(archivo, "w", encoding="utf-8") as f:
         json.dump(datos, f, indent=4)
-    
+
     print(f"{len(nuevos_afds)} AFD(s) guardado(s) correctamente en {archivo}")
 
 

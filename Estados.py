@@ -29,6 +29,9 @@ class Estado:
 
     def setToken(self,token):
         self.token = token
+
+    def getToken(self):
+        return self.token
     
     def to_dict(self):
         return {

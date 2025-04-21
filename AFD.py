@@ -24,7 +24,6 @@ class AFD:
         self.cargado_desde_json = AFN is None  # True si es desde JSON, False si es desde un AFN
 
 
-
         self.estados = set(self.estados_AFD.values())
 
     def __str__(self):
@@ -32,7 +31,7 @@ class AFD:
 
         # Verificar si hay un estado inicial
         if self.estado_inicial:
-            resultado += f"Estado Inicial: {self.estado_inicial.nombre}\n"
+            resultado += f"Estado Inicial: {self.estado_inicial.nombre} (Token: {self.estado_inicial.getToken()})\n"
         else:
             resultado += "Estado Inicial: None\n"
 
@@ -52,7 +51,9 @@ class AFD:
     def to_dict(self):
         return {
             "id": self.id,
-            "estados": [estado.nombre for estado in self.estados],
+            "estados": [
+                {"nombre": estado.nombre, "token": estado.getToken()} for estado in self.estados
+            ],
             "alfabeto": list(self.alfabeto),
             "estado_inicial": self.estado_inicial.nombre,
             "estados_aceptacion": [estado.nombre for estado in self.estados_aceptacion],
@@ -84,17 +85,28 @@ class AFD:
 
         afd.estados_aceptacion = set()
 
+
+
         # Crear estados
         nombre_a_estado = {}
-        for nombre in data["estados"]:
-            es_aceptacion = nombre in data["estados_aceptacion"]
-            estado = Estado(es_aceptacion, nombre=nombre)
+        for estado_data in data["estados"]:
 
-            afd.estados.add(estado)
-            nombre_a_estado[nombre] = estado
+            # Verificar si `estado_data` es un diccionario
+            if isinstance(estado_data, dict):
+                nombre = estado_data["nombre"]
+                token = estado_data["token"]  # Obtener el token del estado
+                es_aceptacion = nombre in data["estados_aceptacion"]
+                estado = Estado(es_aceptacion, nombre=nombre)
+                estado.setToken(token)  # Asignar el token al estado
 
-            if es_aceptacion:
-                afd.estados_aceptacion.add(estado)
+                afd.estados.add(estado)
+                nombre_a_estado[nombre] = estado
+
+                if es_aceptacion:
+                    afd.estados_aceptacion.add(estado)
+            else:
+                print("Error: Estado no es un diccionario. Datos incorrectos.")
+                return None
 
         # Crear transiciones
         for transicion in data["transiciones"]:
@@ -134,6 +146,11 @@ class AFD:
         self.estado_inicial = nuevo_estado
         estados_pendientes.append(estado_inicial_clausura)
 
+        # Obtener el token de los estados de aceptación si lo tienen
+        if nuevo_estado.es_aceptacion:
+            nuevo_estado_token = nuevo_estado.getToken()  # Obtener token del estado
+            print(f"Token del estado {nuevo_estado.nombre}: {nuevo_estado_token}")
+
         while estados_pendientes:
             conjunto_actual = estados_pendientes.pop(0)
             estado_actual = self.estados_AFD[conjunto_actual]
@@ -149,6 +166,11 @@ class AFD:
                     nuevo_nombre = next(self.nombre_generador)
                     nuevo_estado = Estado(es_aceptacion=self.verificar_aceptacion(nueva_clausura))
                     nuevo_estado.nombre = nuevo_nombre
+
+                    # Obtener el token de los nuevos estados de aceptación si lo tienen
+                    if nuevo_estado.es_aceptacion:
+                        nuevo_estado_token = nuevo_estado.getToken()  # Obtener token del estado
+                        print(f"Token del estado {nuevo_estado.nombre}: {nuevo_estado_token}")
 
                     self.estados_AFD[nueva_clausura] = nuevo_estado
                     self.nombres_estados_AFD[nueva_clausura] = nuevo_nombre
@@ -166,9 +188,13 @@ class AFD:
 
         #  Estado inicial del AFD = ε-clausura del estado inicial del AFN
         estado_inicial_clausura = frozenset(self.epsilon_clausura({self.AFN.estado_inicial}))
+
+        # Crear nuevo estado
         nuevo_estado = Estado(es_aceptacion=self.verificar_aceptacion(estado_inicial_clausura))
 
-        nombre_estado = next(self.nombre_generador)  # Obtener el primer nombre
+        # Asignar el token al nuevo estado
+        nuevo_estado.setToken(self.obtener_token_conjunto(estado_inicial_clausura))  # Asignar token
+        nombre_estado = next(self.nombre_generador)  # Obtener el primer nombre A B C D E .....
         self.estados_AFD[estado_inicial_clausura] = nuevo_estado
         self.nombres_estados_AFD[estado_inicial_clausura] = nombre_estado
         nuevo_estado.nombre = nombre_estado  # Asignar nombre
@@ -176,7 +202,7 @@ class AFD:
         self.estado_inicial = nuevo_estado
         estados_pendientes.append(estado_inicial_clausura)
 
-        #  Procesamos cada conjunto de estados
+        # Procesamos cada conjunto de estados
         while estados_pendientes:
             conjunto_actual = estados_pendientes.pop(0)
             estado_actual = self.estados_AFD[conjunto_actual]
@@ -192,10 +218,13 @@ class AFD:
                 if not nueva_clausura:
                     continue  # No hay transición válida
 
-                #  Si el estado no existe en el AFD, lo creamos
+                # Si el estado no existe en el AFD, lo creamos
                 if nueva_clausura not in self.estados_AFD:
                     nuevo_nombre = next(self.nombre_generador)
                     nuevo_estado = Estado(es_aceptacion=self.verificar_aceptacion(nueva_clausura))
+
+                    # Asignar token al nuevo estado
+                    nuevo_estado.setToken(self.obtener_token_conjunto(nueva_clausura))
                     nuevo_estado.nombre = nuevo_nombre  # Asignar nombre
 
                     self.estados_AFD[nueva_clausura] = nuevo_estado
@@ -205,6 +234,13 @@ class AFD:
                 # Agregar la transición
                 estado_destino = self.estados_AFD[nueva_clausura]
                 self.transiciones_AFD.append(Transicion(estado_actual, simbolo, estado_destino))
+
+    def obtener_token_conjunto(self, conjunto_estados):
+        """Retorna el token del conjunto si hay algún estado de aceptación con token válido."""
+        for estado in conjunto_estados:
+            if estado.es_aceptacion and estado.getToken() != -1:
+                return estado.getToken()
+        return -1
 
     def epsilon_clausura(self, conjunto_estados):
         """ Devuelve la ε-clausura de un conjunto de estados """
