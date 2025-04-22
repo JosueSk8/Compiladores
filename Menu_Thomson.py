@@ -1,7 +1,6 @@
 from Build_Afn import *
 from os import system
 from Expresion_regular import *
-import tkinter as tk
 
 
 #Frontend

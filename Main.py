@@ -3,7 +3,7 @@ from Menu_Thomson import menuThomson
 from Menu_AFD import  menuAFD
 from Unir_Automatas import unirAutomatas
 from Menu_Thomson import AFNS
-from GuardarAFD import cargar_afds
+from AnalizadorLexico import AnalizarLexicamente
 
 
 titulo = """
@@ -26,7 +26,8 @@ menu_opciones = """
     \033[38;5;226m[\033[97m1\033[38;5;226m] \033[97mConstruir AFN mediante Thomsom
     \033[38;5;226m[\033[97m2\033[38;5;226m] \033[97mConstruir AFD
     \033[38;5;226m[\033[97m3\033[38;5;226m] \033[97mUnion de Autómatas para Analizador Lexico
-    \033[38;5;226m[\033[97m4\033[38;5;226m] \033[97mSalir
+    \033[38;5;226m[\033[97m4\033[38;5;226m] \033[97mAnalizador Lexico
+    \033[38;5;226m[\033[97m5\033[38;5;226m] \033[97mSalir
 \033[0m
 """
 
@@ -65,8 +66,18 @@ def menuPrincipal():
                     print("\t\nDiagrama generado con exito\n")
                     system("pause")
                     system("cls")
-
             case 4:
+                try:
+                    AnalizarLexicamente()
+                    system("pause")
+                    system("cls")
+                except TypeError:
+                    system("color 4")
+                    print("\n\tError este AFD no se puede analizar ya que no tiene tokens\n\t")
+                    system("pause")
+                    system("cls")
+
+            case 5:
                 system("color 7")
                 print("\n\tFin del programa\n")
                 system("pause")
