@@ -85,8 +85,6 @@ def AnalizarLexicamente():
     else:
         system("color 4")
         print("\n\tNo existe ningun AFD por el momento")
-        system("pause")
-        system("cls")
 
 
 
