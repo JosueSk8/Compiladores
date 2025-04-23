@@ -106,7 +106,8 @@ def AnalizarLexicamente():
     if verificarLongitud(1, AFDS):
         miAFD = Seleccionar(AFDS)
 
-        while True:
+        continuar = True
+        while continuar:
             system("color E")
             
             print(f"\n\t{pregunta}\n")
@@ -126,21 +127,23 @@ def AnalizarLexicamente():
                     cadena = input("Ingrese la cadena:\n>> ")
                     system("cls")
                     analizarCadena(miAFD,cadena)
-                    break
 
                 case 2:
                     cadena_real = input("\nEscriba la cadena real:\n>> ")
                     system("cls")
 
                     cadena_simb = generar_cadena_simbólica(cadena_real, miAFD)
-                    analizarCadena(miAFD,cadena_simb)
+                    analizarCadenaConOriginal(miAFD, cadena_real, cadena_simb)
 
-                    break
+
+
                 case _:
                     system("color 4")
                     print("\n\tOpcion invalida, vuelva a introducir una opcion\n\n")
                     system("pause")
                     system("cls")
+
+            continuar = repetir()
     
     else :
         system("color 4")
@@ -191,6 +194,26 @@ def analizarCadena(AFD, cadena):
         print(f"{color}| {lex_real:<20} | {lex.token:<10} | {f'{inicio}-{fin}':<10} |{reset}")
 
 
+def analizarCadenaConOriginal(AFD, cadena_real, cadena_simb):
+    analizador = AnalizadorLexico(AFD)
+    lexemas = analizador.procesarCadena(cadena_simb)
+
+    # Mapa de colores basado en la simbólica, pero aplicado a la real
+    mapa_colores, colores_usados = generar_mapa_colores(cadena_simb, lexemas)
+
+    print("Cadena σ: ", end="")
+    for i, caracter in enumerate(cadena_real):
+        print(f"{mapa_colores[i]}{caracter}{reset}", end="")
+    print()
+
+    print(Lexema.encabezado())
+    for idx, lex in enumerate(lexemas):
+        inicio = lex.posicion
+        fin = inicio + len(lex.lexema) - 1
+        lex_real = cadena_real[inicio: fin + 1]
+        color = colores_usados[idx]
+        print(f"{color}| {lex_real:<20} | {lex.token:<10} | {f'{inicio}-{fin}':<10} |{reset}")
+
 def generar_mapa_colores(cadena, lexemas):
     mapa = [''] * len(cadena)
     colores_usados = []
@@ -209,3 +232,17 @@ def generar_mapa_colores(cadena, lexemas):
 
     return mapa, colores_usados
 
+
+def repetir():
+    dic = {"yes":1,"no":0}
+    pregunta = "\t\n\n\033[38;5;196m¿\033[97mDeseas analizar otra cadena\033[38;5;196m? \033[97myes / no\n\n>>"
+
+    while True:
+        respueta = input(pregunta).strip().lower()
+        if respueta in dic:
+            return dic[respueta]
+        else:
+            system("color 4")
+            print("\nError, escribe 'yes'o 'no'")
+            system("pause")
+            system("cls")
