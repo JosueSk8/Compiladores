@@ -4,6 +4,9 @@ from Menu_AFD import AFDS
 from Menu_Thomson import Seleccionar
 from os import system
 
+
+
+
 class Lexema:
     def __init__(self, lexema, token, posicion):
         self.lexema = lexema
@@ -70,23 +73,97 @@ class AnalizadorLexico:
         return lexemas
 
 
+texto = """
+
+    \033[38;5;226m[\033[97m1\033[38;5;226m] \033[97mUsar cadena simbolica (ej. DDD.D+LDLL)
+    \033[38;5;226m[\033[97m2\033[38;5;226m] \033[97mUsar cadena real (ej. 123.4+Hola)
+"""
+pregunta = "\033[38;5;196m¿\033[97mCómo deseas ingresar la cadena\033[38;5;196m?"
+
 def AnalizarLexicamente():
-    if verificarLongitud(1,AFDS):
+    if verificarLongitud(1, AFDS):
         miAFD = Seleccionar(AFDS)
-        cadena = input("Escriba la cadena al analizar:\n\n>>")
 
-        analizador = AnalizadorLexico(miAFD)
-        lexemas = analizador.procesarCadena(cadena)
+        while True:
+            system("color E")
+            
+            print(f"\n\t{pregunta}\n")
+            print(f"{texto}")
+    
+            try:
+            
+                opcion = int(input(">> "))
+            except ValueError:
+                system("color 4")
+                print("Error de entrada, digite un numero entero")
+                system("pause")
+                system("cls")
+                continue
+            match opcion:
+                case 1:
+                    cadena = input("Ingrese la cadena:\n>> ")
+                    system("cls")
 
-        print(Lexema.encabezado())
-        for lexema in lexemas:
-            print(lexema)
+                    analizador = AnalizadorLexico(miAFD)
+                    lexemas = analizador.procesarCadena(cadena)
 
-    else:
+                    print(f"Cadena σ: {cadena}")
+                    print(Lexema.encabezado())
+                    for lex in lexemas:
+                        inicio = lex.posicion
+                        fin = inicio + len(lex.lexema) - 1
+                        print(f"| {lex.lexema:<20} | {lex.token:<10} | {f'{inicio}-{fin}':<10} |")
+
+                    break
+                case 2:
+                    cadena_real = input("\nEscriba la cadena real:\n>> ")
+                    system("cls")
+
+                    cadena_simb = generar_cadena_simbólica(cadena_real, miAFD)
+    
+                    analizador = AnalizadorLexico(miAFD)
+                    lexemas_simbolicos = analizador.procesarCadena(cadena_simb)
+
+
+                    print(f"Cadena σ:  {cadena_real}")
+                    print(Lexema.encabezado())
+                    for lex in lexemas_simbolicos:
+                        inicio = lex.posicion
+                        fin = lex.posicion + len(lex.lexema) - 1
+                        lex_real = cadena_real[inicio: fin + 1]
+                        print(f"| {lex_real:<20} | {lex.token:<10} | {f'{inicio}-{fin}':<10} |")
+                    break
+                case _:
+                    system("color 4")
+                    print("\n\tOpcion invalida, vuelva a introducir una opcion\n\n")
+                    system("pause")
+                    system("cls")
+    
+    else :
         system("color 4")
-        print("\n\tNo existe ningun AFD por el momento")
-        system("pause")
-        system("cls")
+        print("\n\tNo existe ningún AFD por el momento")
+
+
+def generar_cadena_simbólica(cadena, AFD):
+    resultado = ""
+    simbolos = list(AFD.alfabeto)  # evita duplicados
+
+    for caracter in cadena:
+        if caracter.isdigit() and 'D' in simbolos:
+            resultado += 'D'
+        elif caracter.isalpha() and 'L' in simbolos:
+            resultado += 'L'
+        elif caracter == ' ' and 'S' in simbolos:
+            resultado += 'S'
+        elif caracter == '\t' and 'T' in simbolos:
+            resultado += 'T'
+        elif caracter in simbolos:
+            resultado += caracter
+        else:
+            resultado += caracter
+
+    return resultado
+
 
 
 

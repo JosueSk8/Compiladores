@@ -2,7 +2,6 @@
 from os import system
 from Menu_Thomson import Seleccionar
 from Menu_Thomson import construir_AFN
-from AFD import AFD
 from Menu_Thomson import verificarLongitud
 from Menu_Thomson import AFNS
 from GuardarAFD import*
@@ -82,7 +81,7 @@ def CrearAFD_ER():
     expresion = input("Digite la expresión: ")
     afn = construir_AFN(expresion)
     nuevoAFD = AFD(afn)
-    
+
     nuevoAFD.imprimir_tabla_transiciones()
     AFDS.append(nuevoAFD)  # Agregar a la lista actual
     guardar_afns_json([nuevoAFD])  # Guardar solo el nuevo AFD sin sobrescribir
@@ -93,7 +92,7 @@ def convertirAFN_AFD():
     if verificarLongitud(1, AFNS):
         afn = Seleccionar(AFNS)
         nuevoAFD = AFD(afn)
-        
+
         nuevoAFD.imprimir_tabla_transiciones()
         AFDS.append(nuevoAFD)  # Agregar a la lista actual
         guardar_afns_json([nuevoAFD])  # Guardar solo el nuevo AFD sin sobrescribir
@@ -145,3 +144,6 @@ def LeerCadenaAFD():
 
     system("pause")
     system("cls")
+
+
+

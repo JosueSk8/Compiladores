@@ -35,9 +35,15 @@ class AFD:
         else:
             resultado += "Estado Inicial: None\n"
 
-        # Estados de aceptación (corregido)
-        estados_aceptacion_nombres = {estado.nombre for estado in self.estados if estado.es_aceptacion}
-        resultado += f"Estados de Aceptación: [{', '.join(estados_aceptacion_nombres)}]\n"
+        # Estados de aceptación con token
+        estados_aceptacion = [
+            f"{estado.nombre} (Token: {estado.getToken()})"
+            for estado in self.estados if estado.es_aceptacion
+        ]
+        resultado += f"Estados de Aceptación:\n"
+        for estado in self.estados:
+            if estado.es_aceptacion:
+                resultado += f"{estado.nombre} (Token: {estado.getToken()})\n"
 
         resultado += f"Alfabeto: Σ = {self.alfabeto}\n\n"
         resultado += f"Expresión Regular: {self.expresion}\n\n"
