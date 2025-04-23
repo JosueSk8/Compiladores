@@ -4,7 +4,30 @@ from Menu_AFD import AFDS
 from Menu_Thomson import Seleccionar
 from os import system
 
+colores = [
+    "\033[91m",  # Rojo
+    "\033[92m",  # Verde
+    "\033[93m",  # Amarillo
+    "\033[94m",  # Azul
+    "\033[95m",  # Magenta
+    "\033[96m",  # Cian
+    "\033[97m",  # Blanco brillante
+    "\033[90m",  # Gris
+    "\033[38;5;208m",  # Naranja
+    "\033[38;5;226m",  # Amarillo neón
+    "\033[38;5;51m",   # Azul celeste
+    "\033[38;5;202m",  # Naranja oscuro
+    "\033[38;5;118m",  # Verde fosforescente
+    "\033[38;5;201m",  # Rosa fuerte
+    "\033[38;5;39m",   # Azul eléctrico
+    "\033[38;5;160m",  # Rojo fuego
+    "\033[38;5;127m",  # Magenta claro
+    "\033[38;5;33m",   # Azul petróleo
+    "\033[38;5;82m",   # Verde menta
+    "\033[38;5;225m"   # Lavanda
+]
 
+reset = "\033[0m"
 
 
 class Lexema:
@@ -74,7 +97,6 @@ class AnalizadorLexico:
 
 
 texto = """
-
     \033[38;5;226m[\033[97m1\033[38;5;226m] \033[97mUsar cadena simbolica (ej. DDD.D+LDLL)
     \033[38;5;226m[\033[97m2\033[38;5;226m] \033[97mUsar cadena real (ej. 123.4+Hola)
 """
@@ -103,35 +125,16 @@ def AnalizarLexicamente():
                 case 1:
                     cadena = input("Ingrese la cadena:\n>> ")
                     system("cls")
-
-                    analizador = AnalizadorLexico(miAFD)
-                    lexemas = analizador.procesarCadena(cadena)
-
-                    print(f"Cadena σ: {cadena}")
-                    print(Lexema.encabezado())
-                    for lex in lexemas:
-                        inicio = lex.posicion
-                        fin = inicio + len(lex.lexema) - 1
-                        print(f"| {lex.lexema:<20} | {lex.token:<10} | {f'{inicio}-{fin}':<10} |")
-
+                    analizarCadena(miAFD,cadena)
                     break
+
                 case 2:
                     cadena_real = input("\nEscriba la cadena real:\n>> ")
                     system("cls")
 
                     cadena_simb = generar_cadena_simbólica(cadena_real, miAFD)
-    
-                    analizador = AnalizadorLexico(miAFD)
-                    lexemas_simbolicos = analizador.procesarCadena(cadena_simb)
+                    analizarCadena(miAFD,cadena_simb)
 
-
-                    print(f"Cadena σ:  {cadena_real}")
-                    print(Lexema.encabezado())
-                    for lex in lexemas_simbolicos:
-                        inicio = lex.posicion
-                        fin = lex.posicion + len(lex.lexema) - 1
-                        lex_real = cadena_real[inicio: fin + 1]
-                        print(f"| {lex_real:<20} | {lex.token:<10} | {f'{inicio}-{fin}':<10} |")
                     break
                 case _:
                     system("color 4")
@@ -165,6 +168,44 @@ def generar_cadena_simbólica(cadena, AFD):
     return resultado
 
 
+def analizarCadena(AFD, cadena):
+    analizador = AnalizadorLexico(AFD)
+    lexemas = analizador.procesarCadena(cadena)
+
+    # Generar mapa de colores para lexemas y errores
+    mapa_colores, colores_usados = generar_mapa_colores(cadena, lexemas)
+
+    # Mostrar cadena con colores
+    print(f"Cadena σ: ", end="")
+    for i, caracter in enumerate(cadena):
+        print(f"{mapa_colores[i]}{caracter}{reset}", end="")
+    print()
+
+    # Mostrar tabla con lexemas válidos (sin errores)
+    print(Lexema.encabezado())
+    for idx, lex in enumerate(lexemas):
+        inicio = lex.posicion
+        fin = inicio + len(lex.lexema) - 1
+        lex_real = cadena[inicio: fin + 1]
+        color = colores_usados[idx]
+        print(f"{color}| {lex_real:<20} | {lex.token:<10} | {f'{inicio}-{fin}':<10} |{reset}")
 
 
+def generar_mapa_colores(cadena, lexemas):
+    mapa = [''] * len(cadena)
+    colores_usados = []
+
+    for idx, lex in enumerate(lexemas):
+        color = colores[idx % len(colores)]
+        colores_usados.append(color)
+        inicio = lex.posicion
+        fin = inicio + len(lex.lexema)
+        for i in range(inicio, fin):
+            mapa[i] = color
+
+    for i in range(len(mapa)):
+        if mapa[i] == '':
+            mapa[i] = "\033[41m\033[97m"  # Fondo rojo, texto blanco
+
+    return mapa, colores_usados
 
