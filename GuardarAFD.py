@@ -1,9 +1,8 @@
 import json
 import os
-from Transicion import Transicion
 from AFD import AFD
 
-ARCHIVO_JSON = "afds.json"
+ARCHIVO_JSON = "AFDS.json"
 
 
 def guardar_afns_json(nuevos_afds, archivo=ARCHIVO_JSON):

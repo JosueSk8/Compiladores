@@ -4,8 +4,7 @@ from Menu_Thomson import getAFN
 from Menu_Thomson import AFNS
 from Estados import Estado
 from Transicion import Transicion
-from AFN import * 
-from Tokens import generarTokens
+from AFN import *
 from Tokens import asignarTokens
 from os import system
 

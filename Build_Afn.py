@@ -27,11 +27,7 @@ def union_afn(afn1, afn2):
     #Mantener las transiciones de ambos AFNs
     transiciones.extend(afn1.transiciones)
     transiciones.extend(afn2.transiciones)
-
-    #Transiciones epsilon (ε) de los estados de aceptación al nuevo final
-    #transiciones.append(Transicion(afn1.estado_aceptacion, 'ε', nuevo_final))
-    #transiciones.append(Transicion(afn2.estado_aceptacion, 'ε', nuevo_final))
-
+ 
     # Desactivar los estados de aceptación antiguos
     afn1.estado_aceptacion.es_aceptacion = False
     afn2.estado_aceptacion.es_aceptacion = False

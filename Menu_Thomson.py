@@ -76,11 +76,14 @@ def menuThomson():
             case 7:
                 try:
                     crear_AFN_desde_ER()
-                except IndexError:
+
+
+                except ValueError:
                     system("color 4")
                     print("\n\tExpresion invalida\n")
                     system("pause")
                     system("cls")
+
             case 8:
                 leer_cadena_afn()
             case 9:

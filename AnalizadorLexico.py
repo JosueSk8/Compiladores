@@ -95,6 +95,13 @@ class AnalizadorLexico:
 
         return lexemas
 
+    def yylex(self):
+        if self.indice_actual < len(self.lexemas):
+            lexema = self.lexemas[self.indice_actual]
+            self.indice_actual += 1
+            return lexema
+        else:
+            return None  # Fin de entrada
 
 texto = """
     \033[38;5;226m[\033[97m1\033[38;5;226m] \033[97mUsar cadena simbolica (ej. DDD.D+LDLL)

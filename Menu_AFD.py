@@ -51,7 +51,7 @@ def menuAFD():
             case 1:
                 try:
                     CrearAFD_ER()
-                except IndexError:
+                except ValueError:
                     system("color 4")
                     print("\t\nExpresion invalida\t\n")
                 
