@@ -50,7 +50,7 @@ def guardar_afns_json(nuevos_afds, archivo=ARCHIVO_JSON):
     print(f"{len(nuevos_afds)} AFD(s) guardado(s) correctamente en {archivo}")
 
 
-def cargar_afds(archivo=ARCHIVO_JSON):
+def cargar_afds(archivo):
     """
     Carga múltiples AFDs desde un archivo JSON.
     """

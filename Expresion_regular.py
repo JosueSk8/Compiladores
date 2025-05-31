@@ -1,7 +1,5 @@
 import Menu_Thomson as Thomson
 
-"""Crear un analizador lexico ya con los tokens asociados desce automatas ya definido e
-en el  sistema y con la el metodo yylex regresar esos tokens"""
 
 # Diccionario para tokenizar los símbolos
 token_map = {

@@ -6,7 +6,7 @@ from Menu_Thomson import verificarLongitud
 from Menu_Thomson import AFNS
 from GuardarAFD import*
 
-AFDS = cargar_afds()
+AFDS = cargar_afds("AFDS.json")
 
 
 titulo = """

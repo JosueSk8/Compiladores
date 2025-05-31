@@ -2,6 +2,7 @@
 from Menu_Thomson import verificarLongitud
 from Menu_AFD import AFDS
 from Menu_Thomson import Seleccionar
+
 from os import system
 
 colores = [
@@ -53,7 +54,7 @@ class AnalizadorLexico:
     def __init__(self, afd):
         self.afd = afd
 
-    def procesarCadena(self, cadena):
+    def yylex(self, cadena):
         i = 0
         lexemas = []
         longitud = len(cadena)
@@ -95,13 +96,7 @@ class AnalizadorLexico:
 
         return lexemas
 
-    def yylex(self):
-        if self.indice_actual < len(self.lexemas):
-            lexema = self.lexemas[self.indice_actual]
-            self.indice_actual += 1
-            return lexema
-        else:
-            return None  # Fin de entrada
+
 
 texto = """
     \033[38;5;226m[\033[97m1\033[38;5;226m] \033[97mUsar cadena simbolica (ej. DDD.D+LDLL)
@@ -180,7 +175,7 @@ def generar_cadena_simbólica(cadena, AFD):
 
 def analizarCadena(AFD, cadena):
     analizador = AnalizadorLexico(AFD)
-    lexemas = analizador.procesarCadena(cadena)
+    lexemas = analizador.yylex(cadena)
 
     # Generar mapa de colores para lexemas y errores
     mapa_colores, colores_usados = generar_mapa_colores(cadena, lexemas)
@@ -203,7 +198,7 @@ def analizarCadena(AFD, cadena):
 
 def analizarCadenaConOriginal(AFD, cadena_real, cadena_simb):
     analizador = AnalizadorLexico(AFD)
-    lexemas = analizador.procesarCadena(cadena_simb)
+    lexemas = analizador.yylex(cadena_simb)
 
     # Mapa de colores basado en la simbólica, pero aplicado a la real
     mapa_colores, colores_usados = generar_mapa_colores(cadena_simb, lexemas)
@@ -220,6 +215,53 @@ def analizarCadenaConOriginal(AFD, cadena_real, cadena_simb):
         lex_real = cadena_real[inicio: fin + 1]
         color = colores_usados[idx]
         print(f"{color}| {lex_real:<20} | {lex.token:<10} | {f'{inicio}-{fin}':<10} |{reset}")
+
+
+def lexemas(AFD, cadena_real, cadena_simb, mostrar=True):
+    analizador = AnalizadorLexico(AFD)
+    lexema = analizador.yylex(cadena_simb)
+
+    # Mapa de colores basado en la simbólica, pero aplicado a la real
+    mapa_colores, colores_usados = generar_mapa_colores(cadena_simb, lexema)
+
+    if mostrar:
+        print("Cadena σ: ", end="")
+        for i, caracter in enumerate(cadena_real):
+            print(f"{mapa_colores[i]}{caracter}{reset}", end="")
+        print()
+
+        print(Lexema.encabezado())
+        for idx, lex in enumerate(lexema):
+            inicio = lex.posicion
+            fin = inicio + len(lex.lexema) - 1
+            lex_real = cadena_real[inicio: fin + 1]
+            color = colores_usados[idx]
+            print(f"{color}| {lex_real:<20} | {lex.token:<10} | {f'{inicio}-{fin}':<10} |{reset}")
+
+    return lexema
+
+
+def lexemas_directo(AFD, cadena_real, mostrar=True):
+    analizador = AnalizadorLexico(AFD)
+    lexemas = analizador.yylex(cadena_real)  # usamos la cadena original directamente
+
+    if mostrar:
+        print("Cadena σ: ", end="")
+        posicion = 0
+        for lex in lexemas:
+            inicio = lex.posicion
+            fin = inicio + len(lex.lexema) - 1
+            print(f"\033[96m{cadena_real[inicio:fin+1]}\033[0m", end="")  # color cian
+        print()
+
+        print(Lexema.encabezado())
+        for lex in lexemas:
+            inicio = lex.posicion
+            fin = inicio + len(lex.lexema) - 1
+            print(f"\033[93m| {lex.lexema:<20} | {lex.token:<10} | {f'{inicio}-{fin}':<10} |\033[0m")
+
+    return lexemas
+
 
 def generar_mapa_colores(cadena, lexemas):
     mapa = [''] * len(cadena)

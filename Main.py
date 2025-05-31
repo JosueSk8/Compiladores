@@ -4,6 +4,7 @@ from Menu_AFD import  menuAFD
 from Unir_Automatas import unirAutomatas
 from Menu_Thomson import AFNS
 from AnalizadorLexico import AnalizarLexicamente
+from MenuAnalisisSintatico import menuSintatico
 
 
 titulo = """
@@ -79,10 +80,8 @@ def menuPrincipal():
                     system("cls")
 
             case 5:
-                system("color 2")
-                print("\n\t\tAnalizador Sintatico en proceso\n\t")
-                system("pause")
                 system("cls")
+                menuSintatico()
 
             case 6:
                 system("color 7")
