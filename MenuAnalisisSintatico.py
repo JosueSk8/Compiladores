@@ -69,4 +69,3 @@ def calculadora():
 
     else:
         print("NO hay AFNS")
-calculadora()

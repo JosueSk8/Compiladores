@@ -32,10 +32,11 @@ reset = "\033[0m"
 
 
 class Lexema:
-    def __init__(self, lexema, token, posicion):
+    def __init__(self, lexema, token, posicion, valor=None):
         self.lexema = lexema
         self.token = token
         self.posicion = posicion
+        self.valor = valor if valor is not None else lexema  # por defecto, valor = lexema
 
     def __str__(self):
         return f"| {self.lexema:<20} | {self.token:<10} | {self.posicion:<10} |"
@@ -47,6 +48,7 @@ class Lexema:
             f"| {'Lexema':<20} | {'Token':<10} | {'Posición':<10} |\n"
             f"{'-'*50}"
         )
+
 
 
 class AnalizadorLexico:
@@ -216,10 +218,15 @@ def analizarCadenaConOriginal(AFD, cadena_real, cadena_simb):
         color = colores_usados[idx]
         print(f"{color}| {lex_real:<20} | {lex.token:<10} | {f'{inicio}-{fin}':<10} |{reset}")
 
-
 def lexemas(AFD, cadena_real, cadena_simb, mostrar=True):
     analizador = AnalizadorLexico(AFD)
     lexema = analizador.yylex(cadena_simb)
+
+    # Para cada token, reemplazar lexema simbólico por el lexema real
+    for lex in lexema:
+        inicio = lex.posicion
+        fin = inicio + len(lex.lexema) - 1
+        lex.lexema = cadena_real[inicio:fin+1]  # Aquí actualizamos el lexema al valor original
 
     # Mapa de colores basado en la simbólica, pero aplicado a la real
     mapa_colores, colores_usados = generar_mapa_colores(cadena_simb, lexema)
@@ -234,11 +241,11 @@ def lexemas(AFD, cadena_real, cadena_simb, mostrar=True):
         for idx, lex in enumerate(lexema):
             inicio = lex.posicion
             fin = inicio + len(lex.lexema) - 1
-            lex_real = cadena_real[inicio: fin + 1]
             color = colores_usados[idx]
-            print(f"{color}| {lex_real:<20} | {lex.token:<10} | {f'{inicio}-{fin}':<10} |{reset}")
+            print(f"{color}| {lex.lexema:<20} | {lex.token:<10} | {f'{inicio}-{fin}':<10} |{reset}")
 
     return lexema
+
 
 
 def lexemas_directo(AFD, cadena_real, mostrar=True):

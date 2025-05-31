@@ -136,7 +136,10 @@ class DescensoAritmeticasPostfija:
                 return {'ok': True, 's': e['s']}
             return {'ok': False}
         elif self.token_actual.token == 70:  # num
-            valor = self.token_actual.lexema
+            valor = self.token_actual.valor
+            if valor is None:
+                print(f"Error: token num sin valor en posición {self.token_actual.posicion}")
+                return {'ok': False}
             self.avanzar()
             return {'ok': True, 's': valor + ' '}
         return {'ok': False}
@@ -177,24 +180,69 @@ def evaluar_postfija(postfija):
     return pila[0] if pila else None
 
 
-cadena = "(22+3.232)/4" #cadena original
-cadenaSimbolica = generar_cadena_simbólica(cadena, afd) # DD..DD+D/DD
+def convertir_postfija_simbolica_a_real(postfija_simbolica, tokens):
+    partes = postfija_simbolica.split()
+    resultado = []
+
+    numeros = [t.lexema for t in tokens if t.token == 70]
+    print("Números reales extraídos:", numeros)  # Debug
+
+    indice_numero = 0
+
+    for parte in partes:
+        # Si el token está formado solo por 'D' y '.' (ejemplo: "D", "DD", "D.D")
+        if all(c == 'D' or c == '.' for c in parte):
+            if indice_numero < len(numeros):
+                resultado.append(numeros[indice_numero])
+                indice_numero += 1
+            else:
+                print("⚠️ Advertencia: más tokens simbólicos que números reales")
+                resultado.append(parte)
+        else:
+            resultado.append(parte)
+
+    return " ".join(resultado)
+
+
+
+
+cadena = "(3932-293+39992)/7392"
+cadenaSimbolica = generar_cadena_simbólica(cadena, afd)
 tokens = lexemas(afd, cadena, cadenaSimbolica)
 
-
-
-parser = DescensoAritmeticas(tokens)
-
+parser = DescensoAritmeticasPostfija(tokens)
+postfija_simbolica = parser.analizar()  # Por ejemplo: "D D + D /"
 
 
 
-if parser.analizar():
-    print("Cadena válida ✅")
-else:
-    print("Cadena inválida ❌")
+print("Postfija simbólica:", postfija_simbolica)
+print("Tokens:")
+for t in tokens:
+    print(f"  Lexema: {t.lexema}, Token: {t.token}")
+
+postfija_real = convertir_postfija_simbolica_a_real(postfija_simbolica, tokens)
+print("Postfija real:", postfija_real)
+
+resultado = evaluar_postfija(postfija_real)
+print("Resultado:", resultado)
+
+
+
+
+
+
 """
-if resultado_postfijo is not None:
+cadena = "(2+3)/4"
+cadenaSimbolica = generar_cadena_simbólica(cadena, afd)
+tokens = lexemas(afd, cadena, cadenaSimbolica)
+
+parser = DescensoAritmeticasPostfija(tokens)
+postfija = parser.analizar() #me devuelve D D + D / y nececito el valor real de mi cadnea 2 3 + 4 /
+
+if postfija is not None:
     print("Cadena válida ✅")
-    print("Notación postfija:", resultado_postfijo)
+    print("Notación postfija:", postfija)
+    resultado = evaluar_postfija(postfija)
+    print("Resultado:", resultado)
 else:
     print("Cadena inválida ❌")"""
