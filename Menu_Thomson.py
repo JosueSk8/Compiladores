@@ -1,10 +1,14 @@
+
 from Build_Afn import *
-from os import system
 from Expresion_regular import *
+from AnalizadorLexico import *
+from DesensoRecursivo import *
+from utilidades import *
+from almacen import *
 
 
 #Frontend
-AFNS = [] #lista de los AFN's
+#AFNS = [] #lista de los AFN's
 
 titulo = f"""
 \033[38;5;196m╔{'═' * 70}╗
@@ -209,18 +213,38 @@ def operador_pregunta():
     system("pause")
     system("cls")
 
+
+
+
+
 def crear_AFN_desde_ER():
     expresion = input("Ingrese la expresión regular: ")
-    afn = construir_AFN(expresion)
-    #afn.generar_diagrama("AFN desde ER")
-    AFNS.append(afn)
-    print("\t\nNuevo AFN creado\n")
-    print(f"\t\nAlfabeto : {afn.alfabeto}\n")
-    print(f"\t\nEstado inicial: {afn.estado_inicial}\n")
-    print(f"\t\nEstado final: {afn.estado_aceptacion}\n")
-    print(f"\t\nExprecion Regular: {afn.expresion_regular()}")  # Lis
+    cadenaSimbolica = generar_cadena_simbólica(expresion, ER)  # ej: L.L+.L?
+    tokens = lexemas(ER, expresion, cadenaSimbolica)
 
-    print("\nAFN generado con expresión regular:", afn.expresion_regular())
+    postfija = infija_a_postfija(expresion)
+    print(f"Expresión infija: {expresion}")
+    print(f"Expresión postfija: {postfija}")
+
+    parser = ExpresionRegular(tokens)
+
+    if parser.analizar():
+        print("Cadena aceptada")
+        afn = construir_AFN(postfija)
+        # afn.generar_diagrama("AFN desde ER")
+        AFNS.append(afn)
+        print("\t\nNuevo AFN creado\n")
+        print(f"\t\nAlfabeto : {afn.alfabeto}\n")
+        print(f"\t\nEstado inicial: {afn.estado_inicial}\n")
+        print(f"\t\nEstado final: {afn.estado_aceptacion}\n")
+        print(f"\t\nExprecion Regular: {afn.expresion_regular()}")  # Lis
+
+        print("\nAFN generado con expresión regular:", afn.expresion_regular())
+
+    else:
+        print("Error de cadena")
+
+
     system("pause")
     system("cls")
 
@@ -252,49 +276,7 @@ def leer_cadena_afn():
     system("pause")
     system("cls")
 
-#reutilizacion de codigo para 2 funciones
-def seleccion_decorador(func):
-    def wrapper(lista):
-        while True:
-            system("color 2")
-            print("\n\tSeleccione el id\n\n ")
-            rango = range(len(lista))
-            for i in rango:
-                print(f"\t[{i}] .- {lista[i].getID()}")
 
-            try:
-                indice = int(input("\n>> "))
-            except ValueError:
-                system("color 4")
-                print("\n\tError de entrada, digite un valor entero\n")
-                system("pause")
-                system("cls")
-                continue
-
-            if indice in rango:
-                return func(lista, indice)  # Llamamos a la función original pasando el índice
-            else:
-                system("color 4")
-                print("\n\tNo existe el elemento seleccionado\n")
-                system("pause")
-                system("cls")
-    return wrapper
-
-@seleccion_decorador
-def Seleccionar(lista, indice):
-    return lista[indice]  # Devuelve el elemento sin eliminarlo
-
-@seleccion_decorador
-def getAFN(lista, indice):
-    return lista.pop(indice)  # Elimina y devuelve el elemento
-
-
-def verificarLongitud(n,lista):
-
-    if len(lista) >= n:
-        return True
-    else:
-        return False
 
 def mostrarAFN():
     if verificarLongitud(1,AFNS):

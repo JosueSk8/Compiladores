@@ -1,0 +1,119 @@
+    [
+
+    {
+        "id": "AFD E.R.",
+        "estados": [
+            {
+                "nombre": "I",
+                "token": 60
+            },
+            {
+                "nombre": "B",
+                "token": 10
+            },
+            {
+                "nombre": "E",
+                "token": 20
+            },
+            {
+                "nombre": "F",
+                "token": 80
+            },
+            {
+                "nombre": "H",
+                "token": 40
+            },
+            {
+                "nombre": "D",
+                "token": 80
+            },
+            {
+                "nombre": "A",
+                "token": -1
+            },
+            {
+                "nombre": "J",
+                "token": 50
+            },
+            {
+                "nombre": "C",
+                "token": 70
+            },
+            {
+                "nombre": "G",
+                "token": 30
+            }
+        ],
+        "alfabeto": [
+            "|",
+            ")",
+            "L",
+            ".",
+            "D",
+            "+",
+            "*",
+            "(",
+            "?"
+        ],
+        "estado_inicial": "A",
+        "estados_aceptacion": [
+            "I",
+            "B",
+            "E",
+            "F",
+            "H",
+            "D",
+            "J",
+            "C",
+            "G"
+        ],
+        "transiciones": [
+            {
+                "origen": "A",
+                "simbolo": "|",
+                "destino": "B"
+            },
+            {
+                "origen": "A",
+                "simbolo": ")",
+                "destino": "C"
+            },
+            {
+                "origen": "A",
+                "simbolo": "L",
+                "destino": "D"
+            },
+            {
+                "origen": "A",
+                "simbolo": ".",
+                "destino": "E"
+            },
+            {
+                "origen": "A",
+                "simbolo": "D",
+                "destino": "F"
+            },
+            {
+                "origen": "A",
+                "simbolo": "+",
+                "destino": "G"
+            },
+            {
+                "origen": "A",
+                "simbolo": "*",
+                "destino": "H"
+            },
+            {
+                "origen": "A",
+                "simbolo": "(",
+                "destino": "I"
+            },
+            {
+                "origen": "A",
+                "simbolo": "?",
+                "destino": "J"
+            }
+        ],
+        "expresion": "Expresi\u00f3n desconocida"
+    }
+        ]

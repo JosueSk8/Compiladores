@@ -1,9 +1,8 @@
 
-from Menu_Thomson import verificarLongitud
-from Menu_AFD import AFDS
-from Menu_Thomson import Seleccionar
-
+from utilidades import *
 from os import system
+from almacen import AFDS
+
 
 colores = [
     "\033[91m",  # Rojo
@@ -29,6 +28,7 @@ colores = [
 ]
 
 reset = "\033[0m"
+
 
 
 class Lexema:

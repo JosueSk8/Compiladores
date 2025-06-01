@@ -1,5 +1,4 @@
 
-from AnalizadorLexico import generar_cadena_simbólica,lexemas
 from GuardarAFD import cargar_afds
 
 
