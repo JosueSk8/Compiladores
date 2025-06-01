@@ -248,28 +248,6 @@ def lexemas(AFD, cadena_real, cadena_simb, mostrar=True):
 
 
 
-def lexemas_directo(AFD, cadena_real, mostrar=True):
-    analizador = AnalizadorLexico(AFD)
-    lexemas = analizador.yylex(cadena_real)  # usamos la cadena original directamente
-
-    if mostrar:
-        print("Cadena σ: ", end="")
-        posicion = 0
-        for lex in lexemas:
-            inicio = lex.posicion
-            fin = inicio + len(lex.lexema) - 1
-            print(f"\033[96m{cadena_real[inicio:fin+1]}\033[0m", end="")  # color cian
-        print()
-
-        print(Lexema.encabezado())
-        for lex in lexemas:
-            inicio = lex.posicion
-            fin = inicio + len(lex.lexema) - 1
-            print(f"\033[93m| {lex.lexema:<20} | {lex.token:<10} | {f'{inicio}-{fin}':<10} |\033[0m")
-
-    return lexemas
-
-
 def generar_mapa_colores(cadena, lexemas):
     mapa = [''] * len(cadena)
     colores_usados = []

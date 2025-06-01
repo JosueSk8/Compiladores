@@ -1,9 +1,11 @@
 from os import system
-from E_Aritmeticas import DescensoAritmeticas
+from types import NoneType
+
+from E_Aritmeticas import DescensoAritmeticas,DescensoAritmeticasPostfija,convertir_postfija_simbolica_a_real,evaluar_postfija
 
 from Menu_Thomson import verificarLongitud,Seleccionar
 from Menu_AFD import AFDS
-from AnalizadorLexico import AnalizadorLexico,generar_cadena_simbólica,lexemas
+from AnalizadorLexico import generar_cadena_simbólica,lexemas
 
 titulo = """
 
@@ -35,7 +37,15 @@ def menuSintatico():
 
         match opcion:
             case 1:
-                calculadora()
+
+                try:
+                    calculadora()
+                except AttributeError:
+                    print("Error de cadena")
+
+
+
+
                 system("pause")
                 system("cls")
             case 2:
@@ -60,7 +70,17 @@ def calculadora():
 
         parser = DescensoAritmeticas(tokens)
 
+
+
         if parser.analizar():
+            parser2 = DescensoAritmeticasPostfija(tokens)
+            postfija_simbolica = parser2.analizar()  # Por ejemplo: "D D + D /"
+
+            postfija_real = convertir_postfija_simbolica_a_real(postfija_simbolica, tokens)
+            print("Postfija real:", postfija_real)
+
+            resultado = evaluar_postfija(postfija_real)
+            print("Resultado:", resultado)
             print("Cadena válida ✅")
         else:
             print("Cadena inválida ❌")

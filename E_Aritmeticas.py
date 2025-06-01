@@ -4,7 +4,7 @@ from GuardarAFD import cargar_afds
 
 
 afds = cargar_afds("AFDS.json")
-afd = afds[-1]
+afd = afds[2]
 
 
 
@@ -196,7 +196,7 @@ def convertir_postfija_simbolica_a_real(postfija_simbolica, tokens):
                 resultado.append(numeros[indice_numero])
                 indice_numero += 1
             else:
-                print("⚠️ Advertencia: más tokens simbólicos que números reales")
+                print("Advertencia: más tokens simbólicos que números reales")
                 resultado.append(parte)
         else:
             resultado.append(parte)
@@ -206,43 +206,4 @@ def convertir_postfija_simbolica_a_real(postfija_simbolica, tokens):
 
 
 
-cadena = "(3932-293+39992)/7392"
-cadenaSimbolica = generar_cadena_simbólica(cadena, afd)
-tokens = lexemas(afd, cadena, cadenaSimbolica)
 
-parser = DescensoAritmeticasPostfija(tokens)
-postfija_simbolica = parser.analizar()  # Por ejemplo: "D D + D /"
-
-
-
-print("Postfija simbólica:", postfija_simbolica)
-print("Tokens:")
-for t in tokens:
-    print(f"  Lexema: {t.lexema}, Token: {t.token}")
-
-postfija_real = convertir_postfija_simbolica_a_real(postfija_simbolica, tokens)
-print("Postfija real:", postfija_real)
-
-resultado = evaluar_postfija(postfija_real)
-print("Resultado:", resultado)
-
-
-
-
-
-
-"""
-cadena = "(2+3)/4"
-cadenaSimbolica = generar_cadena_simbólica(cadena, afd)
-tokens = lexemas(afd, cadena, cadenaSimbolica)
-
-parser = DescensoAritmeticasPostfija(tokens)
-postfija = parser.analizar() #me devuelve D D + D / y nececito el valor real de mi cadnea 2 3 + 4 /
-
-if postfija is not None:
-    print("Cadena válida ✅")
-    print("Notación postfija:", postfija)
-    resultado = evaluar_postfija(postfija)
-    print("Resultado:", resultado)
-else:
-    print("Cadena inválida ❌")"""
