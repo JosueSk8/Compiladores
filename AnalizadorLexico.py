@@ -29,14 +29,22 @@ colores = [
 
 reset = "\033[0m"
 
+TOKEN_TYPES = {
+    10: "PYC",
+    20: "FLECHA",
+    30: "OR",
+    40: "SIMBOLO"
+}
+
 
 
 class Lexema:
-    def __init__(self, lexema, token, posicion, valor=None):
+    def __init__(self, lexema, token, posicion):
         self.lexema = lexema
         self.token = token
+        self.tipo = TOKEN_TYPES.get(token, "DESCONOCIDO")  # ← Aquí se usa correctamente
         self.posicion = posicion
-        self.valor = valor if valor is not None else lexema  # por defecto, valor = lexema
+
 
     def __str__(self):
         return f"| {self.lexema:<20} | {self.token:<10} | {self.posicion:<10} |"
