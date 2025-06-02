@@ -1,11 +1,4 @@
 
-from GuardarAFD import cargar_afds
-
-
-afds = cargar_afds("AFDS.json")
-afd = afds[2]
-
-
 
 class DescensoAritmeticas:
     def __init__(self, tokens):

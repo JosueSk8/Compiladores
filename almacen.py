@@ -6,3 +6,4 @@ AFDS = cargar_afds("AFDS.json")
 
 ER = AFD_REGULAR[0]
 AFNS = []
+

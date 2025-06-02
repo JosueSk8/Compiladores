@@ -43,15 +43,15 @@ def menuSintatico():
                 except AttributeError:
                     print("Error de cadena")
 
-
-
-
                 system("pause")
                 system("cls")
             case 2:
-                pass
+                system("pause")
+                system("cls")
+
             case 3:
-                pass
+                system("pause")
+                system("cls")
             case 4:
                 system("cls")
                 break
