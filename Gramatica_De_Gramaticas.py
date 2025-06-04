@@ -1,7 +1,5 @@
-from almacen import AFD_GRAMATICA
-from AnalizadorLexico import *
 
-class Parser:
+class Gramatica:
     def __init__(self, tokens):
         self.tokens = tokens
         self.i = 0
@@ -86,15 +84,3 @@ class Parser:
             # ε
             return
 
-#Ejemplos
-cadena = "S->aAb|B;A->c;"
-#cadena = "E->E+T|T;T->T*F|F;F->(E)|a;" #Error Lexico en los parentesis *
-#cadena = "S->La|Lb|Lc;A->Ld|e;"
-#cadena = "S->LLL|L;A->LD|L;"
-
-cadenaSimbolica = generar_cadena_simbólica(cadena,AFD_GRAMATICA)
-tokens = lexemas(AFD_GRAMATICA,cadena,cadenaSimbolica)
-
-parser = Parser(tokens)
-
-parser.analizar()

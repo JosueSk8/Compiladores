@@ -33,7 +33,7 @@ TOKEN_TYPES = {
     10: "PYC",
     20: "FLECHA",
     30: "OR",
-    40: "SIMBOLO"
+    40: "SIMBOLO",
 }
 
 
