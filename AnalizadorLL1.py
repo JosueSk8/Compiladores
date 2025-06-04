@@ -1,3 +1,4 @@
+
 from AnalizadorLexico import *
 from Gramatica_De_Gramaticas import Gramatica
 from almacen import AFD_GRAMATICA,ER
@@ -79,15 +80,7 @@ def mostrar_tabla_simbolos(simbolos, tipo):
 
 
 def asignarToken_Terminal(terminales):
-    """
-    Solicita al usuario que asigne un token numérico a cada símbolo terminal dinámico.
 
-    Args:
-        terminales (list): Lista de símbolos terminales.
-
-    Returns:
-        dict: Diccionario con el mapeo {terminal: token}
-    """
     mapa = {}
     print("Asigna un token numérico a cada símbolo terminal:")
 
@@ -105,14 +98,83 @@ def asignarToken_Terminal(terminales):
 
     return mapa
 
+
+def analizar_ll1(tokens, tabla_ll1, simbolo_inicial, mapa_tokens):
+    pila = ['$']
+    pila.append(simbolo_inicial)
+
+    tokens.append('$')  # símbolo fin de cadena, puede ser string '$' o token especial
+
+    i = 0
+    print(f"{'Pila':<20}{'Entrada':<30}{'Acción'}")
+    print("-" * 70)
+
+    while len(pila) > 0:
+        cima = pila[-1]
+        token_actual = tokens[i]
+
+        # Para imprimir legible los tokens numéricos con su terminal (inverso del mapa)
+        inv_mapa = {v: k for k, v in mapa_tokens.items()}
+        cadena_entrada = ' '.join(str(t) if t == '$' else f"{t}({inv_mapa.get(t, '?')})" for t in tokens[i:])
+        pila_str = ' '.join(reversed(pila))
+
+        if cima == '$' and token_actual == '$':
+            print(f"{pila_str:<20}{cadena_entrada:<30}Cadena aceptada")
+            return True
+
+        if cima == token_actual:
+            pila.pop()
+            i += 1
+            print(f"{pila_str:<20}{cadena_entrada:<30}Match token {token_actual}({inv_mapa.get(token_actual, '?')})")
+        elif cima in tabla_ll1:
+            regla = tabla_ll1[cima].get(token_actual)
+            if regla is not None:
+                pila.pop()
+                if regla != ['ε']:
+                    for simbolo in reversed(regla):
+                        pila.append(simbolo)
+                #regla_str = ' '.join(regla)
+                regla_str = ' '.join(str(s) for s in regla)
+
+                print(f"{pila_str:<20}{cadena_entrada:<30}Expandir {cima} -> {regla_str}")
+            else:
+                print(f"{pila_str:<20}{cadena_entrada:<30}Error: no hay regla para token {token_actual} en {cima}")
+                return False
+        else:
+            print(f"{pila_str:<20}{cadena_entrada:<30}Error: símbolo {cima} no terminal desconocido")
+            return False
+    print("Error: pila vacía antes de consumir toda la cadena")
+    return False
+
+def convertir_tabla_ll1_a_tokens(tabla_ll1_original, mapa):
+    tabla_convertida = {}
+    for nt, reglas in tabla_ll1_original.items():
+        tabla_convertida[nt] = {}
+        for terminal_str, produccion in reglas.items():
+            if terminal_str == 'epsilon':
+                # epsilon no es terminal, se maneja en producción
+                continue
+            token = mapa.get(terminal_str)
+            if token is not None:
+                tabla_convertida[nt][token] = produccion
+            else:
+                print(f"Advertencia: Terminal '{terminal_str}' no tiene token asignado en el mapa.")
+    return tabla_convertida
+
+
+
+
 #Pruebas
 
 
-cadena = """E -> T Ep; Ep -> OR T Ep|epsilon; T -> C Tp; Tp -> conc C Tp | epsilon; C-> F Cp; Cp -> CerrPos Cp | CerrKleen Cp | Opc Cp | epsilon; F-> ParIzq E ParDer | simb;"""
+#cadena = """E -> T Ep; Ep -> OR T Ep|epsilon; T -> C Tp; Tp -> conc C Tp | epsilon; C-> F Cp; Cp -> CerrPos Cp | CerrKleen Cp | Opc Cp | epsilon; F-> ParIzq E ParDer | simb;"""
+cadena = """E -> T Ep; Ep -> OR T Ep|ε; T -> C Tp; Tp -> conc C Tp | ε; C-> F Cp; Cp -> CerrPos Cp | CerrKleen Cp | Opc Cp | ε; F-> ParIzq E ParDer | simb;"""
+
 cadenaSimbolica = generar_cadena_simbólica(cadena, AFD_GRAMATICA)
 
 print("Analizando la gramatica")
 tokens = lexemas(AFD_GRAMATICA, cadena, cadenaSimbolica)
+tokens_numericos = [t.token for t in tokens]
 
 
 
@@ -160,11 +222,53 @@ imprimir_conjuntos(first, "first")
 imprimir_conjuntos(follow, "follow")
 imprimir_tabla_LL1(tabla_ll1)
 
-mapa = asignarToken_Terminal(terminales)
+
+#mapa = asignarToken_Terminal(terminales) #Se comento para ahorrar tiempo
+#mapa["$"] = 0
+mapa = { #Solo para pruebas, se debe de borrar este mapa ya que la funcion de arriba asigna los tokens el usuario de forma manual
+    "OR":10,
+    "conc":20,
+    "CerrPos":30,
+    "CerrKleen":40,
+    "Opc":50,
+    "ParIzq":60,
+    "ParDer":70,
+    "simb":80,
+    "$":0
+}
 print("Tokens")
 for clave,valor in mapa.items():
     print(f"Terminal: {clave} -> Token: {valor}")
 
-sigma = "(L|D)+"
+
+
+#todo esto lo pasamos a la Prueba lexico
+"""sigma = "L+" #este sera un input
 cadenaSimbolica = generar_cadena_simbólica(sigma,ER)
-tokens = lexemas(ER,sigma,cadenaSimbolica)
+
+tokens_sigma = lexemas(ER,sigma,cadenaSimbolica)
+tokens_numericos_sigma = [] #Arreglo de tokens numericos de la cadena sigma
+
+print("Tokens de sigma")
+for token in tokens_sigma:
+    tokens_numericos_sigma.append(token.token)
+
+print(tokens_numericos_sigma)
+
+
+tabla_ll1_tokens = convertir_tabla_ll1_a_tokens(tabla_ll1, mapa)
+
+
+print("tabla tokens")
+for token,valor in tabla_ll1_tokens.items():
+    print(f"{token} -> {valor}")
+
+# Usar la tabla convertida con tokens numéricos
+resultado = analizar_ll1(tokens_numericos_sigma, tabla_ll1_tokens, simbolo_inicial, mapa)
+print("\nResultado del análisis:", "Cadena aceptada" if resultado else "Error de análisis")
+"""
+
+
+
+
+

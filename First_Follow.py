@@ -1,35 +1,41 @@
 def calcular_first(gramatica):
-    first = {}
+    first = {nt: set() for nt in gramatica}
 
-    # Inicializa el conjunto First para todos los no terminales
-    for no_terminal in gramatica:
-        first[no_terminal] = set()
-
-    # Añade terminales a first con sí mismos
+    # Añadir terminales como su propio FIRST si aparecen
     for producciones in gramatica.values():
         for produccion in producciones:
             for simbolo in produccion:
                 if simbolo not in gramatica and simbolo != 'ε':
                     first[simbolo] = {simbolo}
 
-    # Iteración hasta que no haya cambios
     cambiado = True
     while cambiado:
         cambiado = False
-        for no_terminal in gramatica:
-            for produccion in gramatica[no_terminal]:
-                for simbolo in produccion:
-                    primero = first.get(simbolo, {simbolo}) - {'ε'}
-                    anterior = first[no_terminal]
-                    first[no_terminal] |= primero
-                    if 'ε' not in first[simbolo]:
+        for nt in gramatica:
+            for produccion in gramatica[nt]:
+                i = 0
+                agregar_epsilon = True
+                anterior = first[nt].copy()  # <- Mover aquí
+                while i < len(produccion):
+                    simbolo = produccion[i]
+                    simbolo_first = first.get(simbolo, {simbolo})
+                    sin_epsilon = simbolo_first - {'ε'}
+
+                    first[nt].update(sin_epsilon)
+
+                    if 'ε' not in simbolo_first:
+                        agregar_epsilon = False
                         break
-                    else:
-                        if produccion[-1] == simbolo:
-                            first[no_terminal].add('ε')
-                    if first[no_terminal] != anterior:
-                        cambiado = True
+                    i += 1
+
+                if agregar_epsilon:
+                    first[nt].add('ε')
+
+                if first[nt] != anterior:
+                    cambiado = True
+
     return first
+
 
 
 def calcular_follow(gramatica, first, simbolo_inicial):
