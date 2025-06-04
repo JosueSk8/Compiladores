@@ -97,54 +97,74 @@ def asignarToken_Terminal(terminales):
                 print("❌ Entrada inválida. Por favor, ingresa un número entero.")
 
     return mapa
-
-
-def analizar_ll1(tokens, tabla_ll1, simbolo_inicial, mapa_tokens):
-    pila = ['$']
-    pila.append(simbolo_inicial)
-
-    tokens.append('$')  # símbolo fin de cadena, puede ser string '$' o token especial
-
+def analizar_ll1(tokens, tabla_ll1, simbolo_inicial, mapa):
+    pila = [mapa["$"], simbolo_inicial]
+    tokens.append(mapa["$"])  # Añadir símbolo de fin de entrada
     i = 0
-    print(f"{'Pila':<20}{'Entrada':<30}{'Acción'}")
-    print("-" * 70)
 
-    while len(pila) > 0:
-        cima = pila[-1]
-        token_actual = tokens[i]
+    # Invertir el mapa para imprimir nombres legibles de los tokens
+    inv_mapa = {v: k for k, v in mapa.items()}
 
-        # Para imprimir legible los tokens numéricos con su terminal (inverso del mapa)
-        inv_mapa = {v: k for k, v in mapa_tokens.items()}
-        cadena_entrada = ' '.join(str(t) if t == '$' else f"{t}({inv_mapa.get(t, '?')})" for t in tokens[i:])
-        pila_str = ' '.join(reversed(pila))
+    print(f"{'Pila':<30}{'Entrada':<50}{'Acción'}")
+    print("-" * 100)
 
-        if cima == '$' and token_actual == '$':
-            print(f"{pila_str:<20}{cadena_entrada:<30}Cadena aceptada")
-            return True
+    while pila:
+        tope = pila.pop()
+        actual = tokens[i]
 
-        if cima == token_actual:
-            pila.pop()
+        pila_str = ' '.join(str(inv_mapa.get(s, s)) for s in reversed(pila + [tope]))
+        entrada_str = ' '.join(f"{inv_mapa.get(t, t)}" for t in tokens[i:])
+
+        if tope == actual:
+            print(f"{pila_str:<30}{entrada_str:<50}✔ Match {inv_mapa.get(actual, actual)}")
             i += 1
-            print(f"{pila_str:<20}{cadena_entrada:<30}Match token {token_actual}({inv_mapa.get(token_actual, '?')})")
-        elif cima in tabla_ll1:
-            regla = tabla_ll1[cima].get(token_actual)
-            if regla is not None:
-                pila.pop()
-                if regla != ['ε']:
-                    for simbolo in reversed(regla):
-                        pila.append(simbolo)
-                #regla_str = ' '.join(regla)
-                regla_str = ' '.join(str(s) for s in regla)
-
-                print(f"{pila_str:<20}{cadena_entrada:<30}Expandir {cima} -> {regla_str}")
+        elif tope in tabla_ll1:
+            if actual in tabla_ll1[tope]:
+                produccion = tabla_ll1[tope][actual]
+                if produccion != ['ε']:
+                    pila.extend(reversed(produccion))
+                regla_str = ' '.join(str(inv_mapa.get(p, p)) for p in produccion)
+                print(f"{pila_str:<30}{entrada_str:<50}➡ Expandir {inv_mapa.get(tope)} → {regla_str}")
             else:
-                print(f"{pila_str:<20}{cadena_entrada:<30}Error: no hay regla para token {token_actual} en {cima}")
+                print(f"{pila_str:<30}{entrada_str:<50}❌ Error: sin regla para {inv_mapa.get(tope)} con {inv_mapa.get(actual)}")
                 return False
         else:
-            print(f"{pila_str:<20}{cadena_entrada:<30}Error: símbolo {cima} no terminal desconocido")
+            print(f"{pila_str:<30}{entrada_str:<50}❌ Error: símbolo inesperado '{inv_mapa.get(tope)}'")
             return False
-    print("Error: pila vacía antes de consumir toda la cadena")
-    return False
+
+    if pila == [] and tokens[i] == mapa["$"]:
+        print("✅ Cadena aceptada")
+        return True
+    else:
+        print("❌ Error: tokens restantes sin analizar")
+        return False
+
+
+"""
+def analizar_ll1(tokens, tabla_ll1, simbolo_inicial, mapa):
+    pila = [mapa["$"], simbolo_inicial]
+    i = 0
+
+    while pila:
+        tope = pila.pop()
+        actual = tokens[i]
+
+        if tope == actual:
+            i += 1
+        elif tope in tabla_ll1:
+            if actual in tabla_ll1[tope]:
+                produccion = tabla_ll1[tope][actual]
+                if produccion != ['ε']:
+                    pila.extend(reversed(produccion))
+            else:
+                print(f"Error: no hay entrada para {tope} con {actual}")
+                return False
+        else:
+            print(f"Error: símbolo inesperado '{tope}'")
+            return False
+
+    return i == len(tokens)"""
+
 
 def convertir_tabla_ll1_a_tokens(tabla_ll1_original, mapa):
     tabla_convertida = {}
