@@ -97,73 +97,53 @@ def asignarToken_Terminal(terminales):
                 print("❌ Entrada inválida. Por favor, ingresa un número entero.")
 
     return mapa
-def analizar_ll1(tokens, tabla_ll1, simbolo_inicial, mapa):
-    pila = [mapa["$"], simbolo_inicial]
-    tokens.append(mapa["$"])  # Añadir símbolo de fin de entrada
+
+def analizar_ll1(tokens, tabla_ll1, simbolo_inicial, mapa, cadena_original):
+    # Agregamos '$' al final para marcar fin
+    cadena_mostrar = cadena_original + '$'
+
+    # La pila inicia con '$' en lugar de 0
+    pila = [mapa.get("$", "$"), simbolo_inicial]
     i = 0
 
-    # Invertir el mapa para imprimir nombres legibles de los tokens
-    inv_mapa = {v: k for k, v in mapa.items()}
-
-    print(f"{'Pila':<30}{'Entrada':<50}{'Acción'}")
+    print("{:<30} {:<50} {:<20}".format("Pila", "Entrada", "Acción"))
     print("-" * 100)
 
     while pila:
         tope = pila.pop()
-        actual = tokens[i]
+        actual = tokens[i] if i < len(tokens) else None
 
-        pila_str = ' '.join(str(inv_mapa.get(s, s)) for s in reversed(pila + [tope]))
-        entrada_str = ' '.join(f"{inv_mapa.get(t, t)}" for t in tokens[i:])
+        # Mostrar la pila con $ primero, luego los demás símbolos desde el fondo al tope
+        pila_mostrar = pila.copy()
+        pila_str = '$ ' + ' '.join(str(x) for x in pila_mostrar[1:]) if pila_mostrar else '$'
+
+        entrada_str = cadena_mostrar[i:]
 
         if tope == actual:
-            print(f"{pila_str:<30}{entrada_str:<50}✔ Match {inv_mapa.get(actual, actual)}")
+            print("{:<30} {:<50} {:<20}".format(pila_str, entrada_str, f"✔ Match {tope}"))
             i += 1
         elif tope in tabla_ll1:
             if actual in tabla_ll1[tope]:
                 produccion = tabla_ll1[tope][actual]
                 if produccion != ['ε']:
                     pila.extend(reversed(produccion))
-                regla_str = ' '.join(str(inv_mapa.get(p, p)) for p in produccion)
-                print(f"{pila_str:<30}{entrada_str:<50}➡ Expandir {inv_mapa.get(tope)} → {regla_str}")
+                print("{:<30} {:<50} {:<20}".format(pila_str, entrada_str, f"➡ Expandir {tope} → {' '.join(str(x) for x in produccion)}"))
             else:
-                print(f"{pila_str:<30}{entrada_str:<50}❌ Error: sin regla para {inv_mapa.get(tope)} con {inv_mapa.get(actual)}")
+                print("{:<30} {:<50} {:<20}".format(pila_str, entrada_str, f"❌ Error: no hay entrada para {tope} con {actual}"))
                 return False
         else:
-            print(f"{pila_str:<30}{entrada_str:<50}❌ Error: símbolo inesperado '{inv_mapa.get(tope)}'")
+            print("{:<30} {:<50} {:<20}".format(pila_str, entrada_str, f"❌ Error: símbolo inesperado '{tope}'"))
             return False
 
-    if pila == [] and tokens[i] == mapa["$"]:
-        print("✅ Cadena aceptada")
+    if i == len(tokens):
+        print("✅ Cadena aceptada\n")
         return True
     else:
-        print("❌ Error: tokens restantes sin analizar")
+        print("❌ Error: tokens restantes sin analizar\n")
         return False
 
 
-"""
-def analizar_ll1(tokens, tabla_ll1, simbolo_inicial, mapa):
-    pila = [mapa["$"], simbolo_inicial]
-    i = 0
 
-    while pila:
-        tope = pila.pop()
-        actual = tokens[i]
-
-        if tope == actual:
-            i += 1
-        elif tope in tabla_ll1:
-            if actual in tabla_ll1[tope]:
-                produccion = tabla_ll1[tope][actual]
-                if produccion != ['ε']:
-                    pila.extend(reversed(produccion))
-            else:
-                print(f"Error: no hay entrada para {tope} con {actual}")
-                return False
-        else:
-            print(f"Error: símbolo inesperado '{tope}'")
-            return False
-
-    return i == len(tokens)"""
 
 
 def convertir_tabla_ll1_a_tokens(tabla_ll1_original, mapa):
@@ -261,32 +241,7 @@ for clave,valor in mapa.items():
     print(f"Terminal: {clave} -> Token: {valor}")
 
 
-
-#todo esto lo pasamos a la Prueba lexico
-"""sigma = "L+" #este sera un input
-cadenaSimbolica = generar_cadena_simbólica(sigma,ER)
-
-tokens_sigma = lexemas(ER,sigma,cadenaSimbolica)
-tokens_numericos_sigma = [] #Arreglo de tokens numericos de la cadena sigma
-
-print("Tokens de sigma")
-for token in tokens_sigma:
-    tokens_numericos_sigma.append(token.token)
-
-print(tokens_numericos_sigma)
-
-
-tabla_ll1_tokens = convertir_tabla_ll1_a_tokens(tabla_ll1, mapa)
-
-
-print("tabla tokens")
-for token,valor in tabla_ll1_tokens.items():
-    print(f"{token} -> {valor}")
-
-# Usar la tabla convertida con tokens numéricos
-resultado = analizar_ll1(tokens_numericos_sigma, tabla_ll1_tokens, simbolo_inicial, mapa)
-print("\nResultado del análisis:", "Cadena aceptada" if resultado else "Error de análisis")
-"""
+.
 
 
 
