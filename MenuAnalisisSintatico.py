@@ -28,8 +28,8 @@ titulo = """
 
 opciones = """
             
-    \033[38;5;226m[\033[97m1\033[38;5;226m] \033[97mDesenso Recursivo calculadora
-    \033[38;5;226m[\033[97m2\033[38;5;226m] \033[97mDesenso Recursivo gramaticas de gramaticas
+    \033[38;5;226m[\033[97m1\033[38;5;226m] \033[97mDescenso Recursivo calculadora
+    \033[38;5;226m[\033[97m2\033[38;5;226m] \033[97mDescenso Recursivo gramaticas de gramaticas
     \033[38;5;226m[\033[97m3\033[38;5;226m] \033[97mAnalisis LL1
     \033[38;5;226m[\033[97m4\033[38;5;226m] \033[97mRegresar al menú principal
             """

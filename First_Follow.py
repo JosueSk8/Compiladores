@@ -80,7 +80,7 @@ def imprimir_conjuntos(conjuntos, nombre):
 
 
 def imprimir_tabla_LL1(tabla):
-    simbolos_terminales = sorted({t for filas in tabla.values() for t in filas})
+    simbolos_terminales = sorted({t for filas in tabla.values() for t in filas if t != 'ε'})
     encabezado = "| {:^10} ".format("NT") + "".join(f"| {t:^10} " for t in simbolos_terminales) + "|"
     print("\nTabla LL(1)")
     print("=" * len(encabezado))
@@ -95,3 +95,4 @@ def imprimir_tabla_LL1(tabla):
         fila_str += "|"
         print(fila_str)
     print("=" * len(encabezado))
+    

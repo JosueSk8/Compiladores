@@ -95,7 +95,7 @@ def SimbolosTerminales_noTerminales(gramatica,terminales,no_terminales):
     for reglas in gramatica.values():
         for produccion in reglas:
             for simbolo in produccion:
-                if simbolo not in no_terminales and simbolo != 'epsilon':
+                if simbolo not in no_terminales and simbolo != 'ε':
                     terminales.add(simbolo)
 
     # Impresión de tablas
