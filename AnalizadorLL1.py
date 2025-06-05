@@ -1,9 +1,4 @@
 
-from AnalizadorLexico import *
-from Gramatica_De_Gramaticas import Gramatica
-from almacen import AFD_GRAMATICA,ER
-from First_Follow import *
-
 
 def construir_tabla_LL1(gramatica, first, follow):
     tabla = {nt: {} for nt in gramatica}
@@ -161,88 +156,25 @@ def convertir_tabla_ll1_a_tokens(tabla_ll1_original, mapa):
                 print(f"Advertencia: Terminal '{terminal_str}' no tiene token asignado en el mapa.")
     return tabla_convertida
 
-
-
-
-#Pruebas
-
-
-#cadena = """E -> T Ep; Ep -> OR T Ep|epsilon; T -> C Tp; Tp -> conc C Tp | epsilon; C-> F Cp; Cp -> CerrPos Cp | CerrKleen Cp | Opc Cp | epsilon; F-> ParIzq E ParDer | simb;"""
-cadena = """E -> T Ep; Ep -> OR T Ep|ε; T -> C Tp; Tp -> conc C Tp | ε; C-> F Cp; Cp -> CerrPos Cp | CerrKleen Cp | Opc Cp | ε; F-> ParIzq E ParDer | simb;"""
-
-cadenaSimbolica = generar_cadena_simbólica(cadena, AFD_GRAMATICA)
-
-print("Analizando la gramatica")
-tokens = lexemas(AFD_GRAMATICA, cadena, cadenaSimbolica)
-tokens_numericos = [t.token for t in tokens]
-
-
-
-
-parser = Gramatica(tokens)
-
-
-parser.analizar()
-
-
-
-gramatica = construir_gramatica_desde_cadena(cadena)
-print(gramatica)
-for l,v in gramatica.items():
-    print(f"{l} -> {v}")
-
-no_terminales = set(gramatica.keys())
-terminales = set()
-
-for reglas in gramatica.values():
-    for produccion in reglas:
-        for simbolo in produccion:
-            if simbolo not in no_terminales and simbolo != 'epsilon':
-                terminales.add(simbolo)
-
-# Impresión de tablas
-print("=" * 45)
-print("|  Símbolo   |     Tipo         |")
-print("-" * 45)
-for nt in sorted(no_terminales):
-    print(f"| {nt:<11} | {'No Terminal':<15} |")
-print("=" * 45)
-for t in sorted(terminales):
-    print(f"| {t:<11} | {'Terminal':<15} |")
-print("=" * 45)
-
-
-simbolo_inicial = list(gramatica.keys())[0]
-
-first = calcular_first(gramatica)
-follow = calcular_follow(gramatica, first, simbolo_inicial)
-tabla_ll1 = construir_tabla_LL1(gramatica, first, follow)
-
-imprimir_conjuntos(first, "first")
-imprimir_conjuntos(follow, "follow")
-imprimir_tabla_LL1(tabla_ll1)
-
-
-#mapa = asignarToken_Terminal(terminales) #Se comento para ahorrar tiempo
-#mapa["$"] = 0
-mapa = { #Solo para pruebas, se debe de borrar este mapa ya que la funcion de arriba asigna los tokens el usuario de forma manual
-    "OR":10,
-    "conc":20,
-    "CerrPos":30,
-    "CerrKleen":40,
-    "Opc":50,
-    "ParIzq":60,
-    "ParDer":70,
-    "simb":80,
-    "$":0
-}
-print("Tokens")
-for clave,valor in mapa.items():
-    print(f"Terminal: {clave} -> Token: {valor}")
-
-
-.
-
+def convertir_terminales_a_tokens_en_tabla(tabla_ll1, mapa):
+    nueva_tabla = {}
+    for nt, producciones in tabla_ll1.items():
+        nueva_tabla[nt] = {}
+        for terminal, produccion in producciones.items():
+            nueva_produccion = []
+            for simbolo in produccion:
+                if simbolo in tabla_ll1:  # No terminal
+                    nueva_produccion.append(simbolo)
+                elif simbolo == 'ε':
+                    nueva_produccion.append(simbolo)
+                elif simbolo in mapa:
+                    nueva_produccion.append(mapa[simbolo])  # terminal -> token
+                else:
+                    raise ValueError(f"Símbolo terminal '{simbolo}' no tiene token asignado en el mapa.")
+            # Reemplazamos el terminal clave si es necesario
+            terminal_key = terminal if isinstance(terminal, int) else mapa.get(terminal, terminal)
+            nueva_tabla[nt][terminal_key] = nueva_produccion
+    return nueva_tabla
 
 
 

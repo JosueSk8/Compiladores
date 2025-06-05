@@ -5,12 +5,18 @@ class Gramatica:
         self.i = 0
         self.actual = self.tokens[self.i] if self.tokens else None
 
-    def avanzar(self):
+    """def avanzar(self):
         self.i += 1
         if self.i < len(self.tokens):
             self.actual = self.tokens[self.i]
         else:
-            self.actual = None
+            self.actual = None"""
+
+    def avanzar(self):
+        self.i += 1
+        while self.i < len(self.tokens) and self.tokens[self.i].tipo == "ESPACIO":
+            self.i += 1
+        self.actual = self.tokens[self.i] if self.i < len(self.tokens) else None
 
     def aceptar(self, tipo):
         if self.actual and self.actual.tipo == tipo:
@@ -26,7 +32,7 @@ class Gramatica:
         self.G()
         if self.actual is not None:
             raise SyntaxError("Tokens restantes inesperados")
-        print("¡Gramática válida!")
+        print("¡Gramática válida!\n\n")
 
     def G(self):
         self.ListaReglas()
@@ -69,18 +75,17 @@ class Gramatica:
         self.SecSimbolos()
 
     def SecSimbolos(self):
-        if self.actual and self.actual.tipo == "SIMBOLO":
-            self.esperar("SIMBOLO")
+        if self.actual and self.actual.tipo in ["SIMBOLO", "ESPACIO"]:
+            self.esperar(self.actual.tipo)
             self.SecSimbolosP()
         else:
-            # ε
-            return
+            return  # ε
 
     def SecSimbolosP(self):
-        if self.actual and self.actual.tipo == "SIMBOLO":
-            self.esperar("SIMBOLO")
+        if self.actual and self.actual.tipo in ["SIMBOLO", "ESPACIO"]:
+            self.esperar(self.actual.tipo)
             self.SecSimbolosP()
         else:
-            # ε
-            return
+            return  # ε
+
 

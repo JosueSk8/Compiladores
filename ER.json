@@ -116,31 +116,23 @@
         ],
         "expresion": "Expresi\u00f3n desconocida"
     },
-        {
-        "id": "AFD de gramaticas",
+            {
+        "id": "AFD gramatica con espacios",
         "estados": [
-            {
-                "nombre": "H",
-                "token": 40
-            },
-            {
-                "nombre": "G",
-                "token": 40
-            },
-            {
-                "nombre": "B",
-                "token": 30
-            },
             {
                 "nombre": "D",
                 "token": -1
             },
             {
-                "nombre": "F",
+                "nombre": "C",
+                "token": 30
+            },
+            {
+                "nombre": "G",
                 "token": 20
             },
             {
-                "nombre": "C",
+                "nombre": "E",
                 "token": 10
             },
             {
@@ -148,42 +140,50 @@
                 "token": -1
             },
             {
+                "nombre": "H",
+                "token": 40
+            },
+            {
+                "nombre": "B",
+                "token": 50
+            },
+            {
                 "nombre": "I",
                 "token": 40
             },
             {
-                "nombre": "E",
+                "nombre": "F",
                 "token": 40
             }
         ],
         "alfabeto": [
-            "D",
-            "|",
-            ";",
             ">",
+            "S",
+            "|",
+            "D",
             "-",
-            " ",
+            ";",
             "L"
         ],
         "estado_inicial": "A",
         "estados_aceptacion": [
-            "H",
-            "G",
-            "B",
-            "F",
             "C",
+            "G",
+            "E",
+            "H",
+            "B",
             "I",
-            "E"
+            "F"
         ],
         "transiciones": [
             {
                 "origen": "A",
-                "simbolo": "|",
+                "simbolo": "S",
                 "destino": "B"
             },
             {
                 "origen": "A",
-                "simbolo": ";",
+                "simbolo": "|",
                 "destino": "C"
             },
             {
@@ -193,171 +193,22 @@
             },
             {
                 "origen": "A",
-                "simbolo": "L",
+                "simbolo": ";",
                 "destino": "E"
+            },
+            {
+                "origen": "A",
+                "simbolo": "L",
+                "destino": "F"
+            },
+            {
+                "origen": "B",
+                "simbolo": "S",
+                "destino": "B"
             },
             {
                 "origen": "D",
                 "simbolo": ">",
-                "destino": "F"
-            },
-            {
-                "origen": "E",
-                "simbolo": "D",
-                "destino": "G"
-            },
-            {
-                "origen": "E",
-                "simbolo": " ",
-                "destino": "H"
-            },
-            {
-                "origen": "E",
-                "simbolo": "L",
-                "destino": "I"
-            },
-            {
-                "origen": "G",
-                "simbolo": "D",
-                "destino": "G"
-            },
-            {
-                "origen": "G",
-                "simbolo": " ",
-                "destino": "H"
-            },
-            {
-                "origen": "G",
-                "simbolo": "L",
-                "destino": "I"
-            },
-            {
-                "origen": "H",
-                "simbolo": "D",
-                "destino": "G"
-            },
-            {
-                "origen": "H",
-                "simbolo": " ",
-                "destino": "H"
-            },
-            {
-                "origen": "H",
-                "simbolo": "L",
-                "destino": "I"
-            },
-            {
-                "origen": "I",
-                "simbolo": "D",
-                "destino": "G"
-            },
-            {
-                "origen": "I",
-                "simbolo": " ",
-                "destino": "H"
-            },
-            {
-                "origen": "I",
-                "simbolo": "L",
-                "destino": "I"
-            }
-        ],
-        "expresion": "Expresi\u00f3n desconocida"
-    },{
-        "id": "AFD 1",
-        "estados": [
-            {
-                "nombre": "F",
-                "token": 40
-            },
-            {
-                "nombre": "C",
-                "token": -1
-            },
-            {
-                "nombre": "J",
-                "token": 40
-            },
-            {
-                "nombre": "A",
-                "token": -1
-            },
-            {
-                "nombre": "E",
-                "token": 10
-            },
-            {
-                "nombre": "I",
-                "token": 40
-            },
-            {
-                "nombre": "G",
-                "token": 20
-            },
-            {
-                "nombre": "H",
-                "token": 40
-            },
-            {
-                "nombre": "D",
-                "token": 30
-            },
-            {
-                "nombre": "B",
-                "token": -1
-            }
-        ],
-        "alfabeto": [
-            " ",
-            " ",
-            "|",
-            "D",
-            ";",
-            "_",
-            "L",
-            ">"
-        ],
-        "estado_inicial": "A",
-        "estados_aceptacion": [
-            "F",
-            "J",
-            "E",
-            "I",
-            "G",
-            "H",
-            "D"
-
-
-        ],
-        "transiciones": [
-            {
-                "origen": "A",
-                "simbolo": " ",
-                "destino": "B"
-            },
-            {
-                "origen": "A",
-                "simbolo": "-",
-                "destino": "C"
-            },
-            {
-                "origen": "A",
-                "simbolo": "|",
-                "destino": "D"
-            },
-            {
-                "origen": "A",
-                "simbolo": ";",
-                "destino": "E"
-            },
-            {
-                "origen": "A",
-                "simbolo": "L",
-                "destino": "F"
-            },
-            {
-                "origen": "C",
-                "simbolo": ">",
                 "destino": "G"
             },
             {
@@ -367,13 +218,8 @@
             },
             {
                 "origen": "F",
-                "simbolo": "_",
-                "destino": "I"
-            },
-            {
-                "origen": "F",
                 "simbolo": "L",
-                "destino": "J"
+                "destino": "I"
             },
             {
                 "origen": "H",
@@ -382,13 +228,8 @@
             },
             {
                 "origen": "H",
-                "simbolo": "_",
-                "destino": "I"
-            },
-            {
-                "origen": "H",
                 "simbolo": "L",
-                "destino": "J"
+                "destino": "I"
             },
             {
                 "origen": "I",
@@ -397,28 +238,8 @@
             },
             {
                 "origen": "I",
-                "simbolo": "_",
-                "destino": "I"
-            },
-            {
-                "origen": "I",
                 "simbolo": "L",
-                "destino": "J"
-            },
-            {
-                "origen": "J",
-                "simbolo": "D",
-                "destino": "H"
-            },
-            {
-                "origen": "J",
-                "simbolo": "_",
                 "destino": "I"
-            },
-            {
-                "origen": "J",
-                "simbolo": "L",
-                "destino": "J"
             }
         ],
         "expresion": "Expresi\u00f3n desconocida"

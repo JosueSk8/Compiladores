@@ -34,6 +34,8 @@ TOKEN_TYPES = {
     20: "FLECHA",
     30: "OR",
     40: "SIMBOLO",
+    50: "ESPACIO"
+
 }
 
 
