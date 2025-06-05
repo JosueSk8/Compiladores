@@ -11,4 +11,4 @@ AFNS = []
 
 GRAMATICAS = cargar_gramaticas()
 
-#cadena = """E -> T Ep; Ep -> OR T Ep|ε; T -> C Tp; Tp -> conc C Tp | ε; C-> F Cp; Cp -> CerrPos Cp | CerrKleen Cp | Opc Cp | ε; F-> ParIzq E ParDer | simb;"""
+

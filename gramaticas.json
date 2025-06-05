@@ -1,10 +1,6 @@
 [
     {
         "id": "Gramatica para Expresiones Regulares",
-        "gramatica": "E -> T Ep; Ep -> OR T Ep|ε; T -> C Tp; Tp -> conc C Tp | ε; C-> F Cp; Cp -> CerrPos Cp | CerrKleen Cp | Opc Cp | ε; F-> ParIzq E ParDer | simb;"
-    },
-    {
-        "id": 2,
-        "gramatica": "e -> ep ;"
+        "gramatica": "E -> T Ep; Ep -> OR T Ep|ε; T -> C Tp; Tp -> conc C Tp | ε; C-> F Cp; Cp -> Pos Cp | Kleen Cp | Opc Cp | ε; F-> PIzq E PDer | simb;"
     }
 ]

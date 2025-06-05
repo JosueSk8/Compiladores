@@ -128,7 +128,7 @@ class DescensoAritmeticasPostfija:
                 return {'ok': True, 's': e['s']}
             return {'ok': False}
         elif self.token_actual.token == 70:  # num
-            valor = self.token_actual.valor
+            valor = self.token_actual.lexema
             if valor is None:
                 print(f"Error: token num sin valor en posición {self.token_actual.posicion}")
                 return {'ok': False}
