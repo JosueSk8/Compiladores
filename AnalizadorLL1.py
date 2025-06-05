@@ -77,7 +77,7 @@ def mostrar_tabla_simbolos(simbolos, tipo):
 def asignarToken_Terminal(terminales):
 
     mapa = {}
-    print("Asigna un token numérico a cada símbolo terminal:")
+    print("\n\n\tAsigna un token numérico a cada símbolo terminal\n")
 
     for terminal in terminales:
         while True:

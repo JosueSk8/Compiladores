@@ -137,121 +137,6 @@ def gramaticasDegramaticas():
         print(f"Gramática inválida ❌: {e}")
 
 
-def prueba3():
-    #esto ya
-    cadena = """E -> T Ep; Ep -> OR T Ep|ε; T -> C Tp; Tp -> conc C Tp | ε; C-> F Cp; Cp -> CerrPos Cp | CerrKleen Cp | Opc Cp | ε; F-> ParIzq E ParDer | simb;"""
-
-    cadenaSimbolica = generar_cadena_simbólica(cadena, AFD_GRAMATICA)
-
-    print("Analizando la gramatica")
-    tokens = lexemas(AFD_GRAMATICA, cadena, cadenaSimbolica)
-    tokens_numericos = [t.token for t in tokens]
-
-    parser = Gramatica(tokens)
-
-    parser.analizar()
-
-
-    #esto tambien ya
-    gramatica = construir_gramatica_desde_cadena(cadena)
-    print(gramatica) #imprime la gramatica en diccionario
-    for l, v in gramatica.items():
-        print(f"{l} -> {v}")
-
-
-    #ya
-    no_terminales = set(gramatica.keys())
-    terminales = set()
-
-    for reglas in gramatica.values():
-        for produccion in reglas:
-            for simbolo in produccion:
-                if simbolo not in no_terminales and simbolo != 'epsilon':
-                    terminales.add(simbolo)
-
-    # Impresión de tablas
-    print("=" * 45)
-    print("|  Símbolo   |     Tipo         |")
-    print("-" * 45)
-    for nt in sorted(no_terminales):
-        print(f"| {nt:<11} | {'No Terminal':<15} |")
-    print("=" * 45)
-    for t in sorted(terminales):
-        print(f"| {t:<11} | {'Terminal':<15} |")
-    print("=" * 45)
-    #
-
-    #ya
-    simbolo_inicial = list(gramatica.keys())[0]
-
-    first = calcular_first(gramatica)
-    follow = calcular_follow(gramatica, first, simbolo_inicial)
-    tabla_ll1 = construir_tabla_LL1(gramatica, first, follow)
-
-    imprimir_conjuntos(first, "first")
-    imprimir_conjuntos(follow, "follow")
-    imprimir_tabla_LL1(tabla_ll1)
-    #
-    #mapa = asignarToken_Terminal(terminales)  # Se comento para ahorrar tiempo
-    #mapa["$"] = 0
-    mapa = { #Solo para pruebas, se debe de borrar este mapa ya que la funcion de arriba asigna los tokens el usuario de forma manual
-        "OR":10,
-        "conc":20,
-        "CerrPos":30,
-        "CerrKleen":40,
-        "Opc":50,
-        "ParIzq":60,
-        "ParDer":70,
-        "simb":80,
-        "$":0
-    }
-    print("Tokens")
-    for clave, valor in mapa.items():
-        print(f"Terminal: {clave} -> Token: {valor}")
-    #
-
-
-
-    sigma = input("Ingrese una cadena sigma: ")  # este sera un input
-    cadenaSimbolica = generar_cadena_simbólica(sigma, ER)
-
-    tokens_sigma = lexemas(ER, sigma, cadenaSimbolica)
-    tokens_numericos_sigma = []  # Arreglo de tokens numericos de la cadena sigma
-
-    print("Tokens de sigma")
-    for token in tokens_sigma:
-        tokens_numericos_sigma.append(token.token)
-
-    print(tokens_numericos_sigma)
-
-    tabla_ll1_tokens = convertir_tabla_ll1_a_tokens(tabla_ll1, mapa)
-
-    print("tabla tokens")
-    for token, valor in tabla_ll1_tokens.items():
-        print(f"{token} -> {valor}")
-
-    print(tokens_numericos_sigma)  # [60,80,10,80,70,30]
-    tokens_numericos_sigma.append(mapa["$"])  # se agrego el nuevo token
-    print(tokens_numericos_sigma)  # [60,80,10,80,70,30]
-
-    print("Tokens de la tabla LL1")
-
-    for token, value in tabla_ll1_tokens.items():
-        print(f"{token} -> {value}")
-
-    nuevosTokens = convertir_terminales_a_tokens_en_tabla(tabla_ll1, mapa)
-    print("Nuevos tokens")
-    for token, value in nuevosTokens.items():
-        print(f"token {token} -> {value}")
-
-    print("\nTokens numéricos de la cadena a analizar:", tokens_numericos_sigma)
-    print("\nSimbolo inicial:", simbolo_inicial)
-    print("\nClaves de la tabla LL(1):", nuevosTokens.keys())
-
-    # Usar la tabla convertida con tokens numéricos
-    resultado = analizar_ll1(tokens_numericos_sigma, nuevosTokens, simbolo_inicial, mapa, sigma)
-    print("\nResultado del análisis:", "Cadena aceptada" if resultado else "Error de análisis")
-
 
 def AnalisisLL1():
     if not verificarLongitud(1, GRAMATICAS):
@@ -292,14 +177,18 @@ def AnalisisLL1():
     mapa["$"] = 0
 
 
-    print("\nTokens asignados a los símbolos terminales:")
+    print("\n\n\tTokens asignados a los símbolos terminales:\n\n")
     for clave, valor in mapa.items():
-        print(f"  {clave:<10} -> {valor}")
+        print(f"  {clave:<5} -> {valor:<5}")
+    print("\n\n")
 
     AFD = Seleccionar(AFDS)  # Selección del AFD para la cadena sigma
+    
+    dict = {'si':1,'no':0}
 
     while True:
         sigma = input("\nIngrese una cadena sigma: ")
+        print("\n\n")
         cadena_simbolica = generar_cadena_simbólica(sigma, AFD)
 
         tokens_sigma = lexemas(AFD, sigma, cadena_simbolica)
@@ -309,13 +198,30 @@ def AnalisisLL1():
         #tabla_ll1_tokens = convertir_tabla_ll1_a_tokens(tabla_ll1, mapa)
         tabla_tokens_final = convertir_terminales_a_tokens_en_tabla(tabla_ll1, mapa)
 
-        print("\nTokens numéricos de la cadena a analizar:")
+        print("\n\n\tTokens numéricos de la cadena a analizar:\n")
         print(tokens_numericos_sigma)
-
+        print("\n\n\n")
         resultado = analizar_ll1(tokens_numericos_sigma, tabla_tokens_final, simbolo_inicial, mapa, sigma)
         print("\nResultado del análisis:", "✅ Cadena aceptada" if resultado else "❌ Error de análisis")
 
-        if input("¿Deseas analizar otra cadena sigma? (si / no): ").strip().lower() == "no":
-            break
+        dic = {'si': 1, 'no': 0}
 
+        while True:  # Bucle interno para manejar respuesta "si" o "no"
+            system("color E")
+            pregunta = "\t\n\n\033[38;5;196m¿\033[97mDeseas analizar otra cadena sigma\033[38;5;196m? \033[97msi / no\n\n>>"
 
+            opcion = input(pregunta).strip().lower()
+
+            try:
+                if dic[opcion]:
+                    system("cls")
+                    break  # Sale del bucle interno para analizar otra cadena
+                else:
+                    system("color 4")
+                    print("\nSaliendo del análisis LL(1)...")
+                    return  # Sale completamente de la función
+            except KeyError:
+                system("color 4")  # Color rojo para error
+                print("\n\tOpción inválida. Escribe 'si' o 'no'.\n")
+                system("pause")
+    
