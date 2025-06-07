@@ -115,14 +115,14 @@ def analizar_ll1(tokens, tabla_ll1, simbolo_inicial, mapa, cadena_original):
         entrada_str = cadena_mostrar[i:]
 
         if tope == actual:
-            print("{:<30} {:<50} {:<20}".format(pila_str, entrada_str, f"✔ Match {tope}"))
+            print("{:<30} {:<50} {:<20}".format(pila_str, entrada_str, f"✔ Pop {tope}"))
             i += 1
         elif tope in tabla_ll1:
             if actual in tabla_ll1[tope]:
                 produccion = tabla_ll1[tope][actual]
                 if produccion != ['ε']:
                     pila.extend(reversed(produccion))
-                print("{:<30} {:<50} {:<20}".format(pila_str, entrada_str, f"➡ Expandir {tope} → {' '.join(str(x) for x in produccion)}"))
+                print("{:<30} {:<50} {:<20}".format(pila_str, entrada_str, f"➡ {tope} → {' '.join(str(x) for x in produccion)}"))
             else:
                 print("{:<30} {:<50} {:<20}".format(pila_str, entrada_str, f"❌ Error: no hay entrada para {tope} con {actual}"))
                 return False

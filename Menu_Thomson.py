@@ -2,7 +2,7 @@
 from Build_Afn import *
 from Expresion_regular import *
 from AnalizadorLexico import *
-from DesensoRecursivo import *
+from ER_DescensoRecursivo import ExpresionRegular, ExpresionRegularPostfija
 from utilidades import *
 from almacen import *
 
@@ -112,7 +112,7 @@ def crear_AFN_Basico_1():
     afn.tipo = "BASICO"
     afn.operandos = [simbolo[0]]
     AFNS.append(afn)
-    #afn.generar_diagrama("afn basico")
+
     print("\t\nNuevo AFN creado\n")
     print(f"\t\nAlfabeto : {afn.alfabeto}\n")
     print(f"\t\nEstado inicial: {afn.estado_inicial}\n")
@@ -131,7 +131,7 @@ def unir_2_AFNS_2():
         union_Afn.tipo = "UNION"
         union_Afn.operandos = [Afn_a,Afn_b]
 
-        #union_Afn.generar_diagrama()
+
         AFNS.append(union_Afn)
         print(union_Afn)
 
@@ -151,7 +151,7 @@ def concatenar_2_AFN_3():
         concatenar_Afn = operador_concatenacion(Afn_a, Afn_b)
         concatenar_Afn.tipo = "CONCATENACION"
         concatenar_Afn.operandos = [Afn_a,Afn_b]
-        #concatenar_Afn.generar_diagrama()
+
         AFNS.append(concatenar_Afn)
         print(concatenar_Afn)
     else:
@@ -171,7 +171,6 @@ def cerradura_mas():
         cerradura_Afn.operandos = [Afn_a]
         AFNS.append(cerradura_Afn)
 
-       # cerradura_Afn.generar_diagrama()
         print(cerradura_Afn)
     else:
         system("color 4")
@@ -186,7 +185,7 @@ def cerradura_kleen():
         cerradura_Afn = cierre_kleene(Afn_a)
         cerradura_Afn.tipo = "KLEENE"
         cerradura_Afn.operandos = [Afn_a]
-        #cerradura_Afn.generar_diagrama()
+
         AFNS.append(cerradura_Afn)
         print(cerradura_Afn)
     else:
@@ -203,7 +202,7 @@ def operador_pregunta():
         opcional_Afn = operador_integorracion(Afn_a)
         opcional_Afn.tipo = "OPCIONAL"
         opcional_Afn.operandos = [Afn_a]
-        #opcional_Afn.generar_diagrama()
+
         AFNS.append(opcional_Afn)
         print(opcional_Afn)
     else:
@@ -219,34 +218,41 @@ def operador_pregunta():
 
 def crear_AFN_desde_ER():
     expresion = input("Ingrese la expresión regular: ")
-    cadenaSimbolica = generar_cadena_simbólica(expresion, ER)  # ej: L.L+.L?
+
+    # Genera la cadena simbólica (como L.L+.L?) y los tokens
+    cadenaSimbolica = generar_cadena_simbólica(expresion, ER)
     tokens = lexemas(ER, expresion, cadenaSimbolica)
 
-    postfija = infija_a_postfija(expresion)
+    #  Nuevo parser postfijo con descenso recursivo
+    parser_postfijo = ExpresionRegularPostfija(tokens)
+    postfija = parser_postfijo.analizar()
+
     print(f"Expresión infija: {expresion}")
     print(f"Expresión postfija: {postfija}")
 
+    # Validar también con el parser original si deseas doble chequeo
     parser = ExpresionRegular(tokens)
 
-    if parser.analizar():
+    if postfija and parser.analizar():
         print("Cadena aceptada")
+
         afn = construir_AFN(postfija)
-        # afn.generar_diagrama("AFN desde ER")
+
         AFNS.append(afn)
-        print("\t\nNuevo AFN creado\n")
-        print(f"\t\nAlfabeto : {afn.alfabeto}\n")
-        print(f"\t\nEstado inicial: {afn.estado_inicial}\n")
-        print(f"\t\nEstado final: {afn.estado_aceptacion}\n")
-        print(f"\t\nExprecion Regular: {afn.expresion_regular()}")  # Lis
+        print("\n\tNuevo AFN creado\n")
+        print(f"\tAlfabeto : {afn.alfabeto}\n")
+        print(f"\tEstado inicial: {afn.estado_inicial}\n")
+        print(f"\tEstado final: {afn.estado_aceptacion}\n")
+        print(f"\tExpresión Regular: {afn.expresion_regular()}\n")
 
         print("\nAFN generado con expresión regular:", afn.expresion_regular())
 
     else:
         print("Error de cadena")
 
-
     system("pause")
     system("cls")
+
 
 def leer_cadena_afn():
     if verificarLongitud(1,AFNS):

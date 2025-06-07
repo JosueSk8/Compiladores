@@ -1,7 +1,7 @@
 
 from os import system
 
-from DesensoRecursivo import infija_a_postfija, ExpresionRegular
+from ER_DescensoRecursivo import ExpresionRegularPostfija, ExpresionRegular
 from Menu_Thomson import construir_AFN
 from utilidades import *
 from GuardarAFD import*
@@ -78,17 +78,17 @@ def menuAFD():
 def CrearAFD_ER():
     # Se crea primero el AFN y luego se pasa a AFD reciclando las funciones
     expresion = input("Digite la expresión: ")
-    cadenaSimbolica = generar_cadena_simbólica(expresion,ER)
-    tokens = lexemas(ER,expresion,cadenaSimbolica)
-    postfija = infija_a_postfija(expresion)
-    print(f"Expresión infija: {expresion}")
-    print(f"Expresión postfija: {postfija}")
+    cadenaSimbolica = generar_cadena_simbólica(expresion, ER)
+    tokens = lexemas(ER, expresion, cadenaSimbolica)
 
-    parser = ExpresionRegular(tokens)
+    parser = ExpresionRegularPostfija(tokens)  # usa el nuevo parser que genera postfijo
+    postfija = parser.analizar()
 
-
-    if parser.analizar():
+    if postfija:  # Si se generó correctamente la postfija
         print("Cadena aceptada")
+        print(f"Expresión infija: {expresion}")
+        print(f"Expresión postfija: {postfija}")
+
         afn = construir_AFN(postfija)
         nuevoAFD = AFD(afn)
         nuevoAFD.imprimir_tabla_transiciones()
@@ -96,8 +96,7 @@ def CrearAFD_ER():
         guardar_afns_json([nuevoAFD])  # Guardar solo el nuevo AFD sin sobrescribir
         print(nuevoAFD)
     else:
-        print("Cadena Invalida")
-
+        print("Cadena inválida")
 
 
 
