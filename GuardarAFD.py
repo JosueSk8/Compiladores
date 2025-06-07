@@ -4,10 +4,10 @@ from AFD import AFD
 
 ARCHIVO_JSON = "AFDS.json"
 
-
 def guardar_afns_json(nuevos_afds, archivo=ARCHIVO_JSON):
     """
     Guarda múltiples AFDs en un archivo JSON sin sobrescribir los existentes.
+    Solicita un ID único para cada AFD.
     """
     # Verificar si el archivo existe y tiene contenido
     if os.path.exists(archivo) and os.path.getsize(archivo) > 0:
@@ -16,8 +16,23 @@ def guardar_afns_json(nuevos_afds, archivo=ARCHIVO_JSON):
     else:
         datos = []
 
-    # Agregar los nuevos AFDs a la lista
+    ids_existentes = {afd["id"] for afd in datos}
+
     for afd in nuevos_afds:
+        # Solicitar un ID único al usuario
+        while True:
+            nuevo_id = input("\nIngresa un ID único para el AFD: ").strip()
+
+            if nuevo_id in ids_existentes:
+                print(f"⚠️ Ya existe un AFD con el ID '{nuevo_id}'. Elige otro.")
+            elif nuevo_id == "":
+                print("⚠️ El ID no puede estar vacío.")
+            else:
+                break
+
+        afd.id = nuevo_id  # Asignar el ID al AFD
+        ids_existentes.add(nuevo_id)
+
         transiciones = [
             {
                 "origen": trans.origen.nombre,
@@ -40,7 +55,6 @@ def guardar_afns_json(nuevos_afds, archivo=ARCHIVO_JSON):
             "estados_aceptacion": estados_aceptacion,
             "transiciones": transiciones,
             "expresion": afd.expresion,
-
         })
 
     # Guardar todos los AFDs (nuevos + existentes)
@@ -48,6 +62,7 @@ def guardar_afns_json(nuevos_afds, archivo=ARCHIVO_JSON):
         json.dump(datos, f, indent=4)
 
     print(f"{len(nuevos_afds)} AFD(s) guardado(s) correctamente en {archivo}")
+
 
 
 def cargar_afds(archivo):
