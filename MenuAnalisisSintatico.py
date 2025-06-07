@@ -1,11 +1,11 @@
 from os import system
 from E_Aritmeticas import DescensoAritmeticas,DescensoAritmeticasPostfija,convertir_postfija_simbolica_a_real,evaluar_postfija
-from almacen import AFD_GRAMATICA,AFDS,ER,GRAMATICAS
+from almacen import AFD_GRAMATICA,AFDS
 from Gramatica_De_Gramaticas import Gramatica
 from utilidades import verificarLongitud, Seleccionar, SimbolosTerminales_noTerminales
 from AnalizadorLexico import generar_cadena_simbólica,lexemas
 from AnalizadorLL1 import construir_gramatica_desde_cadena, construir_tabla_LL1, \
-    convertir_tabla_ll1_a_tokens, convertir_terminales_a_tokens_en_tabla, analizar_ll1,asignarToken_Terminal
+     convertir_terminales_a_tokens_en_tabla, analizar_ll1,asignarToken_Terminal
 from First_Follow import *
 from GuardarGramatica import *
 from utilidades import seleccionar_gramatica,imprimir_gramatica
@@ -115,13 +115,13 @@ def calculadora():
 
 def gramaticasDegramaticas():
 
-    gramatica = input("Escribe tu gramática: ")  # Ej: S->L L D;L->D L|L;
+    cadena = input("Escribe tu gramática: ")  # Ej: S->L L D;L->D L|L;
 
     # 1. Convertir a cadena simbólica (si es necesario)
-    cadenaSimbolica = generar_cadena_simbólica(gramatica, AFD_GRAMATICA)
+    cadenaSimbolica = generar_cadena_simbólica(cadena, AFD_GRAMATICA)
 
     # 2. Obtener tokens
-    tokens = lexemas(AFD_GRAMATICA, gramatica, cadenaSimbolica)  # lista de Lexema
+    tokens = lexemas(AFD_GRAMATICA, cadena, cadenaSimbolica)  # lista de Lexema
 
     # 3. Crear parser y analizar
     parser = Gramatica(tokens)
@@ -131,7 +131,21 @@ def gramaticasDegramaticas():
         print("Gramática válida ✅")
 
         #  Guardar en JSON si es válida
-        guardar_gramatica(gramatica)
+        guardar_gramatica(cadena)
+        global GRAMATICAS
+        GRAMATICAS = cargar_gramaticas()
+
+
+        gramatica = construir_gramatica_desde_cadena(cadena)
+        imprimir_gramatica(gramatica)
+
+        no_terminales = set(gramatica.keys())
+        terminales = set()
+        system("color b")
+        SimbolosTerminales_noTerminales(gramatica, terminales, no_terminales)
+
+
+
 
     except SyntaxError as e:
         print(f"Gramática inválida ❌: {e}")
@@ -184,7 +198,6 @@ def AnalisisLL1():
 
     AFD = Seleccionar(AFDS)  # Selección del AFD para la cadena sigma
     
-    dict = {'si':1,'no':0}
 
     while True:
         sigma = input("\nIngrese una cadena sigma: ")
@@ -195,7 +208,6 @@ def AnalisisLL1():
         tokens_numericos_sigma = [token.token for token in tokens_sigma]
         tokens_numericos_sigma.append(mapa["$"])  # Añadir fin de cadena
 
-        #tabla_ll1_tokens = convertir_tabla_ll1_a_tokens(tabla_ll1, mapa)
         tabla_tokens_final = convertir_terminales_a_tokens_en_tabla(tabla_ll1, mapa)
 
         print("\n\n\tTokens numéricos de la cadena a analizar:\n")

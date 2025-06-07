@@ -4,10 +4,9 @@ import os
 ARCHIVO_GRAMATICAS = "gramaticas.json"
 
 
-
 def guardar_gramatica(nueva_gramatica, archivo=ARCHIVO_GRAMATICAS):
     """
-    Guarda una gramática válida en un archivo JSON con un ID incremental.
+    Guarda una gramática válida en un archivo JSON con un ID personalizado.
     """
     # Cargar gramáticas existentes
     if os.path.exists(archivo) and os.path.getsize(archivo) > 0:
@@ -16,20 +15,29 @@ def guardar_gramatica(nueva_gramatica, archivo=ARCHIVO_GRAMATICAS):
     else:
         datos = []
 
-    # Obtener nuevo ID
-    nuevo_id = len(datos) + 1
+    # Pedir al usuario el ID personalizado
+    while True:
+        nuevo_id = input("\n\nIngresa un ID único para la gramática: ").strip()
+
+        # Validar que no exista ya ese ID
+        if any(g["id"] == nuevo_id for g in datos):
+            print(f"⚠️ Ya existe una gramática con el ID '{nuevo_id}'. Elige otro .")
+        elif nuevo_id == "":
+            print("⚠️ El ID no puede estar vacío.")
+        else:
+            break
 
     # Crear entrada y agregarla
     datos.append({
         "id": nuevo_id,
-        "gramatica": nueva_gramatica.strip()  # Elimina espacios innecesarios
+        "gramatica": nueva_gramatica.strip()
     })
 
     # Guardar de nuevo
     with open(archivo, "w", encoding="utf-8") as f:
-        json.dump(datos, f, indent=4, ensure_ascii=False)  # No escapa caracteres Unicode
+        json.dump(datos, f, indent=4, ensure_ascii=False)
 
-    print(f"Gramática guardada con ID {nuevo_id} ✅")
+    print(f"Gramática guardada con ID '{nuevo_id}' ✅")
 
 
 def cargar_gramaticas(archivo=ARCHIVO_GRAMATICAS):

@@ -45,7 +45,6 @@ def Seleccionar(lista, indice):
 def getAFN(lista, indice):
     return lista.pop(indice)  # Elimina y devuelve el elemento
 import os
-import json
 
 def seleccionar_gramatica(lista):
     """

@@ -10,5 +10,3 @@ AFD_GRAMATICA = AFD_REGULAR[1]
 AFNS = []
 
 GRAMATICAS = cargar_gramaticas()
-
-
