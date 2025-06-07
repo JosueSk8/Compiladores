@@ -1,6 +1,6 @@
 from os import system
 from E_Aritmeticas import DescensoAritmeticas,DescensoAritmeticasPostfija,convertir_postfija_simbolica_a_real,evaluar_postfija
-from almacen import AFD_GRAMATICA,AFDS
+from almacen import AFD_GRAMATICA, AFDS, GRAMATICAS
 from Gramatica_De_Gramaticas import Gramatica
 from utilidades import verificarLongitud, Seleccionar, SimbolosTerminales_noTerminales
 from AnalizadorLexico import generar_cadena_simbólica,lexemas
@@ -58,7 +58,13 @@ def menuSintatico():
                 try:
                     calculadora()
                 except AttributeError:
-                    print("Error de cadena")
+
+                    system("color 4")
+                    print("\n\tError de cadena")
+
+                except ZeroDivisionError:
+                    system("color 4")
+                    print("\n\n\tNo se permite las diviciones entre cero\n\n")
 
                 system("pause")
                 system("cls")
@@ -68,7 +74,13 @@ def menuSintatico():
                 system("cls")
 
             case 3:
-                AnalisisLL1()
+
+                try:
+
+                    AnalisisLL1()
+                except IndexError:
+                    system("color 4")
+                    print("\n\t\tError al leer la gramatica\n")
 
                 system("pause")
                 system("cls")
@@ -87,7 +99,7 @@ def calculadora():
     if verificarLongitud(1,AFDS):
 
         afd = Seleccionar(AFDS)
-        cadena = input(". Digite una cadena: ")
+        cadena = input("Digite una expresion Aritmetica : ")
         cadenaSimbolica = generar_cadena_simbólica(cadena,afd)
         tokens = lexemas(afd, cadena, cadenaSimbolica)
 
@@ -100,18 +112,20 @@ def calculadora():
             postfija_simbolica = parser2.analizar()  # Por ejemplo: "D D + D /"
 
             postfija_real = convertir_postfija_simbolica_a_real(postfija_simbolica, tokens)
-            print("Postfija real:", postfija_real)
+            print("\n\n\tPostfija real:", postfija_real)
 
             resultado = evaluar_postfija(postfija_real)
-            print("Resultado:", resultado)
-            print("Cadena válida ✅")
+            print("\n\n\tResultado:", resultado)
+            print("\n\n\tCadena válida ✅")
         else:
-            print("Cadena inválida ❌")
+            print("\n\tCadena inválida ❌")
 
 
 
     else:
-        print("NO hay AFNS")
+        system("color d")
+        print("\n\n\tNO hay AFNS")
+
 
 def gramaticasDegramaticas():
 
@@ -148,11 +162,12 @@ def gramaticasDegramaticas():
 
 
     except SyntaxError as e:
-        print(f"Gramática inválida ❌: {e}")
+        print(f"\t\n\nGramática inválida : {e}\n\n")
 
 
 
 def AnalisisLL1():
+    GRAMATICAS = cargar_gramaticas()
     if not verificarLongitud(1, GRAMATICAS):
         system("color 4")
         print("No hay gramáticas. Por favor, crea una.")

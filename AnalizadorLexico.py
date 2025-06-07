@@ -30,7 +30,7 @@ colores = [
 reset = "\033[0m"
 
 TOKEN_TYPES = {
-    10: "PYC",
+    10: "PUNTO Y COMA",
     20: "FLECHA",
     30: "OR",
     40: "SIMBOLO",

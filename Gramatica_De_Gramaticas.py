@@ -19,7 +19,7 @@ class Gramatica:
 
     def esperar(self, tipo):
         if not self.aceptar(tipo):
-            raise SyntaxError(f"Se esperaba {tipo}, pero se encontró {self.actual}")
+            raise SyntaxError(f"\tSe esperaba {tipo}, pero se encontró {self.actual}")
 
     def analizar(self):
         self.G()
@@ -32,13 +32,13 @@ class Gramatica:
 
     def ListaReglas(self):
         self.Reglas()
-        self.esperar("PYC")
+        self.esperar("PUNTO Y COMA")
         self.ListaReglasP()
 
     def ListaReglasP(self):
         if self.actual and self.actual.tipo == "SIMBOLO":
             self.Reglas()
-            self.esperar("PYC")
+            self.esperar("PUNTO Y COMA")
             self.ListaReglasP()
         else:
             # ε

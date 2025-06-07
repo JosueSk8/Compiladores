@@ -70,6 +70,8 @@ def calcular_follow(gramatica, first, simbolo_inicial):
                                 follow[simbolo] |= follow[nt]
                                 cambio = True
     return follow
+
+
 def imprimir_conjuntos(conjuntos, nombre):
     print(f"\nConjuntos {nombre.upper()}")
     print("=" * 45)

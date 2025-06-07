@@ -120,7 +120,16 @@ Esta opcion nos sirve para crear gramaticas para hacer uso del Analizador Sintat
 paa poder crear una gramatica es importante la sintaxis ya que no sera aceptada
 un ejemplo de una gramatica es la siguiente:
 
-"E -> T Ep; Ep -> OR T Ep|ε; T -> C Tp; Tp -> conc C Tp | ε; C-> F Cp; Cp -> Pos Cp | Kleen Cp | Opc Cp | ε; F-> PIzq E PDer | simb;"
+"E -> T Ep; Ep -> OR T Ep|ε; T -> C Tp; Tp -> conc C Tp | ε; C-> F Cp; Cp -> Pos Cp | Kleen Cp | Opc Cp | ε; F-> PIzq E PDer | simb;" 
+
+para evitar escribir el simbolo de epsilon en la cadena escribimos "eps" y con esto nuestro sistema lo va interpretar como el simbolo original ε
+
+entonces nosotros al querer construir una gramatica escribiriamos 
+
+E -> T Ep; Ep -> OR T Ep|eps; T -> C Tp; Tp -> conc C Tp | eps; C-> F Cp; Cp -> Pos Cp | Kleen Cp | Opc Cp | eps; F-> PIzq E PDer | simb;
+
+y el sistema lo va a tomar como E -> T Ep; Ep -> OR T Ep|ε; T -> C Tp; Tp -> conc C Tp | ε; C-> F Cp; Cp -> Pos Cp | Kleen Cp | Opc Cp | ε; F-> PIzq E PDer | simb;
+
 
 #Errores al crear gramaticas
 

@@ -35,11 +35,15 @@ def construir_gramatica_desde_cadena(cadena):
             gramatica[izquierda] = []
         for produccion in producciones:
             simbolos = produccion.strip().split()
+            # Reemplazar 'eps' por 'ε' internamente
+            simbolos = ['ε' if simbolo == 'eps' else simbolo for simbolo in simbolos]
+
             if len(simbolos) == 1 and simbolos[0] == 'ε':
                 gramatica[izquierda].append(['ε'])
             else:
                 gramatica[izquierda].append(simbolos)
     return gramatica
+
 
 
 def extraer_simbolos(tokens):
