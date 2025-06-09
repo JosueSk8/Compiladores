@@ -4,9 +4,8 @@ from almacen import AFD_GRAMATICA, AFDS, GRAMATICAS
 from Gramatica_De_Gramaticas import Gramatica
 from utilidades import verificarLongitud, Seleccionar, SimbolosTerminales_noTerminales
 from AnalizadorLexico import generar_cadena_simbólica,lexemas
-from AnalizadorLL1 import construir_gramatica_desde_cadena, construir_tabla_LL1, \
-     convertir_terminales_a_tokens_en_tabla, analizar_ll1,asignarToken_Terminal
-from First_Follow import *
+from AnalizadorLL1 import * 
+from First_Follow import First,Follow
 from GuardarGramatica import *
 from utilidades import seleccionar_gramatica,imprimir_gramatica
 
@@ -189,8 +188,8 @@ def AnalisisLL1():
 
 
     simbolo_inicial = list(gramatica.keys())[0]
-    first = calcular_first(gramatica)
-    follow = calcular_follow(gramatica, first, simbolo_inicial)
+    first = First(gramatica)
+    follow = Follow(gramatica, first, simbolo_inicial)
     tabla_ll1 = construir_tabla_LL1(gramatica, first, follow)
     system("color d")
     imprimir_conjuntos(first, "First")

@@ -181,5 +181,30 @@ def convertir_terminales_a_tokens_en_tabla(tabla_ll1, mapa):
     return nueva_tabla
 
 
+def imprimir_conjuntos(conjuntos, nombre):
+    print(f"\nConjuntos {nombre.upper()}")
+    print("=" * 45)
+    for simbolo, conjunto in conjuntos.items():
+        conjunto_str = ", ".join(sorted(conjunto))
+        print(f"{simbolo:<10} -> {conjunto_str}")
+    print("=" * 45)
 
+
+def imprimir_tabla_LL1(tabla):
+    simbolos_terminales = sorted({t for filas in tabla.values() for t in filas if t != 'ε'})
+    encabezado = "| {:^10} ".format("NT") + "".join(f"| {t:^10} " for t in simbolos_terminales) + "|"
+    print("\nTabla LL(1)")
+    print("=" * len(encabezado))
+    print(encabezado)
+    print("-" * len(encabezado))
+    for nt, fila in tabla.items():
+        fila_str = "| {:^10} ".format(nt)
+        for t in simbolos_terminales:
+            produccion = fila.get(t, "")
+            prod_str = " ".join(produccion) if produccion else ""
+            fila_str += f"| {prod_str:^10} "
+        fila_str += "|"
+        print(fila_str)
+    print("=" * len(encabezado))
+    
 
