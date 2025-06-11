@@ -37,6 +37,7 @@ def seleccionarAutomatas():
             print(f"\n\tAutómata seleccionado:\n{automata}")
 
             if not AFNS:
+                system("color 5")
                 print("\n\tYa no hay más autómatas para seleccionar.\n")
                 break
 

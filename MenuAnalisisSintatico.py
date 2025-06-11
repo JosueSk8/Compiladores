@@ -177,6 +177,7 @@ def AnalisisLL1():
     if not verificarLongitud(1, GRAMATICAS):
         system("color 4")
         print("No hay gramáticas. Por favor, crea una.")
+        system("pause")
 
         return
 

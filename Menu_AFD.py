@@ -118,6 +118,7 @@ def convertirAFN_AFD():
     system("cls")
 
 def mostrarAFD():
+    AFDS = cargar_afds("AFDS.json")
     if verificarLongitud(1, AFDS):
         afd = Seleccionar(AFDS)
         if afd is None:
@@ -133,6 +134,8 @@ def mostrarAFD():
 
 
 def LeerCadenaAFD():
+    AFDS = cargar_afds("AFDS.json")
+
     if verificarLongitud(1, AFDS):
         afd = Seleccionar(AFDS)
         if afd is None:

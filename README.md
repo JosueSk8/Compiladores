@@ -236,3 +236,16 @@ si pongo una cadena como (a|b+* lexicamente no habria error pero tendriamos un e
 ahora podemos poner una cadena como (a  |  b)*, la cadena se analizara correctamente sintaticamente, pero lexicamente tendriamos error si es que no definimos los espacios en el AFD 
 
 
+#Actualizacion 10/06/2025
+
+Se han agregado nuevas mejoras para la comonidad del usuario ya que al momento de seleccionar una opcion por error de cualquier menu
+este nos pedia un AFD,AFN o gramatica y teniamos la obligacion de seleccionar uno sin tener la opcion de salir
+ahora con esta nueva actulizacion si deseamos cancelar solo basta con oprimir enter para salir y asi ya no tenemos la obligacion de seguir los pasos del menu
+
+Tambien se agrego que al momento de crear un AFN este se guarda como su expresion regular y ya no como un id como AFD 1, AFD 2 etc... con la facilidad del usuario
+que pueda identificar los AFNs.
+
+Al crear un AFD o gramatica ahora nos pedira un ID o podemos guardarlo con el nombre que nosotros queremos, si en un futuro deseamos eliminar un AFD o gramatica
+tambien se agrego la opcion de Opciones en el menu principal para editar el id de nuestro AFD o gramatica o podemos eliminarlo, tambien se agrego la opcion
+de restaurar archivos que simplemente nos ayuda a formatear de forma rapida y limpiar todo lo que teniamos guardado, recuerda que los AFNs no se guardan, solo existen en
+el modo de ejecucion

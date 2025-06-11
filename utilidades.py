@@ -1,6 +1,7 @@
 
 from os import system
 import os
+import json
 
 colores = [
     "\033[91m",  # Rojo
@@ -155,4 +156,3 @@ def SimbolosTerminales_noTerminales(gramatica,terminales,no_terminales):
     for t in sorted(terminales):
         print(f"| {t:<11} | {'Terminal':<15} |")
     print("=" * 45)
-

@@ -5,6 +5,7 @@ from Unir_Automatas import unirAutomatas
 from Menu_Thomson import AFNS
 from AnalizadorLexico import AnalizarLexicamente
 from MenuAnalisisSintatico import menuSintatico
+from Borrar_Editar import menuOpciones
 
 
 titulo = """
@@ -26,10 +27,11 @@ titulo = """
 menu_opciones = """
     \033[38;5;226m[\033[97m1\033[38;5;226m] \033[97mConstruir AFN mediante Thomsom
     \033[38;5;226m[\033[97m2\033[38;5;226m] \033[97mConstruir AFD
-    \033[38;5;226m[\033[97m3\033[38;5;226m] \033[97mUnion de Autómatas para Analizador Lexico    
+    \033[38;5;226m[\033[97m3\033[38;5;226m] \033[97mUnion de Autómatas para Analizador Lexico
     \033[38;5;226m[\033[97m4\033[38;5;226m] \033[97mAnalizador Lexico
     \033[38;5;226m[\033[97m5\033[38;5;226m] \033[97mAnalizador Sintatico
-    \033[38;5;226m[\033[97m6\033[38;5;226m] \033[97mSalir
+    \033[38;5;226m[\033[97m6\033[38;5;226m] \033[97mOpciones
+    \033[38;5;226m[\033[97m7\033[38;5;226m] \033[97mSalir
 \033[0m
 """
 
@@ -68,6 +70,8 @@ def menuPrincipal():
                     print("\t\nDiagrama generado con exito\n")
                     system("pause")
                     system("cls")
+            
+                
             case 4:
                 try:
                     AnalizarLexicamente()
@@ -82,7 +86,11 @@ def menuPrincipal():
                 system("cls")
                 menuSintatico()
 
-            case 6:
+            case 6: 
+                system("cls")
+                menuOpciones()
+
+            case 7:
                 system("color 7")
                 print("\n\tFin del programa\n")
                 system("pause")
