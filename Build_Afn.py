@@ -8,7 +8,7 @@ def crear_Afn(simbolo):
     q0 = Estado()
     q1 = Estado(es_aceptacion=True)
     
-    return AFN(q0, q1,[Transicion(q0,simbolo,q1)])
+    return AFN(q0, q1,[Transicion(q0,simbolo,q1)],"BASICO",[simbolo])
 
 #a|b
 def union_afn(afn1, afn2):
@@ -32,7 +32,7 @@ def union_afn(afn1, afn2):
     afn1.estado_aceptacion.es_aceptacion = False
     afn2.estado_aceptacion.es_aceptacion = False
 
-    return AFN(nuevo_inicial, nuevo_final, transiciones)
+    return AFN(nuevo_inicial, nuevo_final, transiciones,"UNION",[afn1,afn2])
 
 #a*
 def cierre_kleene(afn):
@@ -52,7 +52,7 @@ def cierre_kleene(afn):
     # Desactivar el estado de aceptación anterior
     afn.estado_aceptacion.es_aceptacion = False
 
-    return AFN(nuevo_inicial, nuevo_final, transiciones)
+    return AFN(nuevo_inicial, nuevo_final, transiciones,"KLEENE",[afn])
 
 # a?
 def operador_integorracion(afn):
@@ -78,7 +78,7 @@ def operador_integorracion(afn):
     afn.estado_aceptacion.es_aceptacion = False
 
     # Crear el nuevo AFN con las transiciones agregadas
-    return AFN(nuevo_inicial, nuevo_final, transiciones)#op
+    return AFN(nuevo_inicial, nuevo_final, transiciones,"OPCIONAL",[afn])#op
 
 #a+
 def operador_mas(afn):
@@ -108,7 +108,7 @@ def operador_mas(afn):
     afn.estado_aceptacion.es_aceptacion = False
 
     # Crear el nuevo AFN que representa `e+`
-    return AFN(nuevo_inicial, nuevo_final, transiciones)
+    return AFN(nuevo_inicial, nuevo_final, transiciones,"MAS",[afn])
 
 # afns ab
 def operador_concatenacion(afn1, afn2):
@@ -140,5 +140,5 @@ def operador_concatenacion(afn1, afn2):
     afn2.estado_aceptacion.es_aceptacion = False
 
     # Crear el nuevo AFN que representa la concatenación de e1°e2
-    return AFN(nuevo_inicial, nuevo_final, transiciones)
+    return AFN(nuevo_inicial, nuevo_final, transiciones,"CONCATENACION",[afn1,afn2])
 

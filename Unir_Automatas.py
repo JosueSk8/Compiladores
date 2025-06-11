@@ -8,117 +8,104 @@ from AFN import *
 from Tokens import asignarTokens
 from os import system
 
-def seleccionarAutomatas():  # Me devuelve la lista de los autómatas que seleccione
-    if verificarLongitud(2, AFNS):
-        
+def seleccionarAutomatas():
+    """
+    Permite seleccionar múltiples AFNs desde la lista AFNS.
+    Si se cancela (con Enter), se devuelven los AFNs previamente seleccionados a la lista original.
+    Retorna una lista de AFNs seleccionados o None si se cancela.
+    """
+    if verificarLongitud(1, AFNS):
         automatasSeleccionados = []
-        dic = {'yes': 1, 'no': 0}
 
         while True:
-            # Verifica si aún hay autómatas disponibles
             if not AFNS:
                 system("color D")
-                print("\n\tYa no hay automatas disponibles.\n")
+                print("\n\tYa no hay más autómatas disponibles.\n")
                 break
 
+            print("\nPresiona Enter paracancelar la selección.")
             automata = getAFN(AFNS)
+            if automata is None:
+                # Cancelación: revertimos los autómatas seleccionados
+                AFNS.extend(automatasSeleccionados)
+                system("color 4")
+                print("\n\tSelección cancelada. Se restauraron los autómatas a la lista original.\n")
+    
+                return None
+
             automatasSeleccionados.append(automata)
+            print(f"\n\tAutómata seleccionado:\n{automata}")
 
-            print(f"\n\tAutomata seleccionado.\n\n{automata}")
+            if not AFNS:
+                print("\n\tYa no hay más autómatas para seleccionar.\n")
+                break
 
-            while True:  # Bucle interno para manejar la excepción KeyError
-                system("color d")
-                opcion = input("\nDeseas agregar otro automata? yes/no\n\n>> ").strip().lower()
+            opcion = input("\n¿Deseas agregar otro autómata? (yes/no o Enter para cancelar)\n\n>> ").strip().lower()
+            if opcion == "":
+                # Cancelación: revertimos todos los seleccionados
+                AFNS.extend(automatasSeleccionados)
+                system("color 4")
+                print("\n\tSelección cancelada. Se restauraron los autómatas a la lista original.\n")
+                system("pause")
+                system("cls")
+                return None
+            elif opcion == "yes":
+                continue
+            elif opcion == "no":
+                break
+            else:
+                system("color 4")
+                print("\n\tOpción inválida. Escribe 'yes', 'no' o presiona Enter para cancelar.")
+                system("pause")
+                system("cls")
 
-                try:
-                    if dic[opcion]:
-                        # Si el usuario dice "yes" pero ya no hay más autómatas
-                        if not AFNS:
-                            print("\n\tYa no hay más automatas para seleccionar.\n")
-                            system("pause")
-                            system("cls")
-                            return automatasSeleccionados
+        return automatasSeleccionados if automatasSeleccionados else None
 
-                        print("\n\tSeleccione otro automata ")
-                        break  # Sale del bucle interno para pedir otro autómata
-                    else:
-                        print(f"\n\tAutomatas Seleccionados: {len(automatasSeleccionados)}")
-                        for automata in automatasSeleccionados:
-                            print(automata, end=" ")
-                        return automatasSeleccionados  # Retorna la lista final
-                except KeyError:
-                    system("color 4")  # Cambia color a rojo para resaltar el error
-                    print("\n\tOpcion invalida. Escribe 'yes' o 'no'.\n")
-                    system("pause")
-                    system("cls")
-
-    else: 
+    else:
         system("color 4")
-        print("\t\nCrea por lo menos 2 AFNS para poder usar esta opcion")
+        print("\n\tCrea por lo menos un AFN para poder usar esta opción\n")
         system("pause")
         system("cls")
-        return []
-    
+        return None
 
 
 
 def unirAutomatas():
-    """Une varios AFNs mediante un nuevo estado inicial con transiciones epsilon, evitando transiciones duplicadas."""
-    
+    """
+    Une varios AFNs en uno solo, creando un nuevo estado inicial con transiciones epsilon.
+    No hace nada si el usuario cancela la selección.
+    """
     afns = seleccionarAutomatas()
 
-    if afns != []:
-        # Crear el nuevo estado inicial
-        nuevo_inicial = Estado()
-        asignarTokens(afns)
-
-        # Crear transiciones epsilon hacia cada AFN
-        transiciones = [Transicion(nuevo_inicial, 'ε', afn.estado_inicial) for afn in afns]
-
-        # Usar sets para evitar duplicados
-        todos_estados = set()
-        todas_transiciones = set()
-
-        for afn in afns:
-            todos_estados.update(afn.estados)
-            todas_transiciones.update(afn.transiciones)
-
-        # Agregar el nuevo estado inicial y las transiciones epsilon
-        todos_estados.add(nuevo_inicial)
-        todas_transiciones.update(transiciones)
-
-        # Eliminar transiciones duplicadas: (origen, símbolo, destino) debe ser único
-        transiciones_unicas = set()
-        for t in todas_transiciones:
-            transiciones_unicas.add((t.origen, t.simbolo, t.destino))
-
-        # Crear las transiciones únicas nuevamente
-        transiciones_final = [Transicion(orig, sym, dest) for orig, sym, dest in transiciones_unicas]
-
-        # Crear un nuevo AFN unificado
-        afn_unificado = AFN(
-            nuevo_inicial,
-            None,  # Sin estado único de aceptación inicial por ahora
-            transiciones_final
-        )
-
-        # Añadir estados y alfabeto sin duplicar
-        afn_unificado.estados = list(todos_estados)
-
-        # Unir el alfabeto de todos los AFNs
-        for afn in afns:
-            afn_unificado.alfabeto.update(afn.alfabeto)
-
-        # Asignar un estado de aceptación al nuevo AFN unificado
-        # Por ejemplo, podemos tomar el último estado de aceptación de uno de los AFNs o crear uno nuevo
-        afn_unificado.estado_aceptacion = Estado()  # Crea un nuevo estado de aceptación o elige uno existente
-
-        return afn_unificado
-    
-    else:
+    if afns is None:
+        print("\n\tOperación cancelada. No se creó ningún autómata.\n")
         return None
 
-       
-    
-    
-    
+    # Crear el nuevo estado inicial
+    nuevo_inicial = Estado()
+    asignarTokens(afns)
+
+    transiciones = [Transicion(nuevo_inicial, 'ε', afn.estado_inicial) for afn in afns]
+
+    todos_estados = set()
+    todas_transiciones = set()
+
+    for afn in afns:
+        todos_estados.update(afn.estados)
+        todas_transiciones.update(afn.transiciones)
+
+    todos_estados.add(nuevo_inicial)
+    todas_transiciones.update(transiciones)
+
+    transiciones_unicas = {(t.origen, t.simbolo, t.destino) for t in todas_transiciones}
+    transiciones_final = [Transicion(orig, sym, dest) for orig, sym, dest in transiciones_unicas]
+
+    afn_unificado = AFN(nuevo_inicial, None, transiciones_final)
+    afn_unificado.estados = list(todos_estados)
+
+    for afn in afns:
+        afn_unificado.alfabeto.update(afn.alfabeto)
+
+    afn_unificado.estado_aceptacion = Estado()
+
+    return afn_unificado

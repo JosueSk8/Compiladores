@@ -4,31 +4,6 @@ from os import system
 from almacen import AFDS
 
 
-colores = [
-    "\033[91m",  # Rojo
-    "\033[92m",  # Verde
-    "\033[93m",  # Amarillo
-    "\033[94m",  # Azul
-    "\033[95m",  # Magenta
-    "\033[96m",  # Cian
-    "\033[97m",  # Blanco brillante
-    "\033[90m",  # Gris
-    "\033[38;5;208m",  # Naranja
-    "\033[38;5;226m",  # Amarillo neón
-    "\033[38;5;51m",   # Azul celeste
-    "\033[38;5;202m",  # Naranja oscuro
-    "\033[38;5;118m",  # Verde fosforescente
-    "\033[38;5;201m",  # Rosa fuerte
-    "\033[38;5;39m",   # Azul eléctrico
-    "\033[38;5;160m",  # Rojo fuego
-    "\033[38;5;127m",  # Magenta claro
-    "\033[38;5;33m",   # Azul petróleo
-    "\033[38;5;82m",   # Verde menta
-    "\033[38;5;225m"   # Lavanda
-]
-
-reset = "\033[0m"
-
 TOKEN_TYPES = {
     10: "PUNTO Y COMA",
     20: "FLECHA",
@@ -37,7 +12,6 @@ TOKEN_TYPES = {
     50: "ESPACIO"
 
 }
-
 
 
 class Lexema:
@@ -119,6 +93,8 @@ pregunta = "\033[38;5;196m¿\033[97mCómo deseas ingresar la cadena\033[38;5;196
 def AnalizarLexicamente():
     if verificarLongitud(1, AFDS):
         miAFD = Seleccionar(AFDS)
+        if miAFD is None:
+            return
 
         continuar = True
         while continuar:
@@ -128,11 +104,19 @@ def AnalizarLexicamente():
             print(f"{texto}")
     
             try:
-            
-                opcion = int(input(">> "))
+                entrada = input(">> ").strip()
+    
+                if entrada == "":
+                    system("color 4")
+                    print("\n\tSelección cancelada por el usuario.\n")
+                    system("pause")
+                    system("cls")
+                    return None  # o break, según el contexto
+
+                opcion = int(entrada)
             except ValueError:
                 system("color 4")
-                print("Error de entrada, digite un numero entero")
+                print("Error de entrada, digite un número entero")
                 system("pause")
                 system("cls")
                 continue

@@ -1,12 +1,13 @@
 from graphviz import Digraph
 
 class AFN:
-    contador = 1
+   
 
     def __init__(self, estado_inicial, estado_aceptacion, transiciones,tipo = None,operandos=None):
-        self.id = f"AFN {AFN.contador}"
-        AFN.contador += 1
-
+       
+        self.tipo = tipo
+        self.operandos = operandos
+        self.id = self.expresion_regular()   # Generar el ID como la expresión regular (después de establecer tipo y operandos)
         self.estado_inicial = estado_inicial
         self.estado_aceptacion = estado_aceptacion
         self.transiciones = transiciones

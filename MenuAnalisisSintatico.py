@@ -60,13 +60,15 @@ def menuSintatico():
 
                     system("color 4")
                     print("\n\tError de cadena")
+                    system("pause")
+                    system("cls")
 
                 except ZeroDivisionError:
                     system("color 4")
                     print("\n\n\tNo se permite las diviciones entre cero\n\n")
-
-                system("pause")
-                system("cls")
+                    system("pause")
+                    system("cls")
+                
             case 2:
                 gramaticasDegramaticas()
                 system("pause")
@@ -81,7 +83,7 @@ def menuSintatico():
                     system("color 4")
                     print("\n\t\tError al leer la gramatica\n")
 
-                system("pause")
+                
                 system("cls")
             case 4:
                 system("cls")
@@ -98,6 +100,8 @@ def calculadora():
     if verificarLongitud(1,AFDS):
 
         afd = Seleccionar(AFDS)
+        if afd is None:
+            return
         cadena = input("Digite una expresion Aritmetica : ")
         cadenaSimbolica = generar_cadena_simbólica(cadena,afd)
         tokens = lexemas(afd, cadena, cadenaSimbolica)
@@ -124,6 +128,9 @@ def calculadora():
     else:
         system("color d")
         print("\n\n\tNO hay AFNS")
+
+    system("pause")
+    system("cls")
 
 
 def gramaticasDegramaticas():
@@ -174,6 +181,9 @@ def AnalisisLL1():
         return
 
     seleccion = seleccionar_gramatica(GRAMATICAS)
+    if seleccion is None:
+        return
+    
     cadena_gramatica = seleccion["gramatica"]
 
     system("color 1")
@@ -200,7 +210,14 @@ def AnalisisLL1():
     imprimir_tabla_LL1(tabla_ll1)
 
     system("pause")
+
+    
+    AFD = Seleccionar(AFDS)  # Selección del AFD para la cadena sigma
+    if AFD is None:
+        return
+
     # Mapa de tokens simbólicos a enteros
+    system("color E")
     mapa = asignarToken_Terminal(terminales)
     mapa["$"] = 0
 
@@ -210,9 +227,10 @@ def AnalisisLL1():
         print(f"  {clave:<5} -> {valor:<5}")
     print("\n\n")
 
-    AFD = Seleccionar(AFDS)  # Selección del AFD para la cadena sigma
+    """ AFD = Seleccionar(AFDS)  # Selección del AFD para la cadena sigma
+    if AFD is None:
+        return"""
     
-
     while True:
         sigma = input("\nIngrese una cadena sigma: ")
         print("\n\n")

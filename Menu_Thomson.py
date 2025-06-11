@@ -11,7 +11,7 @@ from almacen import *
 #AFNS = [] #lista de los AFN's
 
 titulo = f"""
-\033[38;5;196m╔{'═' * 70}╗
+\033[38;5;196m╔{'═' * 72}╗
 \033[38;5;196m║\033[0m
 \033[38;5;196m║\033[0m    \033[38;5;196m████████╗██╗  ██╗ \033[38;5;208m██████╗ ███╗   ███╗███████╗ \033[38;5;21m██████╗ ███╗   ██╗    \033[38;5;196m║
 \033[38;5;196m║\033[0m    \033[38;5;196m╚══██╔══╝██║  ██║\033[38;5;208m██╔═══██╗████╗ ████║██╔════╝\033[38;5;21m██╔═══██╗████╗  ██║    \033[38;5;196m║
@@ -19,9 +19,9 @@ titulo = f"""
 \033[38;5;196m║\033[0m       \033[38;5;196m██║   ██╔══██║\033[38;5;208m██║   ██║██║╚██╔╝██║╚════██║\033[38;5;21m██║   ██║██║╚██╗██║    \033[38;5;196m║
 \033[38;5;196m║\033[0m       \033[38;5;196m██║   ██║  ██║\033[38;5;208m╚██████╔╝██║ ╚═╝ ██║███████║\033[38;5;21m╚██████╔╝██║ ╚████║    \033[38;5;196m║
 \033[38;5;196m║\033[0m       \033[38;5;196m╚═╝   ╚═╝  ╚═╝ \033[38;5;208m╚═════╝ ╚═╝     ╚═╝╚══════╝\033[38;5;21m ╚═════╝ ╚═╝  ╚═══╝    \033[38;5;196m║
-\033[38;5;196m║\033[0m                                                    
-\033[38;5;196m║\033[0m               \033[38;5;21m<\033[38;5;208mJosue_Sk8\033[38;5;21m>               \033[38;5;196m║
-\033[38;5;196m╚{'═' * 70}╝
+\033[38;5;196m║\033[0m                                                                                                               
+\033[38;5;196m║\033[0m               \033[38;5;21m<\033[38;5;208mJosue_Sk8\033[38;5;21m>                                              \033[38;5;196m║
+\033[38;5;196m╚{'═' * 72}╝
 \033[0m
 """
 
@@ -108,6 +108,9 @@ def crear_AFN_Basico_1():
 
     simbolo = input("Digite el simbolo de transicion: ")
 
+    if len(simbolo) > 1:
+        print(f"\n\tSolamente se tomara el valor : {simbolo[0]} para el AFN")
+
     afn = crear_Afn(simbolo[0])
     afn.tipo = "BASICO"
     afn.operandos = [simbolo[0]]
@@ -122,19 +125,46 @@ def crear_AFN_Basico_1():
     system("cls")
 
 def unir_2_AFNS_2():
-    if verificarLongitud(2,AFNS):  # verificamos que al menos existan 2 AFN´s
-
+    if verificarLongitud(2, AFNS):
         Afn_b = getAFN(AFNS)
+        if Afn_b is None:
+            return
         Afn_a = getAFN(AFNS)
+        if Afn_a is None:
+            AFNS.append(Afn_b)  # Revertimos el pop si se canceló la segunda selección
+            return
 
         union_Afn = union_afn(Afn_a, Afn_b)
         union_Afn.tipo = "UNION"
-        union_Afn.operandos = [Afn_a,Afn_b]
-
+        union_Afn.operandos = [Afn_a, Afn_b]
 
         AFNS.append(union_Afn)
         print(union_Afn)
+    else:
+        system("color 4")
+        print("\n\tNecesitas por lo menos crear 2 AFN´s para unir\n")
 
+    system("pause")
+    system("cls")
+
+
+
+def concatenar_2_AFN_3():
+    if verificarLongitud(2, AFNS):
+        Afn_a = getAFN(AFNS)
+        if Afn_a is None:
+            return
+        Afn_b = getAFN(AFNS)
+        if Afn_b is None:
+            AFNS.append(Afn_a)  # Revertimos el pop si se canceló la segunda selección
+            return
+
+        concatenar_Afn = operador_concatenacion(Afn_a, Afn_b)
+        concatenar_Afn.tipo = "CONCATENACION"
+        concatenar_Afn.operandos = [Afn_a, Afn_b]
+
+        AFNS.append(concatenar_Afn)
+        print(concatenar_Afn)
     else:
         system("color 4")
         print("\n\tNecesitas por lo menos crear 2 AFN´s para concatenar\n")
@@ -142,45 +172,31 @@ def unir_2_AFNS_2():
     system("pause")
     system("cls")
 
-def concatenar_2_AFN_3():
-    if verificarLongitud(2,AFNS):
-
-        Afn_a = getAFN(AFNS)
-        Afn_b = getAFN(AFNS)
-
-        concatenar_Afn = operador_concatenacion(Afn_a, Afn_b)
-        concatenar_Afn.tipo = "CONCATENACION"
-        concatenar_Afn.operandos = [Afn_a,Afn_b]
-
-        AFNS.append(concatenar_Afn)
-        print(concatenar_Afn)
-    else:
-        system("color 4")
-        print("\n\tNecesitas por lo menos crear 2 AFn´s para concatenar\n")
-
-    system("pause")
-    system("cls")
 
 def cerradura_mas():
-    if verificarLongitud(1,AFNS):
-
+    if verificarLongitud(1, AFNS):
         Afn_a = getAFN(AFNS)
+        if Afn_a is None:
+            return
 
         cerradura_Afn = operador_mas(Afn_a)
         cerradura_Afn.tipo = "MAS"
         cerradura_Afn.operandos = [Afn_a]
-        AFNS.append(cerradura_Afn)
 
+        AFNS.append(cerradura_Afn)
         print(cerradura_Afn)
     else:
         system("color 4")
         print("\n\tPrimero debes de crear un AFN\n")
+
     system("pause")
     system("cls")
 
 def cerradura_kleen():
-    if verificarLongitud(1,AFNS):
+    if verificarLongitud(1, AFNS):
         Afn_a = getAFN(AFNS)
+        if Afn_a is None:
+            return
 
         cerradura_Afn = cierre_kleene(Afn_a)
         cerradura_Afn.tipo = "KLEENE"
@@ -191,13 +207,16 @@ def cerradura_kleen():
     else:
         system("color 4")
         print("\n\tPrimero debes de crear un AFN\n")
+
     system("pause")
     system("cls")
 
-def operador_pregunta():
-    if verificarLongitud(1,AFNS):
 
+def operador_pregunta():
+    if verificarLongitud(1, AFNS):
         Afn_a = getAFN(AFNS)
+        if Afn_a is None:
+            return
 
         opcional_Afn = operador_integorracion(Afn_a)
         opcional_Afn.tipo = "OPCIONAL"
@@ -255,16 +274,18 @@ def crear_AFN_desde_ER():
 
 
 def leer_cadena_afn():
-    if verificarLongitud(1,AFNS):
+    if verificarLongitud(1, AFNS):
         afn = Seleccionar(AFNS)
+        if afn is None:
+            return
+
         cadena = input("Ingrese la cadena: ")
         alfabeto = list(afn.alfabeto)
+
         print(f"Cadena: {cadena}")
         print(f"Alfabeto: {alfabeto}")
 
-        # Verificar si todos los caracteres de la cadena están en el alfabeto
         if all(caracter in alfabeto for caracter in cadena):
-            # Si la cadena está formada solo por caracteres del alfabeto, procesamos la cadena
             if afn.procesar_cadena(cadena):
                 system("color 5")
                 print("\t\nCadena aceptada\n")
@@ -273,8 +294,7 @@ def leer_cadena_afn():
                 print("\t\nCadena no aceptada\n")
         else:
             system("color 4")
-            print("\t\nAlfabeto invalido: la cadena contiene caracteres no permitidos\n")
-
+            print("\t\nAlfabeto inválido: la cadena contiene caracteres no permitidos\n")
     else:
         system("color 4")
         print("\n\tPrimero debes de crear un AFN\n")
@@ -284,16 +304,20 @@ def leer_cadena_afn():
 
 
 
+
 def mostrarAFN():
-    if verificarLongitud(1,AFNS):
+    if verificarLongitud(1, AFNS):
         afn = Seleccionar(AFNS)
+        if afn is None:
+            return
+
         print("\t\n...Generando Diagrama...")
         afn.generar_diagrama("AFN")
-        print("\n\tDiagrama generado con exito\n\n")
+        print("\n\tDiagrama generado con éxito\n\n")
         print(afn)
     else:
         system("color 4")
-        print("\n\tNo hay AFNS por mostrar\t\n")
+        print("\n\tNo hay AFNs por mostrar\t\n")
 
     system("pause")
     system("cls")

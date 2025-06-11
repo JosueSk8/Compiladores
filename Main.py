@@ -17,8 +17,8 @@ titulo = """
                                                 \033[38;5;196m<\033[38;5;208mJosue_Sk8\033[38;5;196m>
 
     \033[38;5;196m{--------------------------------------------------------------------}
-           \033[38;5;208m{------------\033[97mAutomatas y Analizadores\033[38;5;208m-----------------}
-    \033[38;5;196m {--------------------------------------------------------------------}
+        \033[38;5;208m{-------------\033[97mAnalizador Lexico y Sintatico\033[38;5;208m-----------------}
+    \033[38;5;196m{--------------------------------------------------------------------}
 """
                                                                                                                        
 
@@ -71,8 +71,7 @@ def menuPrincipal():
             case 4:
                 try:
                     AnalizarLexicamente()
-                    system("pause")
-                    system("cls")
+                    
                 except TypeError:
                     system("color 4")
                     print("\n\tError este AFD no se puede analizar ya que no tiene tokens\n\t")

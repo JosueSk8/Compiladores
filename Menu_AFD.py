@@ -103,6 +103,8 @@ def CrearAFD_ER():
 def convertirAFN_AFD():
     if verificarLongitud(1, AFNS):
         afn = Seleccionar(AFNS)
+        if afn is None: 
+            return
         nuevoAFD = AFD(afn)
 
         nuevoAFD.imprimir_tabla_transiciones()
@@ -118,6 +120,8 @@ def convertirAFN_AFD():
 def mostrarAFD():
     if verificarLongitud(1, AFDS):
         afd = Seleccionar(AFDS)
+        if afd is None:
+            return
         print("...Generando Diagrama...")
         afd.generar_diagrama("mi_afd")
         print(afd)
@@ -131,6 +135,8 @@ def mostrarAFD():
 def LeerCadenaAFD():
     if verificarLongitud(1, AFDS):
         afd = Seleccionar(AFDS)
+        if afd is None:
+            return
         cadena = input("Ingrese la cadena: ")
         alfabeto = list(afd.alfabeto)  # Convertimos el conjunto en lista solo para imprimirlo
         print(f"Cadena: {cadena}")
