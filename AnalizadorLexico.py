@@ -1,7 +1,7 @@
 
 from utilidades import *
 from os import system
-from almacen import AFDS
+from almacen import cargar_afds
 
 
 TOKEN_TYPES = {
@@ -91,6 +91,7 @@ texto = """
 pregunta = "\033[38;5;196m¿\033[97mCómo deseas ingresar la cadena\033[38;5;196m?"
 
 def AnalizarLexicamente():
+    AFDS = cargar_afds("AFDS.json")
     if verificarLongitud(1, AFDS):
         miAFD = Seleccionar(AFDS)
         if miAFD is None:
@@ -125,6 +126,8 @@ def AnalizarLexicamente():
                     cadena = input("Ingrese la cadena:\n>> ")
                     system("cls")
                     analizarCadena(miAFD,cadena)
+                    system("pause")
+                    system("cls")
 
                 case 2:
                     cadena_real = input("\nEscriba la cadena real:\n>> ")
@@ -132,7 +135,8 @@ def AnalizarLexicamente():
 
                     cadena_simb = generar_cadena_simbólica(cadena_real, miAFD)
                     analizarCadenaConOriginal(miAFD, cadena_real, cadena_simb)
-
+                    system("pause")
+                    system("cls")
 
 
                 case _:
@@ -268,6 +272,7 @@ def repetir():
     while True:
         respueta = input(pregunta).strip().lower()
         if respueta in dic:
+            system("cls")   
             return dic[respueta]
         else:
             system("color 4")
