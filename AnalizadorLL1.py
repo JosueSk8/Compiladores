@@ -1,4 +1,5 @@
 
+from os import system
 
 def construir_tabla_LL1(gramatica, first, follow):
     tabla = {nt: {} for nt in gramatica}
@@ -79,23 +80,44 @@ def mostrar_tabla_simbolos(simbolos, tipo):
 
 
 def asignarToken_Terminal(terminales):
+    while True:
+        mapa = {}
+        print("\n\n\tAsigna un token numérico a cada símbolo terminal (Enter = reiniciar, S = salir)\n")
+        reiniciar = False
+        salir = False
 
-    mapa = {}
-    print("\n\n\tAsigna un token numérico a cada símbolo terminal\n")
+        for terminal in terminales:
+            while True:
+                entrada = input(f"Token para {terminal} : ").strip()
 
-    for terminal in terminales:
-        while True:
-            try:
-                token = int(input(f"Token para '{terminal}': "))
-                if token in mapa.values():
-                    print("⚠️ Ese token ya fue asignado. Usa un valor diferente.")
-                    continue
-                mapa[terminal] = token
+                if entrada == "":
+                    print("\n🔄 Reiniciando asignación de tokens...\n")
+                    reiniciar = True
+                    break
+
+                if entrada.lower() == "s":
+                    print("\n🚪 Saliendo al menú principal...\n")
+                    salir = True
+                    break
+
+                try:
+                    token = int(entrada)
+                    if token in mapa.values():
+                        print("⚠️ Ese token ya fue asignado. Usa un valor diferente.")
+                        continue
+                    mapa[terminal] = token
+                    break
+                except ValueError:
+                    print("❌ Entrada inválida. Por favor, ingresa un número entero.")
+            
+            if reiniciar or salir:
                 break
-            except ValueError:
-                print("❌ Entrada inválida. Por favor, ingresa un número entero.")
 
-    return mapa
+        if salir:
+            return None  # Sale al menú principal
+        if not reiniciar:
+            return mapa  # Finaliza y retorna el mapa si no hubo reinicio
+
 
 def analizar_ll1(tokens, tabla_ll1, simbolo_inicial, mapa, cadena_original):
     # Agregamos '$' al final para marcar fin
@@ -188,9 +210,11 @@ def imprimir_conjuntos(conjuntos, nombre):
         conjunto_str = ", ".join(sorted(conjunto))
         print(f"{simbolo:<10} -> {conjunto_str}")
     print("=" * 45)
+    print("\n")
 
 
 def imprimir_tabla_LL1(tabla):
+    system("color 6")
     simbolos_terminales = sorted({t for filas in tabla.values() for t in filas if t != 'ε'})
     encabezado = "| {:^10} ".format("NT") + "".join(f"| {t:^10} " for t in simbolos_terminales) + "|"
     print("\nTabla LL(1)")
@@ -206,5 +230,6 @@ def imprimir_tabla_LL1(tabla):
         fila_str += "|"
         print(fila_str)
     print("=" * len(encabezado))
+    print("\n")
     
 

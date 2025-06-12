@@ -337,7 +337,7 @@ def limpiar_archivos():
         for archivo in archivos:
             print(f"    - {archivo}")
         print("\n\t¿Estás seguro de que deseas continuar?\n")
-        print("\t[1] Sí, limpiar archivos\n")
+        print("\t[1] Sí, limpiar archivos")
         print("\t[2] No, volver al menú\n")
 
         try:

@@ -190,7 +190,7 @@
         "expresion": "Expresi\u00f3n desconocida"
     },
     {
-        "id": "AFD Expresiones Aritmeticas",
+        "id": "Expresiones Aritmeticas",
         "estados": [
             {
                 "nombre": "C",
@@ -314,7 +314,7 @@
         "expresion": "Expresi\u00f3n desconocida"
     },
     {
-        "id": "AFD Expresion Regular.",
+        "id": "Expresiones Regulares",
         "estados": [
             {
                 "nombre": "I",

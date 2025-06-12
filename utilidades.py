@@ -130,11 +130,12 @@ def imprimir_gramatica(gramatica_dict):
     E -> T Ep
     Ep -> OR T Ep | ε
     """
-    print("\n\tGramatica: \n\t")
+    print("\n\t\tGramatica: \n\t")
     for no_terminal, producciones in gramatica_dict.items():
         producciones_str = [" ".join(p) for p in producciones]
         linea = f"{no_terminal} -> {' | '.join(producciones_str)}"
-        print(linea)
+        print(f"\t{linea}")
+    print("\n")
 
 
 def SimbolosTerminales_noTerminales(gramatica,terminales,no_terminales):
@@ -156,3 +157,4 @@ def SimbolosTerminales_noTerminales(gramatica,terminales,no_terminales):
     for t in sorted(terminales):
         print(f"| {t:<11} | {'Terminal':<15} |")
     print("=" * 45)
+    print("\n")

@@ -2,7 +2,7 @@ from os import (system)
 from Menu_Thomson import menuThomson
 from Menu_AFD import  menuAFD
 from Unir_Automatas import unirAutomatas
-from Menu_Thomson import AFNS
+from Menu_Thomson import AFNS   
 from AnalizadorLexico import AnalizarLexicamente
 from MenuAnalisisSintatico import menuSintatico
 from Borrar_Editar import menuOpciones

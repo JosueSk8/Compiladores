@@ -1,6 +1,6 @@
 from os import system
 from E_Aritmeticas import DescensoAritmeticas,DescensoAritmeticasPostfija,convertir_postfija_simbolica_a_real,evaluar_postfija
-from almacen import AFD_GRAMATICA, AFDS, GRAMATICAS
+from almacen import AFD_GRAMATICA,cargar_afds, GRAMATICAS
 from Gramatica_De_Gramaticas import Gramatica
 from utilidades import verificarLongitud, Seleccionar, SimbolosTerminales_noTerminales
 from AnalizadorLexico import generar_cadena_simbólica,lexemas
@@ -96,7 +96,7 @@ def menuSintatico():
 
 
 def calculadora():
-
+    AFDS = cargar_afds("AFDS.json")
     if verificarLongitud(1,AFDS):
 
         afd = Seleccionar(AFDS)
@@ -212,7 +212,7 @@ def AnalisisLL1():
 
     system("pause")
 
-    
+    AFDS = cargar_afds("AFDS.json")
     AFD = Seleccionar(AFDS)  # Selección del AFD para la cadena sigma
     if AFD is None:
         return
@@ -220,6 +220,8 @@ def AnalisisLL1():
     # Mapa de tokens simbólicos a enteros
     system("color E")
     mapa = asignarToken_Terminal(terminales)
+    if mapa is None:
+        return
     mapa["$"] = 0
 
 
@@ -244,8 +246,10 @@ def AnalisisLL1():
         tabla_tokens_final = convertir_terminales_a_tokens_en_tabla(tabla_ll1, mapa)
 
         print("\n\n\tTokens numéricos de la cadena a analizar:\n")
-        print(tokens_numericos_sigma)
+        print(f"\t{tokens_numericos_sigma}")
         print("\n\n\n")
+        system("pause") 
+
         resultado = analizar_ll1(tokens_numericos_sigma, tabla_tokens_final, simbolo_inicial, mapa, sigma)
         print("\nResultado del análisis:", "✅ Cadena aceptada" if resultado else "❌ Error de análisis")
 
