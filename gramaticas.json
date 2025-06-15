@@ -6,5 +6,13 @@
     {
         "id": "Gramatica para Expresiones Aritmeticas",
         "gramatica": "E -> T Ep; Ep -> mas T Ep | menos T Ep | ε; T -> F Tp; Tp -> prod F Tp | div F Tp | ε; F -> pIzq E pDer | num;"
+    },
+    {
+        "id": "G prima Aritmetica",
+        "gramatica": "Ep -> E; E ->E + T | T; T -> T * F | F; F -> ( E ) | num;"
+    },
+     {
+        "id": "G prima E.R",
+        "gramatica": "Ep -> E; E ->E OR T | T; T -> T conc F | F; F -> ( E ) | simb;"
     }
 ]
