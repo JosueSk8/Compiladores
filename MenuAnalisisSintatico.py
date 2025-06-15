@@ -32,7 +32,7 @@ opciones = """
     \033[38;5;226m[\033[97m1\033[38;5;226m] \033[97mDescenso Recursivo calculadora
     \033[38;5;226m[\033[97m2\033[38;5;226m] \033[97mDescenso Recursivo gramaticas de gramaticas
     \033[38;5;226m[\033[97m3\033[38;5;226m] \033[97mAnalisis LL1
-    \033[38;5;226m[\033[97m4\033[38;5;226m] \033[97mAnalisis SLR
+    \033[38;5;226m[\033[97m4\033[38;5;226m] \033[97mAnalisis LR0
     \033[38;5;226m[\033[97m5\033[38;5;226m] \033[97mRegresar al menú principal
             """
 
@@ -332,6 +332,15 @@ def AnalisisSLR():
     follow = Follow(gramatica,first,simbolo_inicial)
 
     afd_lr0 = construir_afd_lr0(gramatica)
+    tabla_slr, producciones = construir_tabla_slr(afd_lr0, gramatica, follow, simbolo_inicial)
+
+    if tabla_slr is None:
+        return
+
+    # Ahora sí puedes imprimir la tabla
+    imprimir_tabla_lr(tabla_slr)
+    
+
 
 
     while True:  # Bucle interno para manejar respuesta "si" o "no"
@@ -350,7 +359,7 @@ def AnalisisSLR():
                             A, alfa, beta = item
                             produccion = ' '.join(alfa + ['•'] + beta)
                             print(f"  {A} → {produccion}")
-
+                    system("pause")
                     print("\n🔄 Transiciones:")
                     for (origen, simbolo), destino in afd_lr0.transiciones.items():
                         print(f"  I{origen} -- {simbolo} --> I{destino}")
@@ -377,9 +386,12 @@ def AnalisisSLR():
     if AFD is None:
         return
 
-    tabla_slr, producciones = construir_tabla_slr(afd_lr0, gramatica, follow, simbolo_inicial)
     
-    imprimir_tabla_slr(tabla_slr) #pausa
+    tabla_slr, producciones = construir_tabla_slr(afd_lr0, gramatica, follow, simbolo_inicial)
+  
+    
+    #imprimir_tabla_slr(tabla_slr) #pausa
+    #imprimir_tabla_lr(tabla_slr)
 
     print("\n\n\tTokens asignados a los símbolos terminales:\n\n")
     for clave, valor in mapa.items():
@@ -396,7 +408,7 @@ def AnalisisSLR():
 
         tokens_sigma = lexemas(AFD, sigma, cadena_simbolica)
         tokens_numericos_sigma = [token.token for token in tokens_sigma]
-        tokens_numericos_sigma.append(mapa["$"])  # Añadir fin de cadena
+        tokens_numericos_sigma.append(mapa["$"  ])  # Añadir fin de cadena
         
         mapa_inverso = {v:k for k,v in mapa.items()}
 
@@ -406,14 +418,10 @@ def AnalisisSLR():
         print("\n\n\n")
         system("pause") 
 
-        
         entrada_simbolos = traducir_lexemas_a_simbolos(tokens_sigma, mapa_inverso)
-        analizar_slr(tabla_slr, producciones, entrada_simbolos, mapa_inverso)
+        analizar_slr(tabla_slr, producciones, entrada_simbolos, mapa_inverso, tokens_sigma)
 
-
-
-       
-
+    
 
         while True:  # Bucle interno para manejar respuesta "si" o "no"
             system("color E")
