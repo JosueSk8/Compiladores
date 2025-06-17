@@ -171,6 +171,7 @@ def formatear_accion(accion):
     elif accion == 'acc' or accion == 'Aceptar':
         return 'acc'
     return str(accion) if accion else ""
+
 def formatear_accion(accion):
     if isinstance(accion, tuple):
         if accion[0] == 'd' or accion[0] == 'Cambio':
@@ -186,7 +187,6 @@ def formatear_accion(accion):
     return str(accion) if accion else ""
 
 def imprimir_tabla_lr(tabla_slr):
-    print("\n📘 Tabla LR(0)\n")
 
     # Extraer todos los símbolos presentes
     simbolos = set()

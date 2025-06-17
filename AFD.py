@@ -27,32 +27,52 @@ class AFD:
         self.estados = set(self.estados_AFD.values())
 
     def __str__(self):
-        resultado = f"AFD:\n"
+        resultado = f"\n\nAFD: {self.id}\n"
 
-        # Verificar si hay un estado inicial
+        # Estado inicial
         if self.estado_inicial:
-            resultado += f"Estado Inicial: {self.estado_inicial.nombre} (Token: {self.estado_inicial.getToken()})\n"
+            resultado += f"\nEstado Inicial: {self.estado_inicial.nombre} (Token: {self.estado_inicial.getToken()})\n"
         else:
-            resultado += "Estado Inicial: None\n"
+            resultado += "\nEstado Inicial: None\n"
 
         # Estados de aceptación con token
-        estados_aceptacion = [
-            f"{estado.nombre} (Token: {estado.getToken()})"
-            for estado in self.estados if estado.es_aceptacion
-        ]
-        resultado += f"Estados de Aceptación:\n"
+        resultado += "\nEstados de Aceptación:\n\n"
         for estado in self.estados:
             if estado.es_aceptacion:
                 resultado += f"{estado.nombre} (Token: {estado.getToken()})\n"
 
-        resultado += f"Alfabeto: Σ = {self.alfabeto}\n\n"
-        resultado += f"Expresión Regular: {self.expresion}\n\n"
+        # Alfabeto
+        resultado += f"\nAlfabeto: Σ = {self.alfabeto}\n"
+
+        # Recoger solo los símbolos que llevan a estados de aceptación con token
+        simbolo_token = {}
+        for transicion in self.transiciones_AFD:
+            destino = transicion.destino
+            if destino.es_aceptacion and destino.getToken() != -1:
+                simbolo = transicion.simbolo
+                token = destino.getToken()
+                if simbolo not in simbolo_token:
+                    simbolo_token[simbolo] = token
+
+        # Ordenar por token de menor a mayor
+        simbolos_ordenados = sorted(simbolo_token.items(), key=lambda item: item[1])
+
+        # Mostrar la tabla de símbolos y tokens
+        resultado += "\nSímbolos y Tokens :\n\n"
+        for simbolo, token in simbolos_ordenados:
+            resultado += f"  '{simbolo}' → Token: {token}\n"
+
+        # Expresión regular
+        resultado += f"\nExpresión Regular: {self.expresion}\n"
 
         # Transiciones
-        resultado += "Transiciones:\n\n"
-        resultado += "\n".join(str(t) for t in self.transiciones_AFD) + "\n"
+        resultado += "\nTransiciones:\n\n"
+        for t in self.transiciones_AFD:
+            resultado += f"{t}\n"
 
         return resultado
+
+    
 
     def to_dict(self):
         return {

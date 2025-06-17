@@ -14,9 +14,5 @@
     {
         "id": "Gp Arimetica completa",
         "gramatica": "Ep -> E; E -> E + T | E - T | T ; T -> T * F | T / F | F ; F -> ( E ) | num;"
-    },
-    {
-        "id": "Gramatica con recursividad",
-        "gramatica": "E -> E + T | E - T | T; T -> T * F | T / F | F; F -> ( E ) | num;"
     }
 ]

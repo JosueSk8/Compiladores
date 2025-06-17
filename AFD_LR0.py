@@ -1,5 +1,7 @@
 from graphviz import Digraph
 from AnalizadorSLR import closure,ir_a
+from collections import deque
+
 
 class AFD_LR0:
     def __init__(self):
@@ -38,7 +40,6 @@ class AFD_LR0:
 
 
 def construir_afd_lr0(gramatica):
-    from collections import deque
 
     afd = AFD_LR0()
     

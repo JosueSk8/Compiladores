@@ -10,6 +10,9 @@ from GuardarGramatica import *
 from utilidades import seleccionar_gramatica,imprimir_gramatica
 from AnalizadorSLR import *
 from AFD_LR0 import *
+from AnalizadorLR1 import * 
+from AnalizadorLALR import *
+
 
 titulo = """
 
@@ -32,8 +35,10 @@ opciones = """
     \033[38;5;226m[\033[97m1\033[38;5;226m] \033[97mDescenso Recursivo calculadora
     \033[38;5;226m[\033[97m2\033[38;5;226m] \033[97mDescenso Recursivo gramaticas de gramaticas
     \033[38;5;226m[\033[97m3\033[38;5;226m] \033[97mAnalisis LL1
-    \033[38;5;226m[\033[97m4\033[38;5;226m] \033[97mAnalisis LR0
-    \033[38;5;226m[\033[97m5\033[38;5;226m] \033[97mRegresar al menú principal
+    \033[38;5;226m[\033[97m4\033[38;5;226m] \033[97mAnalisis SLR
+    \033[38;5;226m[\033[97m5\033[38;5;226m] \033[97mAnalisis LR1
+    \033[38;5;226m[\033[97m6\033[38;5;226m] \033[97mAnalisis LALR
+    \033[38;5;226m[\033[97m7\033[38;5;226m] \033[97mRegresar al menú principal
             """
 
 
@@ -95,6 +100,20 @@ def menuSintatico():
                 
                 system("cls")
             case 5:
+                try: 
+                    AnalisisLR1()
+                except IndexError: 
+                    system("color 5")
+                    print("\n\t\tError al leer la gramatica\n")
+            case 6:
+                try: 
+                    AnalisisLALR()
+                except IndexError: 
+                    system("color 5")
+                    print("\n\t\tError al leer la gramatica\n")
+
+
+            case 7:
                 system("cls")
                 break
             case _:
@@ -112,6 +131,7 @@ def calculadora():
         if afd is None:
             return
         cadena = input("Digite una expresion Aritmetica : ")
+        print("\n\t\tCadena Analizada Lexicamente\n\n")
         cadenaSimbolica = generar_cadena_simbólica(cadena,afd)
         tokens = lexemas(afd, cadena, cadenaSimbolica)
 
@@ -253,6 +273,8 @@ def AnalisisLL1():
         print("\n\n")
         cadena_simbolica = generar_cadena_simbólica(sigma, AFD)
 
+
+        print("\n\t\tCadena Analizada Lexicamente\n\n")
         tokens_sigma = lexemas(AFD, sigma, cadena_simbolica)
         tokens_numericos_sigma = [token.token for token in tokens_sigma]
         tokens_numericos_sigma.append(mapa["$"])  # Añadir fin de cadena
@@ -281,7 +303,9 @@ def AnalisisLL1():
                     break  # Sale del bucle interno para analizar otra cadena
                 else:
                     system("color 4")
-                    print("\nSaliendo del análisis LL(1)...")
+                    print("\n\tPulsa Enter para salir\n\n")
+                    system("pause")
+                    system("cls")
                     return  # Sale completamente de la función
             except KeyError:
                 system("color 4")  # Color rojo para error
@@ -391,7 +415,7 @@ def AnalisisSLR():
   
     
     #imprimir_tabla_slr(tabla_slr) #pausa
-    #imprimir_tabla_lr(tabla_slr)
+    imprimir_tabla_lr(tabla_slr)
 
     print("\n\n\tTokens asignados a los símbolos terminales:\n\n")
     for clave, valor in mapa.items():
@@ -406,9 +430,10 @@ def AnalisisSLR():
         print("\n\n")
         cadena_simbolica = generar_cadena_simbólica(sigma, AFD)
 
+        print("\n\t\tCadena Analizada Lexicamente\n\n")
         tokens_sigma = lexemas(AFD, sigma, cadena_simbolica)
         tokens_numericos_sigma = [token.token for token in tokens_sigma]
-        tokens_numericos_sigma.append(mapa["$"  ])  # Añadir fin de cadena
+        tokens_numericos_sigma.append(mapa["$"])  # Añadir fin de cadena
         
         mapa_inverso = {v:k for k,v in mapa.items()}
 
@@ -435,9 +460,276 @@ def AnalisisSLR():
                     break  # Sale del bucle interno para analizar otra cadena
                 else:
                     system("color 4")
-                    print("\nSaliendo del análisis LL(1)...")
-                    return  # Sale completamente de la función
+                    print("\n\tPulsa Enter para salir\n\n")
+                    system("pause")
+                    system("cls")
+                    return  # Sale completamente de la funciónn
             except KeyError:
                 system("color 4")  # Color rojo para error
                 print("\n\tOpción inválida. Escribe 'si' o 'no'.\n")
                 system("pause")
+
+def AnalisisLR1():
+    AFDS = cargar_afds("AFDS.json")
+    GRAMATICAS = cargar_gramaticas()
+
+    if not verificarLongitud(1, GRAMATICAS):
+        system("color 4")
+        print("\n\n\tNo hay gramáticas. Por favor, crea una.")
+        system("pause")
+        return
+
+    if not verificarLongitud(1, AFDS):
+        system("color 4")
+        print("\n\n\tNo hay AFDS. Por favor, crea uno.")
+        system("pause")
+        return
+
+    seleccion = seleccionar_gramatica(GRAMATICAS)
+    if seleccion is None:
+        return
+
+    cadena_gramatica = seleccion["gramatica"]
+    gramatica = construir_gramatica_desde_cadena(cadena_gramatica)
+    system("color 1")
+    imprimir_gramatica(gramatica)
+    system("pause")
+
+    no_terminales = set(gramatica.keys())
+    terminales = set()
+    SimbolosTerminales_noTerminales(gramatica, terminales, no_terminales)
+    simbolo_inicial = list(gramatica.keys())[0]
+    system("pause")
+
+    first = First(gramatica)
+    first["$"] = {"$"}
+
+    estados, transiciones = items_LR1(gramatica, first, simbolo_inicial)
+    accion, goto = construir_tabla_LR1(estados, transiciones, gramatica)
+
+    if accion is None:
+        return
+
+    imprimir_tabla_lr1_corta(accion, goto, gramatica)
+    system("pause")
+
+    dic = {'si': 1, 'no': 0}
+
+    while True:
+        system("color E")
+        pregunta = "\t\n\n\033[38;5;196m¿\033[97mDeseas imprimir el AFD LR(1)\033[38;5;196m? \033[97msi / no\n\n>>"
+        opcion = input(pregunta).strip().lower()
+
+        try:
+            if dic[opcion]:
+                afd = construir_afd_lr1(estados, transiciones)
+                afd.mostrar_diagrama("afd_LR1")
+
+                print("\n🔁 Estados del AFD LR(1):")
+                for idx, estado in enumerate(afd.estados):
+                    print(f"\nEstado I{idx}:")
+                    for A, alfa, beta, a in estado:
+                        prod = ' '.join(alfa + ('•',) + beta)
+                        print(f"  {A} → {prod}, {a}")
+                print("\n🔄 Transiciones:")
+                for (origen, simbolo), destino in afd.transiciones.items():
+                    print(f"  I{origen} -- {simbolo} --> I{destino}")
+                system("pause")
+                break
+            else:
+                break
+        except KeyError:
+            system("color 4")
+            print("\n\tOpción inválida. Escribe 'si' o 'no'.\n")
+            system("pause")
+
+    # Preparar análisis de cadenas
+    system("color E")
+    mapa = asignarToken_Terminal(terminales)
+    if mapa is None:
+        return
+    mapa["$"] = 0
+
+    AFD = Seleccionar(AFDS)
+    if AFD is None:
+        return
+
+    print("\n\n\tTokens asignados a los símbolos terminales:\n\n")
+    for clave, valor in mapa.items():
+        print(f"  {clave:<5} -> {valor:<5}")
+    print("\n\n")
+
+    while True:
+        sigma = input("\nIngrese una cadena sigma: ")
+        print("\n\n")
+        cadena_simbolica = generar_cadena_simbólica(sigma, AFD)
+
+        print("\n\t\tCadena Analizada Lexicamente\n\n")
+        tokens_sigma = lexemas(AFD, sigma, cadena_simbolica)
+        tokens_str = [token.lexema for token in tokens_sigma]
+        tokens_simbolicos = [token.token for token in tokens_sigma] + [mapa["$"]]
+        mapa_inverso = {v: k for k, v in mapa.items()}
+
+        print("\n\n\tTokens numéricos de la cadena a analizar:\n")
+        print(f"\t{tokens_simbolicos}")
+        print("\n\n")
+        system("pause")
+
+        entrada_simbolos = traducir_lexemas_a_simbolos(tokens_sigma, mapa_inverso)
+        resultado = analizar_lr1(accion, goto, entrada_simbolos, simbolo_inicial, mapa_inverso, tokens_sigma)
+
+        print("\nResultado del análisis:", "✅ Cadena aceptada" if resultado else "❌ Error de análisis")
+
+        while True:
+            system("color E")
+            pregunta = "\t\n\n\033[38;5;196m¿\033[97mDeseas analizar otra cadena sigma\033[38;5;196m? \033[97msi / no\n\n>>"
+            opcion = input(pregunta).strip().lower()
+
+            try:
+                if dic[opcion]:
+                    system("cls")
+                    break
+                else:
+                    system("color 4")
+                    print("\n\tPulsa Enter para salir\n\n")
+                    system("pause")
+                    system("cls")
+                    return
+            except KeyError:
+                system("color 4")
+                print("\n\tOpción inválida. Escribe 'si' o 'no'.\n")
+                system("pause")
+
+
+def AnalisisLALR():
+    AFDS = cargar_afds("AFDS.json")
+    GRAMATICAS = cargar_gramaticas()
+
+    if not verificarLongitud(1, GRAMATICAS):
+        system("color 4")
+        print("\n\n\tNo hay gramáticas. Por favor, crea una.")
+        system("pause")
+        return
+
+    if not verificarLongitud(1, AFDS):
+        system("color 4")
+        print("\n\n\tNo hay AFDS. Por favor, crea uno.")
+        system("pause")
+        return
+
+    seleccion = seleccionar_gramatica(GRAMATICAS)
+    if seleccion is None:
+        return
+
+    cadena_gramatica = seleccion["gramatica"]
+    gramatica = construir_gramatica_desde_cadena(cadena_gramatica)
+    system("color 1")
+    imprimir_gramatica(gramatica)
+    system("pause")
+
+    no_terminales = set(gramatica.keys())
+    terminales = set()
+    SimbolosTerminales_noTerminales(gramatica, terminales, no_terminales)
+    simbolo_inicial = list(gramatica.keys())[0]
+    system("pause")
+
+    first = First(gramatica)
+    first["$"] = {"$"}
+
+    estados_lr1, transiciones_lr1 = items_LR1(gramatica, first, simbolo_inicial)
+    estados_lalr1, lr1_a_lalr1 = construir_estados_LALR1(estados_lr1)
+    estados_lalr1, accion, goto = construir_tabla_LALR1(estados_lr1, transiciones_lr1, gramatica)
+
+
+    if accion is None:
+        return
+    imprimir_tabla_lr1_corta(accion, goto, gramatica)
+    system("pause")
+
+    dic = {'si': 1, 'no': 0}
+
+    while True:
+        system("color E")
+        pregunta = "\t\n\n\033[38;5;196m¿\033[97mDeseas imprimir el AFD LALR(1)\033[38;5;196m? \033[97msi / no\n\n>>"
+        opcion = input(pregunta).strip().lower()
+
+        try:
+            if dic[opcion]:
+                afd = construir_afd_lalr1(estados_lr1, estados_lalr1, transiciones_lr1, lr1_a_lalr1)
+
+                afd.mostrar_diagrama("afd_LALR1")
+                print("\n🔁 Estados del AFD LALR(1):")
+                for idx, estado in enumerate(afd.estados):
+                    print(f"\nEstado I{idx}:")
+                    for A, alfa, beta, a in estado:
+                        prod = ' '.join(alfa + ('•',) + beta)
+                        print(f"  {A} → {prod}, {a}")
+                print("\n🔄 Transiciones:")
+                for (origen, simbolo), destino in afd.transiciones.items():
+                    print(f"  I{origen} -- {simbolo} --> I{destino}")
+                system("pause")
+                break
+            else:
+                break
+        except KeyError:
+            system("color 4")
+            print("\n\tOpción inválida. Escribe 'si' o 'no'.\n")
+            system("pause")
+
+    # Análisis de cadenas
+    system("color E")
+    mapa = asignarToken_Terminal(terminales)
+    if mapa is None:
+        return
+    mapa["$"] = 0
+
+    AFD = Seleccionar(AFDS)
+    if AFD is None:
+        return
+
+    print("\n\n\tTokens asignados a los símbolos terminales:\n\n")
+    for clave, valor in mapa.items():
+        print(f"  {clave:<5} -> {valor:<5}")
+    print("\n\n")
+
+    while True:
+        sigma = input("\nIngrese una cadena sigma: ")
+        print("\n\n")
+        cadena_simbolica = generar_cadena_simbólica(sigma, AFD)
+
+        print("\n\t\tCadena Analizada Lexicamente\n\n")
+        tokens_sigma = lexemas(AFD, sigma, cadena_simbolica)
+        tokens_str = [token.lexema for token in tokens_sigma]
+        tokens_simbolicos = [token.token for token in tokens_sigma] + [mapa["$"]]
+        mapa_inverso = {v: k for k, v in mapa.items()}
+
+        print("\n\n\tTokens numéricos de la cadena a analizar:\n")
+        print(f"\t{tokens_simbolicos}")
+        print("\n\n")
+        system("pause")
+
+        entrada_simbolos = traducir_lexemas_a_simbolos(tokens_sigma, mapa_inverso)
+        resultado = analizar_lalr(accion, goto, entrada_simbolos, simbolo_inicial, mapa_inverso, tokens_sigma)
+
+        print("\nResultado del análisis:", "✅ Cadena aceptada" if resultado else "❌ Error de análisis")
+
+        while True:
+            system("color E")
+            pregunta = "\t\n\n\033[38;5;196m¿\033[97mDeseas analizar otra cadena sigma\033[38;5;196m? \033[97msi / no\n\n>>"
+            opcion = input(pregunta).strip().lower()
+
+            try:
+                if dic[opcion]:
+                    system("cls")
+                    break
+                else:
+                    system("color 4")
+                    print("\n\tPulsa Enter para salir\n\n")
+                    system("pause")
+                    system("cls")
+                    return
+            except KeyError:
+                system("color 4")
+                print("\n\tOpción inválida. Escribe 'si' o 'no'.\n")
+                system("pause")
+

@@ -249,3 +249,19 @@ Al crear un AFD o gramatica ahora nos pedira un ID o podemos guardarlo con el no
 tambien se agrego la opcion de Opciones en el menu principal para editar el id de nuestro AFD o gramatica o podemos eliminarlo, tambien se agrego la opcion
 de restaurar archivos que simplemente nos ayuda a formatear de forma rapida y limpiar todo lo que teniamos guardado, recuerda que los AFNs no se guardan, solo existen en
 el modo de ejecucion
+
+
+#Analizador Sintatico LR(0)
+
+Para este analizador sintatico se requiere de una gramatica aumentada, por ejemplo: 
+Ep -> E; E -> E + T | E - T | T ; T -> T * F | T / F | F ; F -> ( E ) | num; 
+ya que si no cuenta con la produccion aumentada no podremos analizar sintaticamente LR(0).  
+
+la produccion aumentada es tener este termino al inicio de la gramatica (Ep -> E )
+
+Al momento de iniciar la gramatica nos preguntara si queremos imprimir el automata LR0, si deseamos imprimirlo nos generara un PDF con el automata , Luego nos imprimira la tabla  LR(0) donde la r significa reducir y el numero de a lado es el numero de regla. y la d de desplazamiento con el numero de regla
+
+#Asignacion de tokens a los simbolos terminales
+
+De igual manera debebos asignar tokens que coincida con el AFD como el ejemplo del Analizador LL(1) ya que si no fallara el analisis y tendremos problemas. si nuestros tokens fueron asignados de manera correcta, al momento de ingresar una cadena sigma que sera analizada por el analizador lexico  nos mostrara la tabla y un arreglo de numeros
+de tokens numericos que se analizaran. si nuestra cadena fue ingresada correctamente entonces obtendremos un resultante correcto
