@@ -46,6 +46,10 @@ class AnalizadorLexico:
         longitud = len(cadena)
 
         while i < longitud:
+            if cadena[i] == '\n':
+                i += 1
+                continue  # Ignorar saltos de línea reales
+
             estado_actual = self.afd.estado_inicial
             j = i
             ultimo_estado_aceptacion = None
@@ -70,18 +74,22 @@ class AnalizadorLexico:
 
                 j += 1
 
+            # Acepta también ε si el estado inicial es de aceptación
             if ultimo_estado_aceptacion:
                 lexema = cadena[i:posicion_ultimo]
                 token = ultimo_estado_aceptacion.getToken()
                 lexemas.append(Lexema(lexema, token, i))
                 i = posicion_ultimo
             else:
+                # Salta el error si es un salto de línea
+                if cadena[i] == '\n':
+                    i += 1
+                    continue
                 system("color 4")
                 print(f"Error léxico en posición {i}: carácter inesperado '{cadena[i]}'")
-                i += 1  # Avanza para no quedarse en bucle infinito
+                i += 1
 
         return lexemas
-
 
 
 texto = """
