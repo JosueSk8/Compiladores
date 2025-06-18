@@ -1,5 +1,6 @@
 from First_Follow import * 
 from AFD_LR1 import *
+from os import system
 
 
 class ItemLR1:
@@ -119,13 +120,14 @@ def construir_tabla_LR1(estados, transiciones, gramatica):
         for prod in gramatica[cabeza]:
             producciones.append((cabeza, prod))
 
-    # ✅ Verificar que la gramática esté aumentada: Ep -> ...
+    # Verificar que la gramática esté aumentada: Ep -> ...
     simbolo_inicial = list(gramatica.keys())[0]
     if len(gramatica[simbolo_inicial]) != 1 or len(gramatica[simbolo_inicial][0]) != 1:
+        system("color 4")
         print(f"\n❌ ERROR: Tu símbolo inicial '{simbolo_inicial}' no parece ser una producción aumentada válida como: Ep → E")
         print("   Asegúrate de que la gramática comience con una producción única como 'Ep -> E'\n")
-        import os
-        os.system("pause")  # Solo funciona en Windows
+        system("pause")
+        system("cls")
         return None, None
 
     for i, estado in enumerate(estados):
@@ -136,16 +138,16 @@ def construir_tabla_LR1(estados, transiciones, gramatica):
                 if destino is not None:
                     j = estados.index(destino)
                     if simbolo not in gramatica:  # terminal
-                        accion[(i, simbolo)] = ('shift', j)
+                        accion[(i, simbolo)] = ('Cambio', j)
                     else:
                         goto[(i, simbolo)] = j
             else:
                 if item.cabeza == simbolo_inicial and item.lookahead == '$':
-                    accion[(i, '$')] = ('accept',)
+                    accion[(i, '$')] = ('Aceptar',)
                 else:
                     prod = (item.cabeza, item.antes_punto)
                     if prod in producciones:
-                        accion[(i, item.lookahead)] = ('reduce', prod)
+                        accion[(i, item.lookahead)] = ('Reducir', prod)
                     else:
                         print(f"\n❌ ERROR: La producción {item.cabeza} → {' '.join(item.antes_punto)} no está en la gramática.")
                         print("   Verifica que no falte alguna producción.")
@@ -162,9 +164,9 @@ def formatear_accion_corto(accion, goto=False, producciones=None):
     if accion is None:
         return ""
     tipo = accion[0]
-    if tipo == 'shift':
+    if tipo == 'Cambio':
         return f"d{accion[1]}"
-    elif tipo == 'reduce':
+    elif tipo == 'Reducir':
         cabeza, cuerpo = accion[1]
         if producciones:
             try:
@@ -174,7 +176,7 @@ def formatear_accion_corto(accion, goto=False, producciones=None):
                 return "r?"
         else:
             return "r"
-    elif tipo == 'accept':
+    elif tipo == 'Aceptar':
         return "acc"
     return ""
 
@@ -189,7 +191,6 @@ def obtener_lista_producciones(gramatica):
 
 
 def imprimir_tabla_lr1_corta(accion, goto, gramatica):
-    print("\n\tTabla LR(1)")
     producciones = obtener_lista_producciones(gramatica)
 
     # Recolectar todos los símbolos
@@ -249,13 +250,13 @@ def analizar_lr1(accion, goto, tokens, simbolo_inicial, mapa_inverso, lexemas_or
             print(f"\n❌ Error sintáctico: no hay acción para estado {estado} y símbolo '{simbolo}'")
             return False
 
-        if accion_actual[0] == 'shift':
+        if accion_actual[0] == 'Cambio':
             _, estado_siguiente = accion_actual
             pila.append(simbolo)
             pila.append(estado_siguiente)
             puntero += 1
 
-        elif accion_actual[0] == 'reduce':
+        elif accion_actual[0] == 'Reducir':
             cabeza, produccion = accion_actual[1]
             longitud = len(produccion)
             elementos_a_sacar = 2 * longitud
@@ -272,6 +273,6 @@ def analizar_lr1(accion, goto, tokens, simbolo_inicial, mapa_inverso, lexemas_or
 
             pila.append(siguiente_estado)
 
-        elif accion_actual[0] == 'accept':
+        elif accion_actual[0] == 'Aceptar':
             print("\n✅ Cadena aceptada por el análisis LR(1).")
             return True

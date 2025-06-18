@@ -152,7 +152,7 @@ def AnalizarLexicamente():
         print("\n\tNo existe ningún AFD por el momento")
 
 
-def generar_cadena_simbólica(cadena, AFD):
+"""def generar_cadena_simbólica(cadena, AFD):
     resultado = ""
     simbolos = list(AFD.alfabeto)  # evita duplicados
 
@@ -170,7 +170,40 @@ def generar_cadena_simbólica(cadena, AFD):
         else:
             resultado += caracter
 
+    return resultado"""
+
+def generar_cadena_simbólica(cadena, AFD):
+    resultado = ""
+    simbolos = set(AFD.alfabeto)  # set para búsquedas rápidas
+    i = 0
+
+    while i < len(cadena):
+        # Detectar salto de línea como dos caracteres: \n
+        if i + 1 < len(cadena) and cadena[i] == '\\' and cadena[i + 1] == 'n':
+            if '\\' in simbolos and 'n' in simbolos:
+                resultado += '\\n'
+                i += 2
+                continue
+
+        c = cadena[i]
+
+        if c.isdigit() and 'D' in simbolos:
+            resultado += 'D'
+        elif c.isalpha() and 'L' in simbolos:
+            resultado += 'L'
+        elif c == ' ' and 'S' in simbolos:
+            resultado += 'S'
+        elif c == '\t' and 'T' in simbolos:
+            resultado += 'T'
+        elif c in simbolos:
+            resultado += c
+        else:
+            resultado += c  # dejar tal cual si no se reconoce
+
+        i += 1
+
     return resultado
+
 
 
 def analizarCadena(AFD, cadena):

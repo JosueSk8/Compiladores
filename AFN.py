@@ -129,24 +129,33 @@ class AFN:
         else:
             return "Expresión desconocida"
 
-
-
-
     def generar_diagrama(self, filename="afn"):
         dot = Digraph(format="pdf")
-        dot.attr(rankdir="LR")  # Cambiar la orientación a horizontal
+        dot.attr(rankdir="LR")  # Orientación izquierda a derecha
 
         # Estado inicial fantasma
         dot.node("", shape="point")
         dot.node(self.estado_inicial.nombre, shape="circle")
 
+        # Función para escapar correctamente los símbolos especiales
+        def escapar_simbolo(simbolo):
+            if simbolo is None:
+                return ""
+            simbolo = simbolo.replace("\\", r"\\")  # Escapa backslash
+            simbolo = simbolo.replace("\n", r"\\n")  # Escapa newline
+            simbolo = simbolo.replace("\t", r"\\t")  # Escapa tabulador
+            simbolo = simbolo.replace("\"", r"\\\"")  # Escapa comillas dobles (opcional)
+            return simbolo
+
         # Agregar estados y transiciones
         for t in self.transiciones:
             dot.node(t.origen.nombre, shape="doublecircle" if t.origen.es_aceptacion else "circle")
             dot.node(t.destino.nombre, shape="doublecircle" if t.destino.es_aceptacion else "circle")
-            dot.edge(t.origen.nombre, t.destino.nombre, label=t.simbolo)
-        # Agregar transición desde el estado inicial fantasma
+            label = escapar_simbolo(t.simbolo)
+            dot.edge(t.origen.nombre, t.destino.nombre, label=label)
+
+        # Transición desde estado inicial fantasma
         dot.edge("", self.estado_inicial.nombre)
 
-        # Generar el diagrama
+        # Generar y mostrar el diagrama
         dot.render(filename, view=True)

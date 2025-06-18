@@ -1,11 +1,9 @@
-from os import system
 from E_Aritmeticas import DescensoAritmeticas,DescensoAritmeticasPostfija,convertir_postfija_simbolica_a_real,evaluar_postfija
-from almacen import AFD_GRAMATICA,cargar_afds, GRAMATICAS
+from almacen import AFD_GRAMATICA,cargar_afds
 from Gramatica_De_Gramaticas import Gramatica
 from utilidades import verificarLongitud, Seleccionar, SimbolosTerminales_noTerminales
 from AnalizadorLexico import generar_cadena_simbólica,lexemas
 from AnalizadorLL1 import * 
-from First_Follow import First,Follow
 from GuardarGramatica import *
 from utilidades import seleccionar_gramatica,imprimir_gramatica
 from AnalizadorSLR import *
@@ -497,6 +495,7 @@ def AnalisisLR1():
 
     no_terminales = set(gramatica.keys())
     terminales = set()
+    system("color b")
     SimbolosTerminales_noTerminales(gramatica, terminales, no_terminales)
     simbolo_inicial = list(gramatica.keys())[0]
     system("pause")
@@ -509,7 +508,8 @@ def AnalisisLR1():
 
     if accion is None:
         return
-
+    system("color 6")
+    print("\n\tTabla LR(1)")
     imprimir_tabla_lr1_corta(accion, goto, gramatica)
     system("pause")
 
@@ -563,7 +563,7 @@ def AnalisisLR1():
         sigma = input("\nIngrese una cadena sigma: ")
         print("\n\n")
         cadena_simbolica = generar_cadena_simbólica(sigma, AFD)
-
+        system("color E")
         print("\n\t\tCadena Analizada Lexicamente\n\n")
         tokens_sigma = lexemas(AFD, sigma, cadena_simbolica)
         tokens_str = [token.lexema for token in tokens_sigma]
@@ -626,7 +626,7 @@ def AnalisisLALR():
     system("color 1")
     imprimir_gramatica(gramatica)
     system("pause")
-
+    system("color b")
     no_terminales = set(gramatica.keys())
     terminales = set()
     SimbolosTerminales_noTerminales(gramatica, terminales, no_terminales)
@@ -643,6 +643,8 @@ def AnalisisLALR():
 
     if accion is None:
         return
+    system("color 6")
+    print("\n\tTabla LRLR")
     imprimir_tabla_lr1_corta(accion, goto, gramatica)
     system("pause")
 

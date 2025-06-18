@@ -344,46 +344,47 @@ class AFD:
 
         return estado_actual.es_aceptacion  # Devuelve True si terminó en estado de aceptación
 
-    
-    def generar_diagrama_1(self, filename="afd"): #primera vez al iniciar el programa
+    def generar_diagrama_1(self, filename="afd"):
         dot = Digraph(format="pdf")
         dot.attr(rankdir="LR")
 
-        # Estado inicial fantasma
         dot.node("", shape="point")
         dot.edge("", self.estado_inicial.nombre)
 
-        # Crear nodos para cada estado
         for conjunto, estado in self.estados_AFD.items():
             forma = "doublecircle" if estado.es_aceptacion else "circle"
             dot.node(estado.nombre, shape=forma)
 
-        # Agregar transiciones
         for transicion in self.transiciones_AFD:
-            dot.edge(transicion.origen.nombre, transicion.destino.nombre, label=transicion.simbolo)
+            simbolo = self._escapar_simbolo_graphviz(transicion.simbolo)
+            dot.edge(transicion.origen.nombre, transicion.destino.nombre, label=simbolo)
 
-        # Generar el diagrama
         dot.render(filename, view=True)
 
-        
-    def generar_diagrama_2(self, filename="afd"): #despues de reiniciar el programa
+    def _escapar_simbolo_graphviz(self, simbolo):
+        if simbolo is None:
+            return ""
+        simbolo = str(simbolo)
+        simbolo = simbolo.replace("\\", r"\\")  # Escapa la barra invertida
+        simbolo = simbolo.replace("\n", r"\\n")  # Escapa salto de línea
+        simbolo = simbolo.replace("\"", r"\\\"")  # Escapa comillas
+        return simbolo
+
+    def generar_diagrama_2(self, filename="afd"):
         dot = Digraph(format="pdf")
         dot.attr(rankdir="LR")
-    
-        # Estado inicial fantasma
+
         dot.node("", shape="point")
         dot.edge("", self.estado_inicial.nombre)
-    
-        # Crear nodos para cada estado
+
         for estado in self.estados:
             forma = "doublecircle" if estado in self.estados_aceptacion else "circle"
             dot.node(estado.nombre, shape=forma)
-    
-        # Agregar transiciones
-        for transicion in self.transiciones_AFD:
-            dot.edge(transicion.origen.nombre, transicion.destino.nombre, label=transicion.simbolo)
 
-        # Generar el diagrama
+        for transicion in self.transiciones_AFD:
+            simbolo = self._escapar_simbolo_graphviz(transicion.simbolo)
+            dot.edge(transicion.origen.nombre, transicion.destino.nombre, label=simbolo)
+
         dot.render(filename, view=True)
 
     def generar_diagrama(self, filename="afd"):

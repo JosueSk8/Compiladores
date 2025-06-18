@@ -32,7 +32,7 @@ class AFD_LR1:
             dot.edge(str(origen), str(destino), label=simbolo)
 
         salida = dot.render(nombre_archivo, view=True)
-        print(f"\n✅ Diagrama LALR(1) generado: {salida}")
+        print(f"\n✅ Diagrama LALR generado: {salida}")
 
 
 def construir_afd_lalr1(estados_lalr1, transiciones_lr1, lr1_a_lalr1):
