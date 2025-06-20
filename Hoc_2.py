@@ -1,6 +1,5 @@
 import tkinter as tk
 from tkinter import messagebox
-from os import system
 
 from AnalizadorLL1 import construir_gramatica_desde_cadena
 from AnalizadorSLR import traducir_lexemas_a_simbolos
@@ -12,6 +11,7 @@ from AnalizadorLALR import *
 variables = {}
 
 def Hoc2():
+    system("cls")
     def analizar_desde_textbox():
         cadena = entrada.get("1.0", tk.END).strip()
         if not cadena:
@@ -25,16 +25,24 @@ def Hoc2():
     ventana = tk.Tk()
     ventana.title("HOC 2 - Asignaciones y Expresiones")
     ventana.geometry("600x480")
+    ventana.configure(bg="#0d7ae1")  # Fondo azul
 
-    tk.Label(ventana, text="Ingresa instrucciones (una por línea):", font=("Arial", 12)).pack(pady=5)
+    try:
+        ventana.iconbitmap("dragon.ico")  # Icono
+    except Exception as e:
+        print(f"⚠️ No se pudo cargar el icono: {e}")
 
-    entrada = tk.Text(ventana, height=20, width=70, font=("Courier", 11))
+    tk.Label(ventana, text="Ingresa instrucciones (una por línea):",
+             font=("Arial", 12), bg="#0d7ae1", fg="black").pack(pady=5)  # Texto negro
+
+    entrada = tk.Text(ventana, height=20, width=70, font=("Courier", 11), bg="white")
     entrada.pack(padx=10, pady=10)
 
     tk.Button(ventana, text="Analizar", command=analizar_desde_textbox,
-              bg="#1976D2", fg="white", font=("Arial", 11)).pack(pady=10)
+              bg="green", fg="white", font=("Arial", 11)).pack(pady=10)  # Botón verde
 
     ventana.mainloop()
+
 
 
 def evaluar_expresion_como_texto(tokens, variables):

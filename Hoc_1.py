@@ -11,33 +11,36 @@ from tkinter import messagebox
 from os import system
 
 def Hoc1():
+    system("cls")
     def analizar_desde_textbox():
-        # Captura el contenido del Text (con saltos de línea reales)
         cadena = entrada.get("1.0", tk.END).strip()
         if not cadena:
             messagebox.showwarning("Aviso", "Por favor escribe al menos una expresión.")
             return
         try:
-            # Llamamos a Hock_1 con la cadena capturada
             Hock_1_desde_ventana(cadena)
         except Exception as e:
             messagebox.showerror("Error", f"Ocurrió un error:\n{e}")
 
-    # Ventana principal
     ventana = tk.Tk()
-    ventana.title("HOC 1 - Analizador de Expresiones")
-    ventana.geometry("600x480")
+    ventana.title("HOC 1 - Analizador de Expresiones Aritmeticas")
+    ventana.geometry("700x500")
+    ventana.configure(bg="#0d7ae1")
 
-    # Etiqueta
-    tk.Label(ventana, text="Ingresa expresiones aritméticas (una por línea):", font=("Arial", 12)).pack(pady=5)
+    try:
+        ventana.iconbitmap("dragon.ico")
+    except Exception as e:
+        print(f"⚠️ No se pudo cargar el icono: {e}")
 
-    # Caja de texto multilínea
-    entrada = tk.Text(ventana, height=20, width=70, font=("Courier", 11))
+    tk.Label(ventana, text="Ingresa expresiones o asignaciones (una por línea):",
+             font=("Arial", 12), bg="#0d7ae1", fg="black").pack(pady=5)  # ← Color del texto cambiado a negro
+
+    global entrada
+    entrada = tk.Text(ventana, height=22, width=80, font=("Courier", 11), bg="white")
     entrada.pack(padx=10, pady=10)
 
-    # Botón analizar
     tk.Button(ventana, text="Analizar", command=analizar_desde_textbox,
-              bg="#4CAF50", fg="white", font=("Arial", 11)).pack(pady=10)
+              bg="green", fg="white", font=("Arial", 11)).pack(pady=10)  # ← Botón verde
 
     ventana.mainloop()
 

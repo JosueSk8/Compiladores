@@ -30,13 +30,13 @@ titulo = """
 
 opciones = """
             
-    \033[38;5;226m[\033[97m1\033[38;5;226m] \033[97mDescenso Recursivo calculadora
-    \033[38;5;226m[\033[97m2\033[38;5;226m] \033[97mDescenso Recursivo gramaticas de gramaticas
-    \033[38;5;226m[\033[97m3\033[38;5;226m] \033[97mAnalisis LL1
-    \033[38;5;226m[\033[97m4\033[38;5;226m] \033[97mAnalisis SLR
-    \033[38;5;226m[\033[97m5\033[38;5;226m] \033[97mAnalisis LR1
-    \033[38;5;226m[\033[97m6\033[38;5;226m] \033[97mAnalisis LALR
-    \033[38;5;226m[\033[97m7\033[38;5;226m] \033[97mRegresar al menú principal
+    \033[38;5;196m[\033[97m1\033[38;5;196m] \033[97mDescenso Recursivo calculadora
+    \033[38;5;196m[\033[97m2\033[38;5;196m] \033[97mDescenso Recursivo gramaticas de gramaticas
+    \033[38;5;196m[\033[97m3\033[38;5;196m] \033[97mAnalisis LL1
+    \033[38;5;196m[\033[97m4\033[38;5;196m] \033[97mAnalisis SLR
+    \033[38;5;196m[\033[97m5\033[38;5;196m] \033[97mAnalisis LR1
+    \033[38;5;196m[\033[97m6\033[38;5;196m] \033[97mAnalisis LALR
+    \033[38;5;196m[\033[97m7\033[38;5;196m] \033[97mRegresar al menú principal
             """
 
 

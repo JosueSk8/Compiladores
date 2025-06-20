@@ -6,6 +6,7 @@ from Menu_Thomson import AFNS
 from AnalizadorLexico import AnalizarLexicamente
 from MenuAnalisisSintatico import menuSintatico
 from Borrar_Editar import menuOpciones
+from MenuHoc import  menuHoc
 
 
 titulo = """
@@ -30,8 +31,9 @@ menu_opciones = """
     \033[38;5;226m[\033[97m3\033[38;5;226m] \033[97mUnion de Autómatas para Analizador Lexico
     \033[38;5;226m[\033[97m4\033[38;5;226m] \033[97mAnalizador Lexico
     \033[38;5;226m[\033[97m5\033[38;5;226m] \033[97mAnalizador Sintatico
-    \033[38;5;226m[\033[97m6\033[38;5;226m] \033[97mOpciones
-    \033[38;5;226m[\033[97m7\033[38;5;226m] \033[97mSalir
+    \033[38;5;226m[\033[97m6\033[38;5;226m] \033[97mHoc´s
+    \033[38;5;226m[\033[97m7\033[38;5;226m] \033[97mOpciones
+    \033[38;5;226m[\033[97m8\033[38;5;226m] \033[97mSalir
 \033[0m
 """
 
@@ -85,12 +87,15 @@ def menuPrincipal():
             case 5:
                 system("cls")
                 menuSintatico()
+            case 6:
+                system("cls")
+                menuHoc()
 
-            case 6: 
+            case 7:
                 system("cls")
                 menuOpciones()
 
-            case 7:
+            case 8:
                 system("color 7")
                 print("\n\tFin del programa\n")
                 system("pause")

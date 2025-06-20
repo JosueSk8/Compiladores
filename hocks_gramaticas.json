@@ -1,13 +1,17 @@
 [
   {
-    "id": "Hock 1",
+    "id": "Hoc 1",
     "gramatica": "Ep -> list; list -> expr list | expr | ε; expr -> expr + expr | expr - expr | expr * expr | expr / expr | ( expr ) | num;"
   },
 
    {
-    "id": "Hock 2",
+    "id": "Hoc 2",
     "gramatica": "Ep -> list; list -> list inst | inst ; inst -> id = expr | expr ; expr -> expr + expr | expr - expr | expr * expr | expr / expr | ( expr ) | num | id ;"
-  }
+  },
 
+  {
+    "id": "Hoc 3",
+    "gramatica": "Ep -> list ; list -> list inst | inst ; inst -> id = expr | expr ; expr -> expr + term | expr - term | term ; term -> term * factor | term / factor | factor ; factor -> base | base ^ factor ; base -> - base | funcion ( expr ) | ( expr ) | num | id ;"
+  }
 
 ]
