@@ -1,5 +1,5 @@
-from AFD_LALR import *
-from AnalizadorLR1 import ItemLR1
+from AFDS_AFNS.AFD_LALR import *
+from Analizadores.AnalizadorLR1 import ItemLR1
 from collections import defaultdict
 from os import system
 

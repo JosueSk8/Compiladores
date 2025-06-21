@@ -1,11 +1,11 @@
 #from Menu_Thomson import AFNS
-from Menu_Thomson import verificarLongitud
-from Menu_Thomson import getAFN
-from Menu_Thomson import AFNS
-from Estados import Estado
-from Transicion import Transicion
-from AFN import *
-from Tokens import asignarTokens
+from Menus.Menu_Thomson import verificarLongitud
+from Menus.Menu_Thomson import getAFN
+from Menus.Menu_Thomson import AFNS
+from AFDS_AFNS.Estados import Estado
+from AFDS_AFNS.Transicion import Transicion
+from AFDS_AFNS.AFN import *
+from Utilidades.Tokens import asignarTokens
 from os import system
 
 def seleccionarAutomatas():

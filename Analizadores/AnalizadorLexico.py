@@ -1,7 +1,7 @@
 
-from utilidades import *
+from Utilidades.utilidades import *
 from os import system
-from almacen import cargar_afds
+from Almacen.almacen import cargar_afds
 
 
 TOKEN_TYPES = {
@@ -99,7 +99,7 @@ texto = """
 pregunta = "\033[38;5;196m¿\033[97mCómo deseas ingresar la cadena\033[38;5;196m?"
 
 def AnalizarLexicamente():
-    AFDS = cargar_afds("AFDS.json")
+    AFDS = cargar_afds("Almacen/AFDS.json")
     if verificarLongitud(1, AFDS):
         miAFD = Seleccionar(AFDS)
         if miAFD is None:
@@ -159,26 +159,6 @@ def AnalizarLexicamente():
         system("color 4")
         print("\n\tNo existe ningún AFD por el momento")
 
-
-"""def generar_cadena_simbólica(cadena, AFD):
-    resultado = ""
-    simbolos = list(AFD.alfabeto)  # evita duplicados
-
-    for caracter in cadena:
-        if caracter.isdigit() and 'D' in simbolos:
-            resultado += 'D'
-        elif caracter.isalpha() and 'L' in simbolos:
-            resultado += 'L'
-        elif caracter == ' ' and 'S' in simbolos:
-            resultado += 'S'
-        elif caracter == '\t' and 'T' in simbolos:
-            resultado += 'T'
-        elif caracter in simbolos:
-            resultado += caracter
-        else:
-            resultado += caracter
-
-    return resultado"""
 
 def generar_cadena_simbólica(cadena, AFD):
     resultado = ""

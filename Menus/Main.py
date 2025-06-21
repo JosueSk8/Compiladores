@@ -1,12 +1,12 @@
 from os import (system)
-from Menu_Thomson import menuThomson
-from Menu_AFD import  menuAFD
-from Unir_Automatas import unirAutomatas
-from Menu_Thomson import AFNS   
-from AnalizadorLexico import AnalizarLexicamente
-from MenuAnalisisSintatico import menuSintatico
-from Borrar_Editar import menuOpciones
-from MenuHoc import  menuHoc
+from Menus.Menu_Thomson import menuThomson
+from Menus.Menu_AFD import  menuAFD
+from Utilidades.Unir_Automatas import unirAutomatas
+from Menus.Menu_Thomson import AFNS
+from Analizadores.AnalizadorLexico import AnalizarLexicamente
+from Menus.MenuAnalisisSintatico import menuSintatico
+from Almacen.Borrar_Editar import menuOpciones
+from Menus.MenuHoc import  menuHoc
 
 
 titulo = """
@@ -22,7 +22,6 @@ titulo = """
         \033[38;5;208m{-------------\033[97mAnalizador Lexico y Sintatico\033[38;5;208m-----------------}
     \033[38;5;196m{--------------------------------------------------------------------}
 """
-                                                                                                                       
 
 
 menu_opciones = """

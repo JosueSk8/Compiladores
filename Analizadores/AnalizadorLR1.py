@@ -1,5 +1,3 @@
-from First_Follow import * 
-from AFD_LR1 import *
 from os import system
 
 

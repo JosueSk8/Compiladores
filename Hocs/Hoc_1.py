@@ -1,10 +1,11 @@
-from AnalizadorLL1 import construir_gramatica_desde_cadena
-from AnalizadorSLR import traducir_lexemas_a_simbolos
-from almacen import cargar_afds,cargar_gramaticas
-from AnalizadorLexico import *
-from AnalizadorLR1 import *
-from AnalizadorLALR import *
-from E_Aritmeticas import DescensoAritmeticasPostfija, convertir_postfija_simbolica_a_real, evaluar_postfija
+from Analizadores.AnalizadorLL1 import construir_gramatica_desde_cadena
+from Analizadores.AnalizadorSLR import traducir_lexemas_a_simbolos
+from Almacen.almacen import cargar_gramaticas
+from Analizadores.AnalizadorLexico import *
+from Analizadores.AnalizadorLR1 import *
+from Analizadores.AnalizadorLALR import *
+from DescensoRecursivo.E_Aritmeticas import DescensoAritmeticasPostfija, convertir_postfija_simbolica_a_real, evaluar_postfija
+from Utilidades.First_Follow import *
 
 import tkinter as tk
 from tkinter import messagebox
@@ -28,7 +29,7 @@ def Hoc1():
     ventana.configure(bg="#0d7ae1")
 
     try:
-        ventana.iconbitmap("dragon.ico")
+        ventana.iconbitmap("Utilidades/dragon.ico")
     except Exception as e:
         print(f"⚠️ No se pudo cargar el icono: {e}")
 
@@ -74,9 +75,9 @@ def evaluar_entrada_hoc1(cadena, afd, clase_postfija, convertir_postfija, evalua
     return resultados
 
 def Hock_1_desde_ventana(cadena):
-    afds = cargar_afds("AFD_Hocks.json")
+    afds = cargar_afds("Almacen/AFD_Hocks.json")
     afd = afds[0]
-    gramaticas = cargar_gramaticas("hocks_gramaticas.json")
+    gramaticas = cargar_gramaticas("Almacen/hocks_gramaticas.json")
     gramatica = gramaticas[0]["gramatica"]
 
     mapa = {

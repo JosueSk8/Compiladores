@@ -1,7 +1,6 @@
 
 from os import system
-import os
-import json
+
 
 colores = [
     "\033[91m",  # Rojo

@@ -1,12 +1,9 @@
-
-from os import system
-
-from ER_DescensoRecursivo import ExpresionRegularPostfija, ExpresionRegular
+from DescensoRecursivo.ER_DescensoRecursivo import ExpresionRegularPostfija
 from Menu_Thomson import construir_AFN
-from utilidades import *
-from GuardarAFD import*
-from almacen import *
-from AnalizadorLexico import generar_cadena_simbólica,lexemas
+from Utilidades.utilidades import *
+from Almacen.GuardarAFD import*
+from Almacen.almacen import *
+from Analizadores.AnalizadorLexico import generar_cadena_simbólica,lexemas
 
 titulo = """
 
@@ -122,7 +119,7 @@ def convertirAFN_AFD():
     system("cls")
 
 def mostrarAFD():
-    AFDS = cargar_afds("AFDS.json")
+    AFDS = cargar_afds("Almacen/AFDS.json")
     if verificarLongitud(1, AFDS):
         afd = Seleccionar(AFDS)
         if afd is None:
@@ -138,7 +135,7 @@ def mostrarAFD():
 
 
 def LeerCadenaAFD():
-    AFDS = cargar_afds("AFDS.json")
+    AFDS = cargar_afds("Almacen/AFDS.json")
 
     if verificarLongitud(1, AFDS):
         afd = Seleccionar(AFDS)

@@ -1,7 +1,7 @@
 import json
 import os
 
-ARCHIVO_GRAMATICAS = "gramaticas.json"
+ARCHIVO_GRAMATICAS = ("Almacen/gramaticas.json")
 
 
 def guardar_gramatica(nueva_gramatica, archivo=ARCHIVO_GRAMATICAS):

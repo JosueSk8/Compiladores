@@ -1,7 +1,7 @@
 from graphviz import Digraph
 import itertools
-from Estados import Estado
-from Transicion import Transicion
+from AFDS_AFNS.Estados import Estado
+from AFDS_AFNS.Transicion import Transicion
 import json
 
 

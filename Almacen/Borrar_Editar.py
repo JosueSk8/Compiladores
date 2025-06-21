@@ -1,6 +1,6 @@
-from os import system,path
+from os import system
 import json
-from almacen import cargar_afds,cargar_gramaticas
+from Almacen.almacen import cargar_afds,cargar_gramaticas
 
 
 

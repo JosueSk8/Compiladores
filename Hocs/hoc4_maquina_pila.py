@@ -59,7 +59,7 @@ def assign():
     variables[nombre] = valor
 
 def pop_():
-    if pila:  # ✅ Solo hacer pop si hay algo
+    if pila:  #  Solo hacer pop si hay algo
         pila.pop()
 
 
@@ -71,8 +71,8 @@ def ejecutar(codigo):
         op = inst[0]
         arg = inst[1] if len(inst) > 1 else None
 
-        print(f"\n▶ Ejecutando: {op} {arg if arg is not None else ''}")  # ✅ AÑADIDO
-        print(f"📌 Pila antes: {pila}")  # ✅ AÑADIDO
+        print(f"\n▶ Ejecutando: {op} {arg if arg is not None else ''}")
+        print(f"📌 Pila antes: {pila}")
 
         if op == 'constpush': constpush(arg)
         elif op == 'varpush': varpush(arg)
@@ -92,7 +92,7 @@ def ejecutar(codigo):
             a = pila.pop()
             pila.append(int(a))
         elif op == 'stop': 
-            print("✅ Fin de ejecución.")  # ✅ AÑADIDO
+            print("✅ Fin de ejecución.")
             break
 
-        print(f"📦 Pila después: {pila}")  # ✅ AÑADIDO
+        print(f"📦 Pila después: {pila}")

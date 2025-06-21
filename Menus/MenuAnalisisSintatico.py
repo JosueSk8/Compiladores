@@ -1,15 +1,17 @@
-from E_Aritmeticas import DescensoAritmeticas,DescensoAritmeticasPostfija,convertir_postfija_simbolica_a_real,evaluar_postfija
-from almacen import AFD_GRAMATICA,cargar_afds
-from Gramatica_De_Gramaticas import Gramatica
-from utilidades import verificarLongitud, Seleccionar, SimbolosTerminales_noTerminales
-from AnalizadorLexico import generar_cadena_simbólica,lexemas
-from AnalizadorLL1 import * 
-from GuardarGramatica import *
-from utilidades import seleccionar_gramatica,imprimir_gramatica
-from AnalizadorSLR import *
-from AFD_LR0 import *
-from AnalizadorLR1 import * 
-from AnalizadorLALR import *
+from DescensoRecursivo.E_Aritmeticas import DescensoAritmeticas,DescensoAritmeticasPostfija,convertir_postfija_simbolica_a_real,evaluar_postfija
+from Almacen.almacen import AFD_GRAMATICA,cargar_afds
+from DescensoRecursivo.Gramatica_De_Gramaticas import Gramatica
+from Utilidades.utilidades import verificarLongitud, Seleccionar, SimbolosTerminales_noTerminales
+from Analizadores.AnalizadorLexico import generar_cadena_simbólica,lexemas
+from Analizadores.AnalizadorLL1 import *
+from Almacen.GuardarGramatica import *
+from Utilidades.utilidades import seleccionar_gramatica,imprimir_gramatica
+from Utilidades.First_Follow import *
+from Analizadores.AnalizadorSLR import *
+from AFDS_AFNS.AFD_LR0 import *
+from AFDS_AFNS.AFD_LR1 import *
+from Analizadores.AnalizadorLR1 import *
+from Analizadores.AnalizadorLALR import *
 
 
 titulo = """
@@ -122,7 +124,7 @@ def menuSintatico():
 
 
 def calculadora():
-    AFDS = cargar_afds("AFDS.json")
+    AFDS = cargar_afds("Almacen/AFDS.json")
     if verificarLongitud(1,AFDS):
 
         afd = Seleccionar(AFDS)
@@ -199,9 +201,9 @@ def gramaticasDegramaticas():
 
 
 def AnalisisLL1():
-    AFDS = cargar_afds("AFDS.json")
+    AFDS = cargar_afds("Almacen/AFDS.json")
     GRAMATICAS = cargar_gramaticas()
-    #Verificar que exita al menos una gramatica y un AFD en el almacen para usar esta opcion
+    #Verificar que exita al menos una gramatica y un AFD en el Almacen para usar esta opcion
     if not verificarLongitud(1, GRAMATICAS):
         system("color 4")
         print("\n\n\tNo hay gramáticas. Por favor, crea una.")
@@ -312,9 +314,9 @@ def AnalisisLL1():
 
 
 def AnalisisSLR():
-    AFDS = cargar_afds("AFDS.json")
+    AFDS = cargar_afds("Almacen/AFDS.json")
     GRAMATICAS = cargar_gramaticas()
-    #Verificar que exita al menos una gramatica y un AFD en el almacen para usar esta opcion
+    #Verificar que exita al menos una gramatica y un AFD en el Almacen para usar esta opcion
     if not verificarLongitud(1, GRAMATICAS):
         system("color 4")
         print("\n\n\tNo hay gramáticas. Por favor, crea una.")
@@ -468,7 +470,7 @@ def AnalisisSLR():
                 system("pause")
 
 def AnalisisLR1():
-    AFDS = cargar_afds("AFDS.json")
+    AFDS = cargar_afds("Almacen/AFDS.json")
     GRAMATICAS = cargar_gramaticas()
 
     if not verificarLongitud(1, GRAMATICAS):
@@ -602,7 +604,7 @@ def AnalisisLR1():
 
 
 def AnalisisLALR():
-    AFDS = cargar_afds("AFDS.json")
+    AFDS = cargar_afds("Almacen/AFDS.json")
     GRAMATICAS = cargar_gramaticas()
 
     if not verificarLongitud(1, GRAMATICAS):

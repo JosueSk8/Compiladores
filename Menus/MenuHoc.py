@@ -1,7 +1,7 @@
-from Hoc_1 import Hoc1
-from Hoc_2 import Hoc2
-from Hoc_3 import Hoc3
-from Hoc_4 import Hoc4
+from Hocs.Hoc_1 import Hoc1
+from Hocs.Hoc_2 import Hoc2
+from Hocs.Hoc_3 import Hoc3
+from Hocs.Hoc_4 import Hoc4
 from os import system
 
 ORANGE = "\033[38;5;208m"  # naranja vibrante (índice 208 en 256‑colores)

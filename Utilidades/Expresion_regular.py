@@ -1,4 +1,4 @@
-import Menu_Thomson as Thomson
+from Menus import Menu_Thomson as Thomson
 
 
 def construir_AFN(expresion):

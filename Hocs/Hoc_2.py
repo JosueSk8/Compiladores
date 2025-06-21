@@ -1,12 +1,13 @@
 import tkinter as tk
 from tkinter import messagebox
 
-from AnalizadorLL1 import construir_gramatica_desde_cadena
-from AnalizadorSLR import traducir_lexemas_a_simbolos
-from almacen import cargar_afds, cargar_gramaticas
-from AnalizadorLexico import *
-from AnalizadorLR1 import *
-from AnalizadorLALR import *
+from Analizadores.AnalizadorLL1 import construir_gramatica_desde_cadena
+from Analizadores.AnalizadorSLR import traducir_lexemas_a_simbolos
+from Almacen.almacen import cargar_gramaticas
+from Analizadores.AnalizadorLexico import *
+from Analizadores.AnalizadorLR1 import *
+from Analizadores.AnalizadorLALR import *
+from Utilidades.First_Follow import *
 
 variables = {}
 
@@ -28,7 +29,7 @@ def Hoc2():
     ventana.configure(bg="#0d7ae1")  # Fondo azul
 
     try:
-        ventana.iconbitmap("dragon.ico")  # Icono
+        ventana.iconbitmap("Utilidades/dragon.ico")  # Icono
     except Exception as e:
         print(f"⚠️ No se pudo cargar el icono: {e}")
 
@@ -63,10 +64,10 @@ def evaluar_expresion_como_texto(tokens, variables):
 
 def Hock_2_desde_ventana(cadena):
     variables.clear()
-    afds = cargar_afds("AFD_Hocks.json")
+    afds = cargar_afds("Almacen/AFD_Hocks.json")
     afd = afds[1]
 
-    gramaticas = cargar_gramaticas("hocks_gramaticas.json")
+    gramaticas = cargar_gramaticas("Almacen/hocks_gramaticas.json")
     gramatica = gramaticas[1]["gramatica"]
 
     mapa = {

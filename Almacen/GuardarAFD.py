@@ -1,6 +1,6 @@
 import json
 import os
-from AFD import AFD
+from AFDS_AFNS.AFD import AFD
 
 ARCHIVO_JSON = "AFDS.json"
 

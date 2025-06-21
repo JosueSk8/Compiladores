@@ -1,14 +1,11 @@
 
-from Build_Afn import *
-from Expresion_regular import *
-from AnalizadorLexico import *
-from ER_DescensoRecursivo import ExpresionRegular, ExpresionRegularPostfija
-from utilidades import *
-from almacen import *
+from AFDS_AFNS.Build_Afn import *
+from Utilidades.Expresion_regular import *
+from Analizadores.AnalizadorLexico import *
+from DescensoRecursivo.ER_DescensoRecursivo import ExpresionRegular, ExpresionRegularPostfija
+from Utilidades.utilidades import *
+from Almacen.almacen import *
 
-
-#Frontend
-#AFNS = [] #lista de los AFN's
 
 titulo = f"""
 \033[38;5;196m╔{'═' * 72}╗
@@ -232,9 +229,6 @@ def operador_pregunta():
     system("cls")
 
 
-
-
-
 def crear_AFN_desde_ER():
     expresion = input("Ingrese la expresión regular: ")
 
@@ -301,9 +295,6 @@ def leer_cadena_afn():
 
     system("pause")
     system("cls")
-
-
-
 
 def mostrarAFN():
     if verificarLongitud(1, AFNS):

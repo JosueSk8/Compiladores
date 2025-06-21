@@ -1,5 +1,5 @@
 from graphviz import Digraph
-from AnalizadorSLR import closure,ir_a
+from Analizadores.AnalizadorSLR import closure,ir_a
 from collections import deque
 
 

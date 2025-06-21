@@ -1,6 +1,6 @@
-from Estados import Estado
-from Transicion import Transicion
-from AFN import AFN
+from AFDS_AFNS.Estados import Estado
+from AFDS_AFNS.Transicion import Transicion
+from AFDS_AFNS.AFN import AFN
 
 #Backend
 #Crear un AFn Basico
