@@ -11,6 +11,8 @@ from Analizadores.AnalizadorLALR import construir_tabla_LALR1
 from DescensoRecursivo.GeneradorInstruccionesHoc5 import GeneradorInstruccionesHoc5
 from DescensoRecursivo.EvaladorHoc5 import EvaluadorHoc5
 from Analizadores.AnalizadorLL1 import construir_gramatica_desde_cadena
+from Utilidades.Arbol import  imprimir_arbol,graficar_arbol
+
 
 # Mapa de símbolos del AFD → terminales esperados por la gramática
 mapa_inverso = {
@@ -71,13 +73,17 @@ def Hock_5_desde_ventana(cadena=None):
 
     entrada_simbolos.append('$')
 
-    correcto = analizar_lalr(accion, goto, entrada_simbolos, simbolo_inicial, mapa_inverso, tokens)
+    correcto ,arbol= analizar_lalr(accion, goto, entrada_simbolos, simbolo_inicial, mapa_inverso, tokens)
     if not correcto:
         print("❌ Error sintáctico.")
         return
 
     generador = GeneradorInstruccionesHoc5(tokens_filtrados)
-    instrucciones = generador.analizar()
+    instrucciones = generador.analizar(arbol)
+
+    print("\n🌳 Árbol Sintáctico Generado:")
+    imprimir_arbol(arbol)
+    graficar_arbol(arbol, "salida/arbol_hoc5")
 
     print("\n📤 Instrucciones generadas:")
     for inst in instrucciones:
