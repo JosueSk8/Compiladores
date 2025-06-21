@@ -2,9 +2,6 @@
 import math
 
 
-from AnalizadorLexico import lexemas, generar_cadena_simbólica
-from almacen import cargar_afds
-
 class DescensoFuncionesPostfija:
     def __init__(self, tokens):
         self.tokens = tokens
@@ -106,17 +103,17 @@ class DescensoFuncionesPostfija:
                
             return {'ok': False}
 
+
         # Paréntesis
-        if self.token_actual.token == 50:  # (
+        if self.token_actual.token == 60:  # (
             self.avanzar()
             e = self.E()
             if not e['ok']:
                 return {'ok': False}
-            if self.aceptar(60):  # )
+            if self.aceptar(70):  # ) ← corrección aquí
                 return {'ok': True, 's': e['s']}
             return {'ok': False}
-        
-        
+
         # Número o constante como valor directo
         if self.token_actual.token in (70, 80):
             valor = self.token_actual.lexema
@@ -223,59 +220,4 @@ palabras_reservadas = {
     "int":107,
     "abs":108
 }
-variables = {}
-
-def probar_cadena(cadena):
-    afd = cargar_afds("AFDS.json")[-1]  # Usa el AFD HOCK 3
-    cadenaSimbolica = generar_cadena_simbólica(cadena, afd)
-    tokens = lexemas(afd, cadena, cadenaSimbolica, mostrar=True)  # mostrar en True para ver los tokens
-    corregir_tokens(tokens) 
-
-    tokens = [tok for tok in tokens if tok.token != 100]
-
-
-    print("\n📦 Tokens detectados:")
-    for lex in tokens:
-        print(f"Lexema: '{lex.lexema}' | Token: {lex.token}")
-
-    # Reemplazo de funciones matemáticas
-    for lex in tokens:
-        if lex.token == 80 and lex.lexema in palabras_reservadas:
-            lex.token = palabras_reservadas[lex.lexema]
-
-    print("\n🧪 Tokens después del reemplazo (si aplica):")
-    for lex in tokens:
-        print(f"Lexema: '{lex.lexema}' | Token: {lex.token}")
-
-    if not tokens:
-        print("⚠️ No se detectaron tokens.")
-        return
-
-    if len(tokens) >= 3 and tokens[0].token == 110 and tokens[1].token == 110:
-        # Asignación: id = expr
-        var_nombre = tokens[0].lexema
-        tokens_expr = tokens[2:]
-        print(f"\n✏️ Detectada asignación: {var_nombre} = ...")
-
-        parser = DescensoFuncionesPostfija(tokens_expr)
-        postfija = parser.analizar()
-        print("📤 Postfija generada:", postfija)
-
-        if postfija:
-            valor = evaluar_postfija(postfija, variables)
-            variables[var_nombre] = valor
-            print(f"✅ {var_nombre} = {valor}")
-        else:
-            print("❌ Error sintáctico en la parte de la expresión.")
-    else:
-        print(f"\n🔍 No es asignación, se intentará evaluar como expresión:")
-        parser = DescensoFuncionesPostfija(tokens)
-        postfija = parser.analizar()
-        print("📤 Postfija generada:", postfija)
-
-        if postfija:
-            valor = evaluar_postfija(postfija, variables)
-            print(f"✅ Resultado: {valor}")
-        else:
-            print("❌ Error sintáctico en expresión directa.")
 

@@ -1,7 +1,6 @@
 import tkinter as tk
 from tkinter import messagebox
 from os import system
-
 from AnalizadorLexico import generar_cadena_simbólica, lexemas
 from AnalizadorLALR import analizar_lalr
 from AnalizadorLL1 import construir_gramatica_desde_cadena
@@ -36,9 +35,9 @@ for t in (101, 102, 103, 104, 105, 106, 107, 108, 109):
     mapa_inverso[t] = 'funcion'
 
 def Hock_3_desde_ventana(cadena=None):
+    variables.clear()
     afds = cargar_afds("AFD_Hocks.json")
     afd = afds[2]  # HOC 3
-
     gramaticas = cargar_gramaticas("hocks_gramaticas.json")
     gramatica = gramaticas[2]["gramatica"]
     migramatica = construir_gramatica_desde_cadena(gramatica)

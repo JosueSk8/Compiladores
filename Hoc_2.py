@@ -62,6 +62,7 @@ def evaluar_expresion_como_texto(tokens, variables):
 
 
 def Hock_2_desde_ventana(cadena):
+    variables.clear()
     afds = cargar_afds("AFD_Hocks.json")
     afd = afds[1]
 
