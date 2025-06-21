@@ -10,8 +10,12 @@
   },
 
   {
-    "id": "Hoc 3",
+    "id": "Hoc 3 y 4",
     "gramatica": "Ep -> list ; list -> list inst | inst ; inst -> id = expr | expr ; expr -> expr + term | expr - term | term ; term -> term * factor | term / factor | factor ; factor -> base | base ^ factor ; base -> - base | funcion ( expr ) | ( expr ) | num | id ;"
-  }
+  },
+  {
+  "id": "Hoc 5",
+  "gramatica": "Ep -> lista ; lista -> lista inst | inst ; inst -> id = expr pyc | print ( expr ) pyc | if ( expr ) bloque elseParte | while ( expr ) bloque | bloque ; elseParte -> else bloque | ε ; bloque -> { lista } ; expr -> expr && expr | expr !! expr | expr > expr | expr >= expr | expr < expr | expr <= expr | expr == expr | expr != expr | expr + expr | expr - expr | expr * expr | expr / expr | ( expr ) | num | id ;"
+}
 
 ]

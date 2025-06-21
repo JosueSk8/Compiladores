@@ -2,6 +2,7 @@ from Hocs.Hoc_1 import Hoc1
 from Hocs.Hoc_2 import Hoc2
 from Hocs.Hoc_3 import Hoc3
 from Hocs.Hoc_4 import Hoc4
+from Hocs.Hoc_5 import Hoc5
 from os import system
 
 ORANGE = "\033[38;5;208m"  # naranja vibrante (índice 208 en 256‑colores)
@@ -26,7 +27,8 @@ opciones = """
     \033[92m[\033[97m2\033[92m]\033[97m Hoc 2 Asignacion de variables
     \033[92m[\033[97m3\033[92m]\033[97m Hoc 3 Asignacion de Funciones
     \033[92m[\033[97m4\033[92m]\033[97m Hoc 4 Compilacion en una Maquina
-    \033[92m[\033[97m5\033[92m] \033[97mRegresar al menú principal
+    \033[92m[\033[97m5\033[92m]\033[97m Hoc 5 Control de Flujo   
+    \033[92m[\033[97m6\033[92m] \033[97mRegresar al menú principal
     
 \033[0m
 """
@@ -56,8 +58,9 @@ def menuHoc():
                 Hoc3()
             case 4:
                 Hoc4()
-
             case 5:
+                Hoc5()
+            case 6:
                 system("color 4")
                 print("\n\tRegresando al menu principal")
                 system("pause")

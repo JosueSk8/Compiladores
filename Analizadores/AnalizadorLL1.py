@@ -27,13 +27,17 @@ def construir_gramatica_desde_cadena(cadena):
     gramatica = {}
     reglas = cadena.strip().split(";")
     for regla in reglas:
-        if not regla:
-            continue
-        izquierda, derecha = regla.split("->")
+        regla = regla.strip()
+        if not regla or "->" not in regla:
+            continue  # saltar reglas vacías o mal formadas
+
+        izquierda, derecha = regla.split("->", 1)
         producciones = derecha.split("|")
         izquierda = izquierda.strip()
+
         if izquierda not in gramatica:
             gramatica[izquierda] = []
+
         for produccion in producciones:
             simbolos = produccion.strip().split()
             # Reemplazar 'eps' por 'ε' internamente
@@ -43,7 +47,9 @@ def construir_gramatica_desde_cadena(cadena):
                 gramatica[izquierda].append(['ε'])
             else:
                 gramatica[izquierda].append(simbolos)
+
     return gramatica
+
 
 
 

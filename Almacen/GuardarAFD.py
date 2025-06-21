@@ -2,7 +2,7 @@ import json
 import os
 from AFDS_AFNS.AFD import AFD
 
-ARCHIVO_JSON = "AFDS.json"
+ARCHIVO_JSON = "Almacen/AFDS.json"
 
 def guardar_afns_json(nuevos_afds, archivo=ARCHIVO_JSON):
     """
