@@ -17,6 +17,10 @@ class GeneradorInstruccionesHoc5:
         return etq
 
     def analizar(self, arbol):
+        self.codigo = []
+        self.temp_counter = 0
+        self.etiqueta_counter = 0
+        self.variables = {}
         self.generar_codigo(arbol)
         return self.codigo
 
@@ -24,11 +28,7 @@ class GeneradorInstruccionesHoc5:
         tipo = nodo["nodo"]
         hijos = nodo.get("hijos", [])
 
-        if tipo == "Ep":
-            for hijo in hijos:
-                self.generar_codigo(hijo)
-
-        elif tipo == "lista":
+        if tipo in ("Ep", "lista"):
             for hijo in hijos:
                 self.generar_codigo(hijo)
 
@@ -39,14 +39,16 @@ class GeneradorInstruccionesHoc5:
                 self.codigo.append(f"{var} = {temp}")
                 self.variables[var] = 0
 
-            elif len(hijos) >= 3 and hijos[0]["nodo"] == "print":
-                valor = self.generar_codigo(hijos[2])
-                self.codigo.append(f"print({valor})")
+            elif hijos[0]["nodo"] == "print":
+                expr = next((h for h in hijos if h["nodo"] == "expr"), None)
+                if expr:
+                    valor = self.generar_codigo(expr)
+                    self.codigo.append(f"print({valor})")
 
-            elif len(hijos) >= 6 and hijos[0]["nodo"] == "if":
+            elif hijos[0]["nodo"] == "if":
                 self.generar_if(hijos)
 
-            elif len(hijos) >= 5 and hijos[0]["nodo"] == "while":
+            elif hijos[0]["nodo"] == "while":
                 self.generar_while(hijos)
 
             elif len(hijos) >= 1:
@@ -65,7 +67,7 @@ class GeneradorInstruccionesHoc5:
                 return self.generar_codigo(hijos[0])
             elif len(hijos) == 3:
                 op1 = self.generar_codigo(hijos[0])
-                op = hijos[1].get("valor", hijos[1]["nodo"])
+                op = hijos[1]["nodo"]  # ← operador como nodo
                 op2 = self.generar_codigo(hijos[2])
                 temp = self.nueva_temp()
                 self.codigo.append(f"{temp} = {op1} {op} {op2}")

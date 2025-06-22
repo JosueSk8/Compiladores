@@ -99,9 +99,10 @@ def construir_tabla_LALR1(estados_LR1, transiciones_LR1, gramatica):
 
     return estados_LALR1, accion, goto
 
-def analizar_lalr(accion, goto, tokens, simbolo_inicial, mapa_inverso, lexemas_originales):
+
+def analizar_lalr(accion, goto, entrada_con_lexema, simbolo_inicial):
     pila = [0]
-    entrada = tokens + ["$"]
+    entrada = entrada_con_lexema + [('$', '$')]
     puntero = 0
     arboles = []
 
@@ -115,11 +116,11 @@ def analizar_lalr(accion, goto, tokens, simbolo_inicial, mapa_inverso, lexemas_o
             return False, None
 
         estado = pila[-1]
-        simbolo = entrada[puntero]
+        simbolo, lexema = entrada[puntero]
         accion_actual = accion.get((estado, simbolo))
 
         pila_str = ' '.join(str(x) for x in pila)
-        entrada_str = ' '.join(lex.lexema for lex in lexemas_originales[puntero:]) + " $"
+        entrada_str = ' '.join(sim for sim, _ in entrada[puntero:])
         print(f"{pila_str:<30}{entrada_str:<30}{accion_actual}")
 
         if accion_actual is None:
@@ -131,26 +132,20 @@ def analizar_lalr(accion, goto, tokens, simbolo_inicial, mapa_inverso, lexemas_o
             pila.append(simbolo)
             pila.append(estado_siguiente)
 
-            # ✅ Crear nodo hoja y guardar valor real
-            if puntero < len(lexemas_originales):
-                token = lexemas_originales[puntero]
-                nodo = {"nodo": simbolo, "valor": token.lexema}
-                arboles.append(nodo)
-            else:
-                print(f"⚠️ Advertencia: no hay token correspondiente a símbolo '{simbolo}' en posición {puntero}")
+            # ✅ Agrega nodo hoja con lexema real
+            nodo = {"nodo": simbolo, "valor": lexema}
+            arboles.append(nodo)
 
             puntero += 1
 
         elif accion_actual[0] == 'Reducir':
             cabeza, produccion = accion_actual[1]
-            longitud = len(produccion)
-            elementos_a_sacar = 2 * longitud
+            elementos_a_sacar = 2 * len(produccion)
             if elementos_a_sacar > 0:
                 pila = pila[:-elementos_a_sacar]
 
             estado_actual = pila[-1]
             pila.append(cabeza)
-
             siguiente_estado = goto.get((estado_actual, cabeza))
             if siguiente_estado is None:
                 print(f"\n❌ Error: no hay transición GOTO para estado {estado_actual} y símbolo {cabeza}")
@@ -161,10 +156,8 @@ def analizar_lalr(accion, goto, tokens, simbolo_inicial, mapa_inverso, lexemas_o
             print(f"🔁 Reducción: {cabeza} → {' '.join(produccion)}")
             print(f"[DEBUG] Nodos en pila de árboles: {len(arboles)}, Producción: {produccion}")
 
-            # 🌳 Construcción del árbol sintáctico
             if produccion == ['ε']:
                 nodo = {"nodo": cabeza}
-                arboles.append(nodo)
             else:
                 hijos = []
                 for _ in produccion:
@@ -172,9 +165,9 @@ def analizar_lalr(accion, goto, tokens, simbolo_inicial, mapa_inverso, lexemas_o
                         print(f"❌ ERROR: pila de árboles vacía al reducir {cabeza} → {produccion}")
                         return False, None
                     hijos.insert(0, arboles.pop())
-
                 nodo = {"nodo": cabeza, "hijos": hijos}
-                arboles.append(nodo)
+
+            arboles.append(nodo)
 
         elif accion_actual[0] == 'Aceptar':
             print("\n✅ Cadena aceptada por el análisis LALR(1).")

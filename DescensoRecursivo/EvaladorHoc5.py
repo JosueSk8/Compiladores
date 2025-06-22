@@ -55,3 +55,29 @@ class EvaluadorHoc5:
         print("\n📦 Variables actuales:")
         for k, v in self.variables.items():
             print(f"{k} = {v}")
+
+from DescensoRecursivo.DescensoFunciones import DescensoFuncionesPostfija
+
+def corregir_tokens_hoc5(tokens, palabras_reservadas):
+    constantes = DescensoFuncionesPostfija([]).constantes
+
+    for i, lex in enumerate(tokens):
+        texto = lex.lexema.strip()
+        lower = texto.lower()
+        upper = texto.upper()
+
+        # Palabras reservadas como if, else, while, print
+        if lower in palabras_reservadas:
+            lex.token = palabras_reservadas[lower]
+
+        # Constantes como PI, EULER, etc.
+        elif upper in constantes:
+            lex.token = 190  # num
+
+        # Variables o identificadores
+        elif lex.token == 220:
+            lex.token = 220
+
+        # Números
+        elif texto.isdigit():
+            lex.token = 190

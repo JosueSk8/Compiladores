@@ -12,28 +12,32 @@ from DescensoRecursivo.GeneradorInstruccionesHoc5 import GeneradorInstruccionesH
 from DescensoRecursivo.EvaladorHoc5 import EvaluadorHoc5
 from Analizadores.AnalizadorLL1 import construir_gramatica_desde_cadena
 from Utilidades.Arbol import  imprimir_arbol,graficar_arbol
+from DescensoRecursivo.EvaladorHoc5 import corregir_tokens_hoc5
 
 
 # Mapa de símbolos del AFD → terminales esperados por la gramática
 mapa_inverso = {
     10: '+', 20: '-', 30: '*', 40: '/', 50: '^',
-    60: '<', 70: '>', 80: 'num', 90: 'pyc', 100: '=',
+    60: '<', 70: '>', 80: 'num', 100: '=',
     110: '&&', 120: '!!', 130: '!', 140: '=', 150: '(',
     160: ')', 170: '{', 180: '}', 190: 'num', 200: 'espacio',
     210: 'inicio', 220: 'id', 230: 'pyc',
+    300: 'if', 301: 'else', 302: 'while', 303: 'print',
     0: '$'
 }
 
+
 palabras_reservadas = {
-    "if": "if", "else": "else", "while": "while", "print": "print",
-    "sin": "funcion", "cos": "funcion", "tan": "funcion",
-    "log": "funcion", "sqrt": "funcion"
+    "if": 300,
+    "else": 301,
+    "while": 302,
+    "print": 303,
+    "sin": 109, "cos": 101, "tan": 102,
+    "log": 104, "sqrt": 106
 }
 
-def corregir_tokens(tokens):
-    for t in tokens:
-        if t.token == 220 and t.lexema in palabras_reservadas:
-            t.token = palabras_reservadas[t.lexema]
+
+
 
 def Hock_5_desde_ventana(cadena=None):
     afds = cargar_afds("Almacen/AFD_Hocks.json")
@@ -53,32 +57,26 @@ def Hock_5_desde_ventana(cadena=None):
     linea = cadena.strip()
     simb = generar_cadena_simbólica(linea, afd)
     tokens = lexemas(afd, linea, simb)
-    corregir_tokens(tokens)
+    corregir_tokens_hoc5(tokens, palabras_reservadas)
 
     print("\n🔎 Tokens:")
     for t in tokens:
         print(f"{t.lexema} → Token: {t.token}")
 
-    entrada_simbolos = []
-    tokens_filtrados = []
+    # ✅ Aquí construyes la lista sincronizada
+    entrada_con_lexema = []
     for t in tokens:
-        if isinstance(t.token, int):
-            simbolo = mapa_inverso.get(t.token, t.lexema)
-        else:
-            simbolo = t.token
-
+        simbolo = mapa_inverso.get(t.token, t.lexema)
         if simbolo != 'espacio':
-            entrada_simbolos.append(simbolo)
-            tokens_filtrados.append((simbolo, t.lexema))
+            entrada_con_lexema.append((simbolo, t.lexema))
 
-    entrada_simbolos.append('$')
-
-    correcto ,arbol= analizar_lalr(accion, goto, entrada_simbolos, simbolo_inicial, mapa_inverso, tokens)
+    # ✅ Ahora llamas al parser con la nueva estructura
+    correcto, arbol = analizar_lalr(accion, goto, entrada_con_lexema, simbolo_inicial)
     if not correcto:
         print("❌ Error sintáctico.")
         return
 
-    generador = GeneradorInstruccionesHoc5(tokens_filtrados)
+    generador = GeneradorInstruccionesHoc5(entrada_con_lexema)
     instrucciones = generador.analizar(arbol)
 
     print("\n🌳 Árbol Sintáctico Generado:")
@@ -96,6 +94,7 @@ def Hock_5_desde_ventana(cadena=None):
 
     system("pause")
     system("cls")
+
 
 def Hoc5():
     system("cls")
