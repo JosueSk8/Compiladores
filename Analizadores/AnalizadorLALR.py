@@ -100,7 +100,7 @@ def construir_tabla_LALR1(estados_LR1, transiciones_LR1, gramatica):
     return estados_LALR1, accion, goto
 
 
-def analizar_lalr(accion, goto, entrada_con_lexema, simbolo_inicial):
+def analizar_lalrHoc5(accion, goto, entrada_con_lexema, simbolo_inicial):
     pila = [0]
     entrada = entrada_con_lexema + [('$', '$')]
     puntero = 0
@@ -179,7 +179,7 @@ def analizar_lalr(accion, goto, entrada_con_lexema, simbolo_inicial):
 
 
 
-"""def analizar_lalr(accion, goto, tokens, simbolo_inicial, mapa_inverso, lexemas_originales):
+def analizar_lalr(accion, goto, tokens, simbolo_inicial, mapa_inverso, lexemas_originales):
     pila = [0]
     entrada = tokens + ["$"]
     puntero = 0
@@ -228,4 +228,4 @@ def analizar_lalr(accion, goto, entrada_con_lexema, simbolo_inicial):
 
         elif accion_actual[0] == 'Aceptar':
             print("\n✅ Cadena aceptada por el análisis LALR(1).")
-            return True"""
+            return True

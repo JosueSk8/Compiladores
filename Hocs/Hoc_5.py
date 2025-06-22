@@ -3,16 +3,17 @@ from tkinter import messagebox
 from os import system
 
 from Analizadores.AnalizadorLexico import generar_cadena_simbólica, lexemas
-from Analizadores.AnalizadorLALR import analizar_lalr
+from Analizadores.AnalizadorLALR import analizar_lalr, analizar_lalrHoc5
 from Almacen.almacen import cargar_afds, cargar_gramaticas
 from Utilidades.First_Follow import First
 from Analizadores.AnalizadorLR1 import items_LR1
 from Analizadores.AnalizadorLALR import construir_tabla_LALR1
-from DescensoRecursivo.GeneradorInstruccionesHoc5 import GeneradorInstruccionesHoc5
 from DescensoRecursivo.EvaladorHoc5 import EvaluadorHoc5
 from Analizadores.AnalizadorLL1 import construir_gramatica_desde_cadena
 from Utilidades.Arbol import  imprimir_arbol,graficar_arbol
 from DescensoRecursivo.EvaladorHoc5 import corregir_tokens_hoc5
+from DescensoRecursivo.GeneradorInstruccionesHoc5 import  GeneradorInstruccionesHoc5
+from DescensoRecursivo.EjecutorHoc5 import ejecutar_instrucciones
 
 
 # Mapa de símbolos del AFD → terminales esperados por la gramática
@@ -71,13 +72,17 @@ def Hock_5_desde_ventana(cadena=None):
             entrada_con_lexema.append((simbolo, t.lexema))
 
     # ✅ Ahora llamas al parser con la nueva estructura
-    correcto, arbol = analizar_lalr(accion, goto, entrada_con_lexema, simbolo_inicial)
+    correcto, arbol = analizar_lalrHoc5(accion, goto, entrada_con_lexema, simbolo_inicial)
     if not correcto:
         print("❌ Error sintáctico.")
         return
 
+
+
     generador = GeneradorInstruccionesHoc5(entrada_con_lexema)
     instrucciones = generador.analizar(arbol)
+
+
 
     print("\n🌳 Árbol Sintáctico Generado:")
     imprimir_arbol(arbol)
@@ -91,6 +96,15 @@ def Hock_5_desde_ventana(cadena=None):
     evaluador = EvaluadorHoc5(instrucciones)
     evaluador.ejecutar()
     evaluador.mostrar_variables()
+
+    print("📜 Instrucciones intermedias:")
+    print("\n".join(instrucciones))
+    print("\n💻 Ejecutando...")
+    salida = ejecutar_instrucciones(instrucciones)
+
+    print("\n📤 Salida Final:")
+    for linea in salida:
+        print("🖨️", linea)
 
     system("pause")
     system("cls")
