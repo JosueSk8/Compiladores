@@ -23,7 +23,7 @@ mapa_inverso = {
     110: '&&', 120: '!!', 130: '!', 140: '=', 150: '(',
     160: ')', 170: '{', 180: '}', 190: 'num', 200: 'espacio',
     210: 'inicio', 220: 'id', 230: 'pyc',
-    300: 'if', 301: 'else', 302: 'while', 303: 'print',
+    300: 'if', 301: 'else', 302: 'while', 303: 'print',304:'for',
     0: '$'
 }
 
@@ -33,9 +33,11 @@ palabras_reservadas = {
     "else": 301,
     "while": 302,
     "print": 303,
+    "for": 304,              #
     "sin": 109, "cos": 101, "tan": 102,
     "log": 104, "sqrt": 106
 }
+
 
 
 
@@ -45,7 +47,7 @@ def Hock_5_desde_ventana(cadena=None):
     afd = afds[-1]
 
     gramaticas = cargar_gramaticas("Almacen/hocks_gramaticas.json")
-    gramatica = gramaticas[-1]["gramatica"]
+    gramatica = gramaticas[3]["gramatica"]
     simbolo_inicial = 'Ep'
     gramatica = construir_gramatica_desde_cadena(gramatica)
     first = First(gramatica)

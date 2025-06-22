@@ -51,6 +51,15 @@ class GeneradorInstruccionesHoc5:
             elif hijos[0]["nodo"] == "while":
                 self.generar_while(hijos)
 
+
+            elif tipo == "inst" and hijos[0]["nodo"] == "for":
+                self.generar_for(hijos)
+
+
+
+
+
+
             elif len(hijos) >= 1:
                 self.generar_codigo(hijos[0])
 
@@ -103,3 +112,36 @@ class GeneradorInstruccionesHoc5:
             self.generar_codigo(hijos[4])
             self.codigo.append(f"goto {etiqueta_inicio}")
             self.codigo.append(f"{etiqueta_falso}:")
+
+    def generar_for(self, hijos):
+        if len(hijos) >= 13:
+            # hijos esperados: for ( id = expr ; expr ; id = expr ) bloque
+
+            # Inicialización: id = expr
+            var_ini = hijos[2].get("valor")
+            expr_ini = self.generar_codigo(hijos[4])
+            self.codigo.append(f"{var_ini} = {expr_ini}")
+
+            L_inicio = self.nueva_etiqueta()
+            L_salida = self.nueva_etiqueta()
+
+            self.codigo.append(f"{L_inicio}:")
+
+            # Condición: expr
+            cond = self.generar_codigo(hijos[6])
+            self.codigo.append(f"ifFalse {cond} goto {L_salida}")
+
+            # Cuerpo del bloque
+            self.generar_codigo(hijos[12])
+
+            # Incremento: id = expr
+            var_inc = hijos[8].get("valor")
+            expr_inc = self.generar_codigo(hijos[10])
+            self.codigo.append(f"{var_inc} = {expr_inc}")
+
+            # Ciclo
+            self.codigo.append(f"goto {L_inicio}")
+            self.codigo.append(f"{L_salida}:")
+
+
+
