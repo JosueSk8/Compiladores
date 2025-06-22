@@ -14,17 +14,44 @@ from Utilidades.Arbol import  imprimir_arbol,graficar_arbol
 from DescensoRecursivo.EvaladorHoc5 import corregir_tokens_hoc5
 from DescensoRecursivo.GeneradorInstruccionesHoc5 import  GeneradorInstruccionesHoc5
 from DescensoRecursivo.EjecutorHoc5 import ejecutar_instrucciones
-
+from Utilidades.utilidades import imprimir_gramatica
 
 # Mapa de símbolos del AFD → terminales esperados por la gramática
 mapa_inverso = {
-    10: '+', 20: '-', 30: '*', 40: '/', 50: '^',
-    60: '<', 70: '>', 80: 'num', 100: '=',
-    110: '&&', 120: '!!', 130: '!', 140: '=', 150: '(',
-    160: ')', 170: '{', 180: '}', 190: 'num', 200: 'espacio',
-    210: 'inicio', 220: 'id', 230: 'pyc',
-    300: 'if', 301: 'else', 302: 'while', 303: 'print',304:'for',
-    0: '$'
+    10: '+',
+    20: '-',
+    30: '*',
+    40: '/',
+    50: '^',
+    60: '<',
+    70: '>',
+    80: '<=',
+    90: '>=',
+    100: '==',
+    110: '!=',
+    120: '&&',
+    130: '!!',
+    140: '!',
+    150: '=',
+    160: '(',
+    170: ')',
+    180: '{',
+    190: '}',  #ver token
+    200: 'pyc',
+    210: 'num',
+    220: 'id',
+    230: 'espacio',      # S
+    240: 'tabulacion',   # T
+    250: 'ε',            # vacío
+
+    # Palabras reservadas
+    300: 'if',
+    301: 'else',
+    302: 'while',
+    303: 'print',
+    304: 'for',
+
+    0: '$'               # Fin de cadena
 }
 
 
@@ -44,7 +71,7 @@ palabras_reservadas = {
 
 def Hock_5_desde_ventana(cadena=None):
     afds = cargar_afds("Almacen/AFD_Hocks.json")
-    afd = afds[-1]
+    afd = afds[3]
 
     gramaticas = cargar_gramaticas("Almacen/hocks_gramaticas.json")
     gramatica = gramaticas[3]["gramatica"]
@@ -54,6 +81,7 @@ def Hock_5_desde_ventana(cadena=None):
     first['$'] = {'$'}
     estados_lr1, transiciones_lr1 = items_LR1(gramatica, first, simbolo_inicial)
     _, accion, goto = construir_tabla_LALR1(estados_lr1, transiciones_lr1, gramatica)
+    imprimir_gramatica(gramatica)
 
     print("\n🧾 Análisis de la entrada:\n")
 
@@ -66,14 +94,14 @@ def Hock_5_desde_ventana(cadena=None):
     for t in tokens:
         print(f"{t.lexema} → Token: {t.token}")
 
-    # ✅ Aquí construyes la lista sincronizada
+    # Aquí construyes la lista sincronizada
     entrada_con_lexema = []
     for t in tokens:
         simbolo = mapa_inverso.get(t.token, t.lexema)
         if simbolo != 'espacio':
             entrada_con_lexema.append((simbolo, t.lexema))
 
-    # ✅ Ahora llamas al parser con la nueva estructura
+    # Ahora llamas al parser con la nueva estructura
     correcto, arbol = analizar_lalrHoc5(accion, goto, entrada_con_lexema, simbolo_inicial)
     if not correcto:
         print("❌ Error sintáctico.")

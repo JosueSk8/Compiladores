@@ -61,6 +61,33 @@ from DescensoRecursivo.DescensoFunciones import DescensoFuncionesPostfija
 def corregir_tokens_hoc5(tokens, palabras_reservadas):
     constantes = DescensoFuncionesPostfija([]).constantes
 
+    for lex in tokens:
+        texto = lex.lexema.strip()
+        lower = texto.lower()
+        upper = texto.upper()
+
+        # 🟡 Palabras reservadas (if, else, while, print, for, funciones...)
+        if lower in palabras_reservadas:
+            lex.token = palabras_reservadas[lower]
+
+        # 🟡 Constantes matemáticas (PI, EULER...) se reconocen como 'num' (token 210)
+        elif upper in constantes:
+            lex.token = 210
+
+        # ⚠️ Si ya fue reconocido correctamente por el AFD, no lo cambies
+
+        # ✅ Si sigue siendo alfabético y no está en reservadas, es id
+        elif lex.token == 220 and lower not in palabras_reservadas:
+            lex.token = 220
+
+        # ✅ Si es un número entero o decimal mal detectado, lo corregimos a 210
+        elif texto.replace('.', '', 1).isdigit():
+            lex.token = 210
+
+
+"""def corregir_tokens_hoc5(tokens, palabras_reservadas):
+    constantes = DescensoFuncionesPostfija([]).constantes
+
     for i, lex in enumerate(tokens):
         texto = lex.lexema.strip()
         lower = texto.lower()
@@ -80,4 +107,4 @@ def corregir_tokens_hoc5(tokens, palabras_reservadas):
 
         # Números
         elif texto.isdigit():
-            lex.token = 190
+            lex.token = 190"""

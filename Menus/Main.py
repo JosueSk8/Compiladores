@@ -5,7 +5,7 @@ from Utilidades.Unir_Automatas import unirAutomatas
 from Menus.Menu_Thomson import AFNS
 from Analizadores.AnalizadorLexico import AnalizarLexicamente
 from Menus.MenuAnalisisSintatico import menuSintatico
-from Almacen.Borrar_Editar import menuOpciones
+from Menus.Opciones import menuOpciones
 from Menus.MenuHoc import  menuHoc
 
 

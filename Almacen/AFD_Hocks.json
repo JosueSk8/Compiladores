@@ -542,339 +542,360 @@
         ],
         "expresion": "Expresi\u00f3n desconocida"
     },
-        {
-    "id": "HOC 5",
-    "estado_inicial": "A",
-    "estados_aceptacion": [
-        "F",
-        "L",
-        "I",
-        "M",
-        "W",
-        "A",
-        "K",
-        "O",
-        "Z",
-        "AC",
-        "V",
-        "G",
-        "P",
-        "R",
-        "Y",
-        "B",
-        "H",
-        "C",
-        "S",
-        "D",
-        "AA",
-        "T",
-        "E",
-        "U",
-        "AB",
-        "N"
-    ],
-    "alfabeto": [
-        "S",
-        ">",
-        "L",
-        "D",
-        "!",
-        "^",
-        "{",
-        ")",
-        "&",
-        "(",
-        "<",
-        ";",
-        "/",
-        ".",
-        "}",
-        "-",
-        "+",
-        "=",
-        "*"
-    ],
-    "estados": [
-        {
-            "nombre": "F",
-            "token": 130
-        },
-        {
-            "nombre": "L",
-            "token": 60
-        },
-        {
-            "nombre": "I",
-            "token": 160
-        },
-        {
-            "nombre": "M",
-            "token": 40
-        },
-        {
-            "nombre": "W",
-            "token": 220
-        },
-        {
-            "nombre": "A",
-            "token": 210
-        },
-        {
-            "nombre": "K",
-            "token": 150
-        },
-        {
-            "nombre": "O",
-            "token": 180
-        },
-        {
-            "nombre": "Z",
-            "token": 110
-        },
-        {
-            "nombre": "AC",
-            "token": 190
-        },
-        {
-            "nombre": "V",
-            "token": 220
-        },
-        {
-            "nombre": "G",
-            "token": 50
-        },
-        {
-            "nombre": "P",
-            "token": 20
-        },
-        {
-            "nombre": "R",
-            "token": 10
-        },
-        {
-            "nombre": "Y",
-            "token": 100
-        },
-        {
-            "nombre": "B",
-            "token": 200
-        },
-        {
-            "nombre": "H",
-            "token": 170
-        },
-        {
-            "nombre": "J",
-            "token": -1
-        },
-        {
-            "nombre": "C",
-            "token": 70
-        },
-        {
-            "nombre": "S",
-            "token": 140
-        },
-        {
-            "nombre": "D",
-            "token": 220
-        },
-        {
-            "nombre": "AA",
-            "token": 80
-        },
-        {
-            "nombre": "T",
-            "token": 30
-        },
-        {
-            "nombre": "E",
-            "token": 190
-        },
-        {
-            "nombre": "U",
-            "token": 90
-        },
-        {
-            "nombre": "X",
-            "token": -1
-        },
-        {
-            "nombre": "AB",
-            "token": 120
-        },
-        {
-            "nombre": "N",
-            "token": 230
-        }
-    ],
-    "transiciones": [
-        {
-            "origen": "A",
-            "simbolo": "S",
-            "destino": "B"
-        },
-        {
-            "origen": "A",
-            "simbolo": ">",
-            "destino": "C"
-        },
-        {
-            "origen": "A",
-            "simbolo": "L",
-            "destino": "D"
-        },
-        {
-            "origen": "A",
-            "simbolo": "D",
-            "destino": "E"
-        },
-        {
-            "origen": "A",
-            "simbolo": "!",
-            "destino": "F"
-        },
-        {
-            "origen": "F",
-            "simbolo": "!",
-            "destino": "AB"
-        },
-        {
-            "origen": "A",
-            "simbolo": "^",
-            "destino": "G"
-        },
-        {
-            "origen": "A",
-            "simbolo": "{",
-            "destino": "H"
-        },
-        {
-            "origen": "A",
-            "simbolo": ")",
-            "destino": "I"
-        },
-        {
-            "origen": "A",
-            "simbolo": "&",
-            "destino": "J"
-        },
-        {
-            "origen": "J",
-            "simbolo": "&",
-            "destino": "Z"
-        },
-        {
-            "origen": "A",
-            "simbolo": "(",
-            "destino": "K"
-        },
-        {
-            "origen": "A",
-            "simbolo": "<",
-            "destino": "L"
-        },
-        {
-            "origen": "A",
-            "simbolo": "/",
-            "destino": "M"
-        },
-        {
-            "origen": "A",
-            "simbolo": ";",
-            "destino": "N"
-        },
-        {
-            "origen": "A",
-            "simbolo": "}",
-            "destino": "O"
-        },
-        {
-            "origen": "A",
-            "simbolo": "-",
-            "destino": "P"
-        },
-        {
-            "origen": "A",
-            "simbolo": "+",
-            "destino": "R"
-        },
-        {
-            "origen": "A",
-            "simbolo": "=",
-            "destino": "S"
-        },
-        {
-            "origen": "A",
-            "simbolo": "*",
-            "destino": "T"
-        },
-        {
-            "origen": "C",
-            "simbolo": "=",
-            "destino": "U"
-        },
-        {
-            "origen": "D",
-            "simbolo": "L",
-            "destino": "V"
-        },
-        {
-            "origen": "D",
-            "simbolo": "D",
-            "destino": "W"
-        },
-        {
-            "origen": "E",
-            "simbolo": "D",
-            "destino": "E"
-        },
-        {
-            "origen": "E",
-            "simbolo": ".",
-            "destino": "X"
-        },
-        {
-            "origen": "F",
-            "simbolo": "=",
-            "destino": "Y"
-        },
-        {
-            "origen": "L",
-            "simbolo": "=",
-            "destino": "AA"
-        },
-        {
-            "origen": "V",
-            "simbolo": "L",
-            "destino": "V"
-        },
-        {
-            "origen": "V",
-            "simbolo": "D",
-            "destino": "W"
-        },
-        {
-            "origen": "W",
-            "simbolo": "L",
-            "destino": "V"
-        },
-        {
-            "origen": "W",
-            "simbolo": "D",
-            "destino": "W"
-        },
-        {
-            "origen": "X",
-            "simbolo": "D",
-            "destino": "AC"
-        },
-        {
-            "origen": "AC",
-            "simbolo": "D",
-            "destino": "AC"
-        }
-    ],
-    "expresion": "Expresión desconocida"
-}
+    {
+        "id": "Hock 5",
+        "estados": [
+            {
+                "nombre": "V",
+                "token": 220
+            },
+            {
+                "nombre": "G",
+                "token": 140
+            },
+            {
+                "nombre": "H",
+                "token": 20
+            },
+            {
+                "nombre": "D",
+                "token": 200
+            },
+            {
+                "nombre": "A",
+                "token": 250
+            },
+            {
+                "nombre": "AD",
+                "token": 210
+            },
+            {
+                "nombre": "W",
+                "token": 220
+            },
+            {
+                "nombre": "AA",
+                "token": 100
+            },
+            {
+                "nombre": "S",
+                "token": 10
+            },
+            {
+                "nombre": "U",
+                "token": 90
+            },
+            {
+                "nombre": "T",
+                "token": 240
+            },
+            {
+                "nombre": "AC",
+                "token": 80
+            },
+            {
+                "nombre": "M",
+                "token": -1
+            },
+            {
+                "nombre": "B",
+                "token": 50
+            },
+            {
+                "nombre": "Y",
+                "token": 130
+            },
+            {
+                "nombre": "E",
+                "token": 220
+            },
+            {
+                "nombre": "O",
+                "token": 160
+            },
+            {
+                "nombre": "F",
+                "token": 210
+            },
+            {
+                "nombre": "C",
+                "token": 70
+            },
+            {
+                "nombre": "I",
+                "token": 190
+            },
+            {
+                "nombre": "Q",
+                "token": 40
+            },
+            {
+                "nombre": "K",
+                "token": 150
+            },
+            {
+                "nombre": "J",
+                "token": 170
+            },
+            {
+                "nombre": "X",
+                "token": -1
+            },
+            {
+                "nombre": "AB",
+                "token": 120
+            },
+            {
+                "nombre": "Z",
+                "token": 110
+            },
+            {
+                "nombre": "N",
+                "token": 60
+            },
+            {
+                "nombre": "P",
+                "token": 30
+            },
+            {
+                "nombre": "R",
+                "token": 180
+            },
+            {
+                "nombre": "L",
+                "token": 230
+            }
+        ],
+        "alfabeto": [
+            "^",
+            ">",
+            ";",
+            "L",
+            "D",
+            "!",
+            ".",
+            "-",
+            "}",
+            ")",
+            "=",
+            "S",
+            "&",
+            "<",
+            "(",
+            "*",
+            "/",
+            "{",
+            "+",
+            "T"
+        ],
+        "estado_inicial": "A",
+        "estados_aceptacion": [
+            "V",
+            "G",
+            "H",
+            "D",
+            "A",
+            "AD",
+            "W",
+            "AA",
+            "S",
+            "U",
+            "T",
+            "AC",
+            "B",
+            "Y",
+            "E",
+            "O",
+            "F",
+            "C",
+            "I",
+            "Q",
+            "K",
+            "J",
+            "AB",
+            "Z",
+            "N",
+            "P",
+            "R",
+            "L"
+        ],
+        "transiciones": [
+            {
+                "origen": "A",
+                "simbolo": "^",
+                "destino": "B"
+            },
+            {
+                "origen": "A",
+                "simbolo": ">",
+                "destino": "C"
+            },
+            {
+                "origen": "A",
+                "simbolo": ";",
+                "destino": "D"
+            },
+            {
+                "origen": "A",
+                "simbolo": "L",
+                "destino": "E"
+            },
+            {
+                "origen": "A",
+                "simbolo": "D",
+                "destino": "F"
+            },
+            {
+                "origen": "A",
+                "simbolo": "!",
+                "destino": "G"
+            },
+            {
+                "origen": "A",
+                "simbolo": "-",
+                "destino": "H"
+            },
+            {
+                "origen": "A",
+                "simbolo": "}",
+                "destino": "I"
+            },
+            {
+                "origen": "A",
+                "simbolo": ")",
+                "destino": "J"
+            },
+            {
+                "origen": "A",
+                "simbolo": "=",
+                "destino": "K"
+            },
+            {
+                "origen": "A",
+                "simbolo": "S",
+                "destino": "L"
+            },
+            {
+                "origen": "A",
+                "simbolo": "&",
+                "destino": "M"
+            },
+            {
+                "origen": "A",
+                "simbolo": "<",
+                "destino": "N"
+            },
+            {
+                "origen": "A",
+                "simbolo": "(",
+                "destino": "O"
+            },
+            {
+                "origen": "A",
+                "simbolo": "*",
+                "destino": "P"
+            },
+            {
+                "origen": "A",
+                "simbolo": "/",
+                "destino": "Q"
+            },
+            {
+                "origen": "A",
+                "simbolo": "{",
+                "destino": "R"
+            },
+            {
+                "origen": "A",
+                "simbolo": "+",
+                "destino": "S"
+            },
+            {
+                "origen": "A",
+                "simbolo": "T",
+                "destino": "T"
+            },
+            {
+                "origen": "C",
+                "simbolo": "=",
+                "destino": "U"
+            },
+            {
+                "origen": "E",
+                "simbolo": "L",
+                "destino": "V"
+            },
+            {
+                "origen": "E",
+                "simbolo": "D",
+                "destino": "W"
+            },
+            {
+                "origen": "F",
+                "simbolo": "D",
+                "destino": "F"
+            },
+            {
+                "origen": "F",
+                "simbolo": ".",
+                "destino": "X"
+            },
+            {
+                "origen": "G",
+                "simbolo": "!",
+                "destino": "Y"
+            },
+            {
+                "origen": "G",
+                "simbolo": "=",
+                "destino": "Z"
+            },
+            {
+                "origen": "K",
+                "simbolo": "=",
+                "destino": "AA"
+            },
+            {
+                "origen": "M",
+                "simbolo": "&",
+                "destino": "AB"
+            },
+            {
+                "origen": "N",
+                "simbolo": "=",
+                "destino": "AC"
+            },
+            {
+                "origen": "V",
+                "simbolo": "L",
+                "destino": "V"
+            },
+            {
+                "origen": "V",
+                "simbolo": "D",
+                "destino": "W"
+            },
+            {
+                "origen": "W",
+                "simbolo": "L",
+                "destino": "V"
+            },
+            {
+                "origen": "W",
+                "simbolo": "D",
+                "destino": "W"
+            },
+            {
+                "origen": "X",
+                "simbolo": "D",
+                "destino": "AD"
+            },
+            {
+                "origen": "AD",
+                "simbolo": "D",
+                "destino": "AD"
+            }
+        ],
+        "expresion": "Expresi\u00f3n desconocida"
+    }
 ]

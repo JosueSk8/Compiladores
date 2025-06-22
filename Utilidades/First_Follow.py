@@ -49,7 +49,7 @@ def Follow(gramatica, first, simbolo_inicial):
             for produccion in gramatica[nt]:
                 for i, simbolo in enumerate(produccion):
                     if simbolo in gramatica:
-                        siguiente = produccion[ i +1:]
+                        siguiente = produccion[i+1:]
                         if siguiente:
                             first_siguiente = set()
                             for s in siguiente:

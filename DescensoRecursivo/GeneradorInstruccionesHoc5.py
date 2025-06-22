@@ -55,11 +55,6 @@ class GeneradorInstruccionesHoc5:
             elif tipo == "inst" and hijos[0]["nodo"] == "for":
                 self.generar_for(hijos)
 
-
-
-
-
-
             elif len(hijos) >= 1:
                 self.generar_codigo(hijos[0])
 
@@ -89,17 +84,22 @@ class GeneradorInstruccionesHoc5:
             return nodo.get("valor", "?")
 
     def generar_if(self, hijos):
-        if len(hijos) >= 6:
+        if len(hijos) >= 5 and hijos[0]["nodo"] == "if":
             cond = self.generar_codigo(hijos[2])
-            etiqueta_falso = self.nueva_etiqueta()
-            etiqueta_fin = self.nueva_etiqueta()
+            etq_falsa = self.nueva_etiqueta()
+            etq_fin = self.nueva_etiqueta()
 
-            self.codigo.append(f"ifFalse {cond} goto {etiqueta_falso}")
-            self.generar_codigo(hijos[4])
-            self.codigo.append(f"goto {etiqueta_fin}")
-            self.codigo.append(f"{etiqueta_falso}:")
-            self.generar_codigo(hijos[5])
-            self.codigo.append(f"{etiqueta_fin}:")
+            self.codigo.append(f"ifFalse {cond} goto {etq_falsa}")
+            self.generar_codigo(hijos[4])  # bloque del if
+
+            # Verificamos si hay un else (hijos[5] existe y es 'else')
+            if len(hijos) > 5 and hijos[5]["nodo"] == "else":
+                self.codigo.append(f"goto {etq_fin}")
+                self.codigo.append(f"{etq_falsa}:")
+                self.generar_codigo(hijos[6])  # bloque del else
+                self.codigo.append(f"{etq_fin}:")
+            else:
+                self.codigo.append(f"{etq_falsa}:")
 
     def generar_while(self, hijos):
         if len(hijos) >= 5:
