@@ -69,6 +69,9 @@ palabras_reservadas = {
 
 
 
+from DescensoRecursivo.GeneradorInstruccionesPilaHoc5 import GeneradorInstruccionesPilaHoc5
+from DescensoRecursivo.MaquinaPila import MaquinaPila
+
 def Hock_5_desde_ventana(cadena=None):
     afds = cargar_afds("Almacen/AFD_Hocks.json")
     afd = afds[3]
@@ -94,50 +97,45 @@ def Hock_5_desde_ventana(cadena=None):
     for t in tokens:
         print(f"{t.lexema} → Token: {t.token}")
 
-    # Aquí construyes la lista sincronizada
+    # Convertir a lista de (terminal, lexema)
     entrada_con_lexema = []
     for t in tokens:
         simbolo = mapa_inverso.get(t.token, t.lexema)
         if simbolo != 'espacio':
             entrada_con_lexema.append((simbolo, t.lexema))
 
-    # Ahora llamas al parser con la nueva estructura
+    # Analizar con LALR
     correcto, arbol = analizar_lalrHoc5(accion, goto, entrada_con_lexema, simbolo_inicial)
     if not correcto:
         print("❌ Error sintáctico.")
         return
 
-
-
-    generador = GeneradorInstruccionesHoc5(entrada_con_lexema)
-    instrucciones = generador.analizar(arbol)
-
-
-
+    # Árbol
     print("\n🌳 Árbol Sintáctico Generado:")
     imprimir_arbol(arbol)
     graficar_arbol(arbol, "salida/arbol_hoc5")
+
+    # Instrucciones con máquina de pila
+    generador = GeneradorInstruccionesPilaHoc5(entrada_con_lexema)
+    instrucciones = generador.analizar(arbol)
 
     print("\n📤 Instrucciones generadas:")
     for inst in instrucciones:
         print(inst)
 
-    print("\n🚀 Resultado:")
-    evaluador = EvaluadorHoc5(instrucciones)
-    evaluador.ejecutar()
-    evaluador.mostrar_variables()
-
-    print("📜 Instrucciones intermedias:")
-    print("\n".join(instrucciones))
+    # Ejecución
     print("\n💻 Ejecutando...")
-    salida = ejecutar_instrucciones(instrucciones)
+    maquina = MaquinaPila(instrucciones)
+    maquina.ejecutar()
 
     print("\n📤 Salida Final:")
-    for linea in salida:
+    for linea in maquina.salida:
         print("🖨️", linea)
+
 
     system("pause")
     system("cls")
+
 
 
 def Hoc5():
