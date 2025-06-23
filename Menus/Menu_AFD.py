@@ -1,5 +1,5 @@
 from DescensoRecursivo.ER_DescensoRecursivo import ExpresionRegularPostfija
-from Menu_Thomson import construir_AFN
+from Menus.Menu_Thomson import construir_AFN
 from Utilidades.utilidades import *
 from Almacen.GuardarAFD import*
 from Almacen.almacen import *

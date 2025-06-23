@@ -2,7 +2,7 @@ from os import (system)
 from Menus.Menu_Thomson import menuThomson
 from Menus.Menu_AFD import  menuAFD
 from Utilidades.Unir_Automatas import unirAutomatas
-from Menus.Menu_Thomson import AFNS
+from Almacen.almacen import AFNS #Bug corregido
 from Analizadores.AnalizadorLexico import AnalizarLexicamente
 from Menus.MenuAnalisisSintatico import menuSintatico
 from Menus.Opciones import menuOpciones
