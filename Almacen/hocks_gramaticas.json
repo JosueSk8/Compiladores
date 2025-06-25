@@ -16,11 +16,6 @@
   {
   "id": "Hoc 5",
   "gramatica": "Ep -> lista ; lista -> lista inst | inst ; inst -> id = expr pyc | print ( expr ) pyc | if ( expr ) bloque | if ( expr ) bloque else bloque | while ( expr ) bloque | for ( id = expr pyc expr pyc id = expr ) bloque | bloque ; bloque -> { lista } ; expr -> expr && expr | expr !! expr | expr > expr | expr >= expr | expr < expr | expr <= expr | expr == expr | expr != expr | expr + expr | expr - expr | expr * expr | expr / expr | ( expr ) | ! expr | num | id ;"
-},
-
-  {
-  "id": "Hoc 5",
-  "gramatica": "Ep -> lista ; lista -> lista inst | inst ; inst -> id = expr pyc | print ( expr ) pyc | if ( expr ) bloque elseParte | while ( expr ) bloque | for ( id = expr pyc expr pyc id = expr ) bloque | bloque ; elseParte -> else bloque | ε ; bloque -> { lista } ; expr -> expr && expr | expr !! expr | expr > expr | expr >= expr | expr < expr | expr <= expr | expr == expr | expr != expr | expr + expr | expr - expr | expr * expr | expr / expr | ( expr ) | ! expr | num | id ;"
 }
 
 ]
