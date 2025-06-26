@@ -70,10 +70,10 @@ palabras_reservadas = {
 
 def Hock_5_desde_ventana(cadena=None):
     afds = cargar_afds("Almacen/AFD_Hocks.json")
-    afd = afds[3]
+    afd = afds[4]
 
     gramaticas = cargar_gramaticas("Almacen/hocks_gramaticas.json")
-    gramatica = gramaticas[3]["gramatica"]
+    gramatica = gramaticas[4]["gramatica"]
     simbolo_inicial = 'Ep'
     gramatica = construir_gramatica_desde_cadena(gramatica)
     first = First(gramatica)

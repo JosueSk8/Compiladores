@@ -29,9 +29,9 @@ def Hock_4_desde_ventana(cadena=None):
     pila_vars.clear()
 
     afds = cargar_afds("Almacen/AFD_Hocks.json")
-    afd = afds[2]  # HOC 3 (compatible con HOC 4)
+    afd = afds[3]  # HOC 4
     gramaticas = cargar_gramaticas("Almacen/hocks_gramaticas.json")
-    gramatica = gramaticas[2]["gramatica"]
+    gramatica = gramaticas[3]["gramatica"]
     migramatica = construir_gramatica_desde_cadena(gramatica)
 
     simbolo_inicial = list(migramatica.keys())[0]

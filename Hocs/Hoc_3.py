@@ -22,17 +22,23 @@ mapa = {
     '^': 50,
     '(': 60,
     ')': 70,
-    'num': 80,
-    '=': 100,
-    'id': 110,
-    'funcion': 109,
-    '$': 0
+    '=': 80,
+    'num': 110,       # corresponde al estado con token 110 en el AFD (Dígitos)
+    'id': 120,        # corresponde a L + (L|D)*, token 120   # también mapeado como id si lo reconoces por el lexema
+    'pyc': 140,       # corresponde al símbolo ';' → token 140
+    '++': 90,         # este NO está en tu lista original, elige un libre
+    '--': 100,        # este tampoco, elige otro libre
+    '$': 0            # fin de cadena
 }
+
+
 
 # Inverso para análisis sintáctico
 mapa_inverso = {v: k for k, v in mapa.items()}
 for t in (101, 102, 103, 104, 105, 106, 107, 108, 109):
     mapa_inverso[t] = 'funcion'
+
+mapa_inverso[120] = 'id'
 
 def Hock_3_desde_ventana(cadena=None):
     variables.clear()
@@ -58,7 +64,7 @@ def Hock_3_desde_ventana(cadena=None):
         simb = generar_cadena_simbólica(linea, afd)
         tokens = lexemas(afd, linea, simb)
         corregir_tokens(tokens)
-        tokens = [tok for tok in tokens if tok.token not in (100, 90)]
+        tokens = [tok for tok in tokens if tok.token not in (90, 100, 130)]  # Elimina ++, --, espacios
 
         print("\n🔎 Tokens:")
         for t in tokens:
@@ -78,9 +84,10 @@ def Hock_3_desde_ventana(cadena=None):
             continue
 
         # Evaluación
-        if len(tokens) >= 3 and tokens[0].token == 110 and tokens[1].token == 110:
+        if len(tokens) >= 4 and tokens[0].token == 120 and tokens[1].token == 80:
+            # Asignación: id = expr;
             var = tokens[0].lexema
-            expr_tokens = tokens[2:]  # solo los tokens de la expresión
+            expr_tokens = tokens[2:-1]  # Excluye el pyc
             parser = DescensoFuncionesPostfija(expr_tokens)
             postfija = parser.analizar()
             print("📤 Postfija:", postfija)
@@ -91,7 +98,15 @@ def Hock_3_desde_ventana(cadena=None):
             else:
                 print("❌ Error sintáctico en la expresión.")
 
+        elif len(tokens) == 2 and tokens[0].token == 120 and tokens[1].token == 140:
+            # Consulta: x;
+            var = tokens[0].lexema
+            if var in variables:
+                print(f"📌 {var} = {variables[var]}")
+            else:
+                print(f"⚠️ Variable '{var}' no declarada.")
         else:
+            # Evaluar como expresión directa
             parser = DescensoFuncionesPostfija(tokens)
             postfija = parser.analizar()
             print("📤 Postfija:", postfija)
@@ -107,6 +122,7 @@ def Hock_3_desde_ventana(cadena=None):
 
     system("pause")
     system("cls")
+
 
 def Hoc3():
     system("cls")

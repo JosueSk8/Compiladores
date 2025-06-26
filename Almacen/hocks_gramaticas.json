@@ -8,9 +8,12 @@
     "id": "Hoc 2",
     "gramatica": "Ep -> list; list -> list inst | inst ; inst -> id = expr | expr ; expr -> expr + expr | expr - expr | expr * expr | expr / expr | ( expr ) | num | id ;"
   },
-
   {
-    "id": "Hoc 3 y 4",
+  "id": "Hoc 3",
+  "gramatica": "Ep -> lista ; lista -> lista inst | inst ; inst -> id = expr pyc | expr pyc | id pyc ; expr -> expr + term | expr - term | term ; term -> term * factor | term / factor | factor ; factor -> base | base ^ factor ; base -> - base | funcion ( expr ) | ( expr ) | ++ id | -- id | id ++ | id -- | num | id ;"
+  },
+  {
+    "id": "Hoc  4",
     "gramatica": "Ep -> list ; list -> list inst | inst ; inst -> id = expr | expr ; expr -> expr + term | expr - term | term ; term -> term * factor | term / factor | factor ; factor -> base | base ^ factor ; base -> - base | funcion ( expr ) | ( expr ) | num | id ;"
   },
   {
