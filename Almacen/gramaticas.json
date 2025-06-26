@@ -14,5 +14,9 @@
     {
         "id": "Gp Arimetica completa",
         "gramatica": "Ep -> E; E -> E + T | E - T | T ; T -> T * F | T / F | F ; F -> ( E ) | num;"
+    },
+    {
+        "id": "Gramatica de gramaticas",
+        "gramatica": "Gramatica -> ListaReglas; ListaReglas -> Reglas PC ListaReglasp; ListaReglasp -> Reglas PC ListaReglasp | ε; Reglas -> LadoIzq FLECHA LadosDerechos; LadoIzq -> SIMBOLO; LadosDerechos -> LadoDerecho LadosDerechosp; LadosDerechosp -> OR LadoDerecho LadosDerechosp | ε; LadoDerecho -> SecSimbolos; SecSimbolos -> SIMBOLO SecSimbolosp; SecSimbolosp -> SIMBOLO SecSimbolosp | ε"
     }
 ]

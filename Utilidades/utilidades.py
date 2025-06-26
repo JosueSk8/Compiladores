@@ -157,3 +157,6 @@ def SimbolosTerminales_noTerminales(gramatica,terminales,no_terminales):
         print(f"| {t:<11} | {'Terminal':<15} |")
     print("=" * 45)
     print("\n")
+
+def filtrar_tokens_relevantes(tokens, terminales, token_fin=0):
+    return [t for t in tokens if t in terminales or t == token_fin]

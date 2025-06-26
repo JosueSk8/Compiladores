@@ -5,7 +5,7 @@ from Utilidades.utilidades import verificarLongitud, Seleccionar, SimbolosTermin
 from Analizadores.AnalizadorLexico import generar_cadena_simbólica,lexemas
 from Analizadores.AnalizadorLL1 import *
 from Almacen.GuardarGramatica import *
-from Utilidades.utilidades import seleccionar_gramatica,imprimir_gramatica
+from Utilidades.utilidades import seleccionar_gramatica,imprimir_gramatica,filtrar_tokens_relevantes
 from Utilidades.First_Follow import *
 from Analizadores.AnalizadorSLR import *
 from AFDS_AFNS.AFD_LR0 import *
@@ -270,6 +270,7 @@ def AnalisisLL1():
     
     while True:
         sigma = input("\nIngrese una cadena sigma: ")
+       
         print("\n\n")
         cadena_simbolica = generar_cadena_simbólica(sigma, AFD)
 
@@ -278,6 +279,13 @@ def AnalisisLL1():
         tokens_sigma = lexemas(AFD, sigma, cadena_simbolica)
         tokens_numericos_sigma = [token.token for token in tokens_sigma]
         tokens_numericos_sigma.append(mapa["$"])  # Añadir fin de cadena
+
+        tokens_numericos_sigma = [token.token for token in tokens_sigma]
+        tokens_numericos_sigma.append(mapa["$"])  # Añadir fin de cadena
+
+        # ❗ Eliminar tokens que no pertenecen a los terminales válidos (como 50 = espacio)
+        tokens_numericos_sigma = filtrar_tokens_relevantes(tokens_numericos_sigma, mapa.values())
+
 
         tabla_tokens_final = convertir_terminales_a_tokens_en_tabla(tabla_ll1, mapa)
 
@@ -431,9 +439,13 @@ def AnalisisSLR():
         cadena_simbolica = generar_cadena_simbólica(sigma, AFD)
 
         print("\n\t\tCadena Analizada Lexicamente\n\n")
+
         tokens_sigma = lexemas(AFD, sigma, cadena_simbolica)
         tokens_numericos_sigma = [token.token for token in tokens_sigma]
         tokens_numericos_sigma.append(mapa["$"])  # Añadir fin de cadena
+        
+        tokens_numericos_sigma = filtrar_tokens_relevantes(tokens_numericos_sigma, mapa.values())
+
         
         mapa_inverso = {v:k for k,v in mapa.items()}
 
@@ -567,9 +579,13 @@ def AnalisisLR1():
         cadena_simbolica = generar_cadena_simbólica(sigma, AFD)
         system("color E")
         print("\n\t\tCadena Analizada Lexicamente\n\n")
+
         tokens_sigma = lexemas(AFD, sigma, cadena_simbolica)
         tokens_str = [token.lexema for token in tokens_sigma]
         tokens_simbolicos = [token.token for token in tokens_sigma] + [mapa["$"]]
+
+        tokens_simbolicos = filtrar_tokens_relevantes(tokens_simbolicos, mapa.values())
+
         mapa_inverso = {v: k for k, v in mapa.items()}
 
         print("\n\n\tTokens numéricos de la cadena a analizar:\n")
@@ -705,6 +721,9 @@ def AnalisisLALR():
         tokens_sigma = lexemas(AFD, sigma, cadena_simbolica)
         tokens_str = [token.lexema for token in tokens_sigma]
         tokens_simbolicos = [token.token for token in tokens_sigma] + [mapa["$"]]
+
+        tokens_simbolicos = filtrar_tokens_relevantes(tokens_simbolicos, mapa.values())
+
         mapa_inverso = {v: k for k, v in mapa.items()}
 
         print("\n\n\tTokens numéricos de la cadena a analizar:\n")
