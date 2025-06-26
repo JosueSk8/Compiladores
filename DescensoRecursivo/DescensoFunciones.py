@@ -1,6 +1,5 @@
 import math
 
-
 class DescensoFuncionesPostfija:
     def __init__(self, tokens):
         self.tokens = tokens
@@ -39,8 +38,7 @@ class DescensoFuncionesPostfija:
         t = self.T()
         if not t['ok']:
             return {'ok': False}
-        ep = self.Ep(t['s'])
-        return ep
+        return self.Ep(t['s'])
 
     def Ep(self, s1):
         if self.token_actual and self.token_actual.token in (10, 20):  # + o -
@@ -57,8 +55,7 @@ class DescensoFuncionesPostfija:
         f = self.F()
         if not f['ok']:
             return {'ok': False}
-        tp = self.Tp(f['s'])
-        return tp
+        return self.Tp(f['s'])
 
     def Tp(self, s1):
         if self.token_actual and self.token_actual.token in (30, 40):  # * o /
@@ -76,35 +73,66 @@ class DescensoFuncionesPostfija:
             return {'ok': False}
 
         # Pre-incremento ++id
-        if self.token_actual.token == 90:  # '++'
+        if self.token_actual.token == 90:
             self.avanzar()
-            if self.token_actual.token == 120:
+            if self.token_actual and self.token_actual.token == 120:
                 var = self.token_actual.lexema
                 self.avanzar()
-                return {'ok': True, 's': var + ' ++p '}  # p: prefix
-            return {'ok': False}
+                return {'ok': True, 's': var + ' ++p '}
 
         # Pre-decremento --id
-        if self.token_actual.token == 100:  # '--'
+        if self.token_actual.token == 100:
             self.avanzar()
-            if self.token_actual.token == 120:
+            if self.token_actual and self.token_actual.token == 120:
                 var = self.token_actual.lexema
                 self.avanzar()
                 return {'ok': True, 's': var + ' --p '}
+
+        # Función matemática: funcion ( expr )
+        if self.token_actual.token in self.funciones:
+            func_token = self.token_actual.token
+            func_nombre = self.funciones[func_token]
+            self.avanzar()
+            if self.aceptar(60):  # (
+                expr = self.E()
+                if expr['ok'] and self.aceptar(70):  # )
+                    return {'ok': True, 's': expr['s'] + f'{func_nombre} '}
             return {'ok': False}
 
-        # Post-incremento id++
+        # Paréntesis
+        if self.aceptar(60):  # (
+            expr = self.E()
+            if expr['ok'] and self.aceptar(70):  # )
+                return {'ok': True, 's': expr['s']}
+            return {'ok': False}
+
+        # Negación unaria
+        if self.token_actual.token == 20:
+            self.avanzar()
+            f = self.F()
+            if f['ok']:
+                return {'ok': True, 's': f['s'] + 'neg '}
+            return {'ok': False}
+
+        # Post-incremento o variable
         if self.token_actual.token == 120:
             var = self.token_actual.lexema
             self.avanzar()
-            if self.token_actual and self.token_actual.token == 90:  # '++'
+            if self.token_actual and self.token_actual.token == 90:
                 self.avanzar()
-                return {'ok': True, 's': var + ' ++s '}  # s: suffix
-            if self.token_actual and self.token_actual.token == 100:  # '--'
+                return {'ok': True, 's': var + ' ++s '}
+            if self.token_actual and self.token_actual.token == 100:
                 self.avanzar()
                 return {'ok': True, 's': var + ' --s '}
-            return {'ok': True, 's': var + ' '}  # solo variable sin incremento
+            return {'ok': True, 's': var + ' '}
 
+        # Constante o número
+        if self.token_actual.token == 110:
+            val = self.token_actual.lexema
+            self.avanzar()
+            return {'ok': True, 's': val + ' '}
+
+        return {'ok': False}
 
     def op_token(self, token):
         return {
@@ -116,18 +144,13 @@ class DescensoFuncionesPostfija:
 
     def analizar(self):
         resultado = self.E()
-        if resultado and isinstance(resultado, dict) and resultado.get('ok') and self.token_actual is None:
+        if resultado and resultado.get('ok') and self.token_actual is None:
             return resultado['s'].strip()
-    
-        # Imprimir dónde falló (si hay token actual)
         if self.token_actual:
             print(f"❌ Error descendente: Token inesperado '{self.token_actual.lexema}' (token {self.token_actual.token}) en posición {self.i}")
         else:
             print("❌ Error descendente: expresión incompleta o tokens de más.")
-    
         return None
-
-
 
 
 def evaluar_postfija(postfija, variables=None):
@@ -136,77 +159,101 @@ def evaluar_postfija(postfija, variables=None):
 
     pila = []
     tokens = postfija.strip().split()
-    constantes = {
-        'PI': math.pi,
-        'EULER': math.e,
-        'GAMMA': math.gamma(0.5) * math.sqrt(math.pi),
-        'DEG': 180.0 / math.pi,
-        'PHI': (1 + math.sqrt(5)) / 2
-    }
 
     for token in tokens:
-        if token in '+-*/':
+        if token.replace('.', '', 1).isdigit():
+            pila.append(float(token))
+        elif token in variables:
+            pila.append(variables[token])
+        elif token.endswith('++s'):
+            var = token[:-4]
+            if var:
+                if var not in variables:
+                    variables[var] = 0
+                pila.append(variables[var])
+                variables[var] += 1
+        elif token.endswith('--s'):
+            var = token[:-4]
+            if var:
+                if var not in variables:
+                    variables[var] = 0
+                pila.append(variables[var])
+                variables[var] -= 1
+        elif token.endswith('++p'):
+            var = token[:-4]
+            if var:
+                if var not in variables:
+                    variables[var] = 0
+                variables[var] += 1
+                pila.append(variables[var])
+        elif token.endswith('--p'):
+            var = token[:-4]
+            if var:
+                if var not in variables:
+                    variables[var] = 0
+                variables[var] -= 1
+                pila.append(variables[var])
+        elif token in ['+', '-', '*', '/', '^']:
+            if len(pila) < 2:
+                print(f"❌ Error: operador '{token}' sin suficientes operandos.")
+                return None
             b = pila.pop()
             a = pila.pop()
-            pila.append(eval(f'{a}{token}{b}'))
-        elif token == 'neg':
-            a = pila.pop()
-            pila.append(-a)
-        elif token in ('sin', 'cos', 'atan', 'exp', 'log', 'log10', 'sqrt'):
+            if token == '+':
+                pila.append(a + b)
+            elif token == '-':
+                pila.append(a - b)
+            elif token == '*':
+                pila.append(a * b)
+            elif token == '/':
+                pila.append(a / b if b != 0 else float('inf'))
+            elif token == '^':
+                pila.append(a ** b)
+        elif token in ['sin', 'cos', 'tan', 'log', 'log10', 'sqrt', 'abs']:
+            if not pila:
+                print(f"❌ Error: función '{token}' sin operando.")
+                return None
             a = pila.pop()
             func = getattr(math, token)
             pila.append(func(a))
-        elif token == 'int':
-            a = pila.pop()
-            pila.append(int(a))
-        elif token == 'abs':
-            a = pila.pop()
-            pila.append(abs(a))
-        elif token in constantes:
-            pila.append(constantes[token])
-        elif token.endswith('++p'):
-            var = token[:-4]
-            variables[var] += 1
-            pila.append(variables[var])
-        elif token.endswith('--p'):
-            var = token[:-4]
-            variables[var] -= 1
-            pila.append(variables[var])
-        elif token.endswith('++s'):
-            var = token[:-4]
-            pila.append(variables[var])
-            variables[var] += 1
-        elif token.endswith('--s'):
-            var = token[:-4]
-            pila.append(variables[var])
-            variables[var] -= 1
-        elif token in variables:
-            pila.append(variables[token])
+        elif token.upper() in ['PI', 'EULER']:
+            pila.append(math.pi if token.upper() == 'PI' else math.e)
         else:
-            pila.append(float(token))
+            print(f"⚠️ Token no reconocido: {token}")
+            return None
+
+    return pila[-1] if pila else None
 
 
-    return pila[0] if pila else None
+
 
 def corregir_tokens(tokens):
-    for i, lex in enumerate(tokens):
-        if lex.token == 120:  # Token para identificadores/letras (L)
-            texto = lex.lexema.lower()
+    i = 0
+    while i < len(tokens) - 1:
+        t1, t2 = tokens[i], tokens[i + 1]
+        if t1.lexema == '+' and t2.lexema == '+':
+            t1.lexema = '++'
+            t1.token = 90
+            del tokens[i + 1]
+        elif t1.lexema == '-' and t2.lexema == '-':
+            t1.lexema = '--'
+            t1.token = 100
+            del tokens[i + 1]
+        else:
+            i += 1
 
-            # Es palabra reservada: sin, cos, etc.
+    for i, lex in enumerate(tokens):
+        if lex.token == 120:
+            texto = lex.lexema.lower()
             if texto in palabras_reservadas:
                 lex.token = palabras_reservadas[texto]
-
-            # Es constante matemática: PI, EULER, etc.
             elif texto.upper() in DescensoFuncionesPostfija([]).constantes:
-                lex.token = 110  # Se trata como número
-
-            # Si va seguido de '=' → es variable en asignación
-            elif i + 1 < len(tokens) and tokens[i + 1].token == 80:  # '=' tiene token 80
-                lex.token = 120  # sigue siendo 'id'
-
+                lex.token = 110
+            elif i + 1 < len(tokens) and tokens[i + 1].token == 80:
+                lex.token = 120
             else:
-                lex.token = 120  # nombre de variable o uso común
+                lex.token = 120
+
 
 palabras_reservadas = {
     "sin": 109,
