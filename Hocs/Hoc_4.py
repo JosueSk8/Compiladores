@@ -40,6 +40,8 @@ def Hock_4_desde_ventana(cadena=None):
     estados_lr1, transiciones_lr1 = items_LR1(migramatica, first, simbolo_inicial)
     _, accion, goto = construir_tabla_LALR1(estados_lr1, transiciones_lr1, migramatica)
 
+    print("\n\tGramatica: \n\t{}".format(gramatica))
+
     print("\n🧾 Análisis de la entrada:\n")
 
     for linea in cadena.strip().splitlines():
