@@ -61,50 +61,30 @@ from DescensoRecursivo.DescensoFunciones import DescensoFuncionesPostfija
 def corregir_tokens_hoc5(tokens, palabras_reservadas):
     constantes = DescensoFuncionesPostfija([]).constantes
 
+    tokens[:] = [t for t in tokens if t.token != 240]
+
     for lex in tokens:
         texto = lex.lexema.strip()
         lower = texto.lower()
         upper = texto.upper()
 
-        # 🟡 Palabras reservadas (if, else, while, print, for, funciones...)
+        #  Palabras reservadas (if, else, while, print, for, funciones...)
         if lower in palabras_reservadas:
             lex.token = palabras_reservadas[lower]
 
-        # 🟡 Constantes matemáticas (PI, EULER...) se reconocen como 'num' (token 210)
+        #  Constantes matemáticas (PI, EULER...) se reconocen como 'num' (token 210)
         elif upper in constantes:
             lex.token = 210
 
-        # ⚠️ Si ya fue reconocido correctamente por el AFD, no lo cambies
+        # ⚠ Si ya fue reconocido correctamente por el AFD, no lo cambies
 
-        # ✅ Si sigue siendo alfabético y no está en reservadas, es id
+        #  Si sigue siendo alfabético y no está en reservadas, es id
         elif lex.token == 220 and lower not in palabras_reservadas:
             lex.token = 220
 
-        # ✅ Si es un número entero o decimal mal detectado, lo corregimos a 210
+        #  Si es un número entero o decimal mal detectado, lo corregimos a 210
         elif texto.replace('.', '', 1).isdigit():
             lex.token = 210
 
 
-"""def corregir_tokens_hoc5(tokens, palabras_reservadas):
-    constantes = DescensoFuncionesPostfija([]).constantes
 
-    for i, lex in enumerate(tokens):
-        texto = lex.lexema.strip()
-        lower = texto.lower()
-        upper = texto.upper()
-
-        # Palabras reservadas como if, else, while, print
-        if lower in palabras_reservadas:
-            lex.token = palabras_reservadas[lower]
-
-        # Constantes como PI, EULER, etc.
-        elif upper in constantes:
-            lex.token = 190  # num
-
-        # Variables o identificadores
-        elif lex.token == 220:
-            lex.token = 220
-
-        # Números
-        elif texto.isdigit():
-            lex.token = 190"""

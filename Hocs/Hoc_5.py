@@ -3,17 +3,16 @@ from tkinter import messagebox
 from os import system
 
 from Analizadores.AnalizadorLexico import generar_cadena_simbólica, lexemas
-from Analizadores.AnalizadorLALR import analizar_lalr, analizar_lalrHoc5
+from Analizadores.AnalizadorLALR import analizar_lalrHoc5
 from Almacen.almacen import cargar_afds, cargar_gramaticas
 from Utilidades.First_Follow import First
 from Analizadores.AnalizadorLR1 import items_LR1
 from Analizadores.AnalizadorLALR import construir_tabla_LALR1
-from DescensoRecursivo.EvaladorHoc5 import EvaluadorHoc5
 from Analizadores.AnalizadorLL1 import construir_gramatica_desde_cadena
 from Utilidades.Arbol import  imprimir_arbol,graficar_arbol
 from DescensoRecursivo.EvaladorHoc5 import corregir_tokens_hoc5
-from DescensoRecursivo.GeneradorInstruccionesHoc5 import  GeneradorInstruccionesHoc5
-from DescensoRecursivo.EjecutorHoc5 import ejecutar_instrucciones
+from DescensoRecursivo.GeneradorInstruccionesPilaHoc5 import GeneradorInstruccionesPilaHoc5
+from DescensoRecursivo.MaquinaPila import MaquinaPila
 from Utilidades.utilidades import imprimir_gramatica
 
 # Mapa de símbolos del AFD → terminales esperados por la gramática
@@ -68,9 +67,6 @@ palabras_reservadas = {
 
 
 
-
-from DescensoRecursivo.GeneradorInstruccionesPilaHoc5 import GeneradorInstruccionesPilaHoc5
-from DescensoRecursivo.MaquinaPila import MaquinaPila
 
 def Hock_5_desde_ventana(cadena=None):
     afds = cargar_afds("Almacen/AFD_Hocks.json")

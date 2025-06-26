@@ -51,8 +51,7 @@ class GeneradorInstruccionesHoc5:
             elif hijos[0]["nodo"] == "while":
                 self.generar_while(hijos)
 
-
-            elif tipo == "inst" and hijos[0]["nodo"] == "for":
+            elif hijos[0]["nodo"] == "for":
                 self.generar_for(hijos)
 
             elif len(hijos) >= 1:
@@ -71,7 +70,8 @@ class GeneradorInstruccionesHoc5:
                 return self.generar_codigo(hijos[0])
             elif len(hijos) == 3:
                 op1 = self.generar_codigo(hijos[0])
-                op = hijos[1]["nodo"]  # ← operador como nodo
+                op_token = hijos[1]
+                op = op_token.get("valor") or op_token.get("nodo", "?")
                 op2 = self.generar_codigo(hijos[2])
                 temp = self.nueva_temp()
                 self.codigo.append(f"{temp} = {op1} {op} {op2}")
@@ -92,11 +92,11 @@ class GeneradorInstruccionesHoc5:
             self.codigo.append(f"ifFalse {cond} goto {etq_falsa}")
             self.generar_codigo(hijos[4])  # bloque del if
 
-            # Verificamos si hay un else (hijos[5] existe y es 'else')
-            if len(hijos) > 5 and hijos[5]["nodo"] == "else":
+            # Verificamos si hay un elseParte
+            if len(hijos) > 5 and hijos[5]["nodo"] == "elseParte":
                 self.codigo.append(f"goto {etq_fin}")
                 self.codigo.append(f"{etq_falsa}:")
-                self.generar_codigo(hijos[6])  # bloque del else
+                self.generar_codigo(hijos[5])
                 self.codigo.append(f"{etq_fin}:")
             else:
                 self.codigo.append(f"{etq_falsa}:")
@@ -115,33 +115,26 @@ class GeneradorInstruccionesHoc5:
 
     def generar_for(self, hijos):
         if len(hijos) >= 13:
-            # hijos esperados: for ( id = expr ; expr ; id = expr ) bloque
+            # hijos = ['for', '(', inst_ini, ';', expr_cond, ';', inst_inc, ')', bloque]
 
-            # Inicialización: id = expr
-            var_ini = hijos[2].get("valor")
-            expr_ini = self.generar_codigo(hijos[4])
-            self.codigo.append(f"{var_ini} = {expr_ini}")
+            # Inicialización (inst_ini)
+            self.generar_codigo(hijos[2])
 
             L_inicio = self.nueva_etiqueta()
             L_salida = self.nueva_etiqueta()
 
             self.codigo.append(f"{L_inicio}:")
 
-            # Condición: expr
-            cond = self.generar_codigo(hijos[6])
+            # Condición (expr_cond)
+            cond = self.generar_codigo(hijos[4])
             self.codigo.append(f"ifFalse {cond} goto {L_salida}")
 
-            # Cuerpo del bloque
+            # Cuerpo
             self.generar_codigo(hijos[12])
 
-            # Incremento: id = expr
-            var_inc = hijos[8].get("valor")
-            expr_inc = self.generar_codigo(hijos[10])
-            self.codigo.append(f"{var_inc} = {expr_inc}")
+            # Incremento (inst_inc)
+            self.generar_codigo(hijos[6])
 
             # Ciclo
             self.codigo.append(f"goto {L_inicio}")
             self.codigo.append(f"{L_salida}:")
-
-
-

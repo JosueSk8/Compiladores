@@ -110,6 +110,9 @@ def analizar_lalrHoc5(accion, goto, entrada_con_lexema, simbolo_inicial):
     print(f"{'Pila':<30}{'Entrada':<30}{'Acción'}")
     print("-" * 80)
 
+    # Pila de lexemas (para mostrar la pila con palabras reales)
+    pila_lex = ['0']
+
     while True:
         if puntero >= len(entrada):
             print("❌ Error: puntero fuera de rango de entrada")
@@ -119,8 +122,8 @@ def analizar_lalrHoc5(accion, goto, entrada_con_lexema, simbolo_inicial):
         simbolo, lexema = entrada[puntero]
         accion_actual = accion.get((estado, simbolo))
 
-        pila_str = ' '.join(str(x) for x in pila)
-        entrada_str = ' '.join(sim for sim, _ in entrada[puntero:])
+        entrada_str = ' '.join(lex for _, lex in entrada[puntero:])
+        pila_str = ' '.join(pila_lex)
         print(f"{pila_str:<30}{entrada_str:<30}{accion_actual}")
 
         if accion_actual is None:
@@ -132,17 +135,22 @@ def analizar_lalrHoc5(accion, goto, entrada_con_lexema, simbolo_inicial):
             pila.append(simbolo)
             pila.append(estado_siguiente)
 
-            # ✅ Agrega nodo hoja con lexema real
+            # Guardar lexema real para mostrar en la pila visible
+            pila_lex.append(lexema)
+            pila_lex.append(str(estado_siguiente))
+
+            # Agregar nodo hoja
             nodo = {"nodo": simbolo, "valor": lexema}
             arboles.append(nodo)
-
             puntero += 1
 
         elif accion_actual[0] == 'Reducir':
             cabeza, produccion = accion_actual[1]
             elementos_a_sacar = 2 * len(produccion)
+
             if elementos_a_sacar > 0:
                 pila = pila[:-elementos_a_sacar]
+                pila_lex = pila_lex[:-elementos_a_sacar]
 
             estado_actual = pila[-1]
             pila.append(cabeza)
@@ -152,10 +160,13 @@ def analizar_lalrHoc5(accion, goto, entrada_con_lexema, simbolo_inicial):
                 return False, None
 
             pila.append(siguiente_estado)
+            pila_lex.append(cabeza)
+            pila_lex.append(str(siguiente_estado))
 
             print(f"🔁 Reducción: {cabeza} → {' '.join(produccion)}")
             print(f"[DEBUG] Nodos en pila de árboles: {len(arboles)}, Producción: {produccion}")
 
+            # Construcción de subárbol
             if produccion == ['ε']:
                 nodo = {"nodo": cabeza}
             else:
@@ -175,6 +186,7 @@ def analizar_lalrHoc5(accion, goto, entrada_con_lexema, simbolo_inicial):
                 print(f"❌ Error: al finalizar se esperaba un solo árbol, pero hay {len(arboles)}")
                 return False, None
             return True, arboles[0]
+
 
 
 
