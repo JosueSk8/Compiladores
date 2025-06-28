@@ -23,7 +23,6 @@ for t in (101, 102, 103, 104, 105, 106, 107, 108, 109):
 mapa_inverso[120] = 'id'
 
 def Hock_3_desde_ventana(cadena=None):
-    # variables.clear()  # Ya no borramos las variables globales
     afds = cargar_afds("Almacen/AFD_Hocks.json")
     afd = afds[2]  # HOC 3
     gramaticas = cargar_gramaticas("Almacen/hocks_gramaticas.json")
@@ -68,7 +67,7 @@ def Hock_3_desde_ventana(cadena=None):
             print("❌ Error sintáctico.")
             continue
 
-        # Asignación
+        # Asignación: id = expr;
         if len(tokens) >= 4 and tokens[0].token == 120 and tokens[1].token == 80:
             var = tokens[0].lexema
             expr_tokens = tokens[2:-1]
@@ -82,7 +81,7 @@ def Hock_3_desde_ventana(cadena=None):
             else:
                 print("❌ Error sintáctico en la expresión.")
 
-        # Consulta de variable
+        # Consulta de variable: id;
         elif len(tokens) == 2 and tokens[0].token == 120 and tokens[1].token == 140:
             var = tokens[0].lexema
             consultadas.append(var)
@@ -91,7 +90,28 @@ def Hock_3_desde_ventana(cadena=None):
             else:
                 print(f"⚠️ Variable '{var}' no declarada.")
 
-        # Expresión directa
+        # Instrucciones sueltas como: a++;, --b;, ++a;, b--;
+        elif len(tokens) == 3 and tokens[2].token == 140:
+            if tokens[0].token == 120 and tokens[1].token in (90, 100):  # a ++ ;
+                parser = DescensoFuncionesPostfija(tokens[:2])
+                postfija = parser.analizar()
+                print("📤 Postfija:", postfija)
+                if postfija:
+                    evaluar_postfija(postfija, variables)
+                    print(f"✅ Modificada: {tokens[0].lexema}")
+                else:
+                    print("❌ Error en instrucción unitaria.")
+            elif tokens[0].token in (90, 100) and tokens[1].token == 120:  # ++ a ;
+                parser = DescensoFuncionesPostfija(tokens[:2])
+                postfija = parser.analizar()
+                print("📤 Postfija:", postfija)
+                if postfija:
+                    evaluar_postfija(postfija, variables)
+                    print(f"✅ Modificada: {tokens[1].lexema}")
+                else:
+                    print("❌ Error en instrucción unitaria.")
+
+        # Expresión directa (sin asignación): sin(a * b);
         else:
             parser = DescensoFuncionesPostfija(tokens)
             postfija = parser.analizar()
@@ -117,6 +137,8 @@ def Hock_3_desde_ventana(cadena=None):
 
     system("pause")
     system("cls")
+
+
 
 def Hoc3():
     system("cls")

@@ -73,22 +73,22 @@ class DescensoFuncionesPostfija:
             return {'ok': False}
 
         # Pre-incremento ++id
-        if self.token_actual.token == 90:
+        if self.token_actual.token == 90:  # ++
             self.avanzar()
-            if self.token_actual and self.token_actual.token == 120:
+            if self.token_actual and self.token_actual.token == 120:  # id
                 var = self.token_actual.lexema
                 self.avanzar()
-                return {'ok': True, 's': var + ' ++p '}
+                return {'ok': True, 's': var + '++p '}  # ✅ CORREGIDO
 
         # Pre-decremento --id
-        if self.token_actual.token == 100:
+        if self.token_actual.token == 100:  # --
             self.avanzar()
             if self.token_actual and self.token_actual.token == 120:
                 var = self.token_actual.lexema
                 self.avanzar()
-                return {'ok': True, 's': var + ' --p '}
+                return {'ok': True, 's': var + '--p '}  # ✅ CORREGIDO
 
-        # Función matemática: funcion ( expr )
+        # Función matemática
         if self.token_actual.token in self.funciones:
             func_token = self.token_actual.token
             func_nombre = self.funciones[func_token]
@@ -118,13 +118,13 @@ class DescensoFuncionesPostfija:
         if self.token_actual.token == 120:
             var = self.token_actual.lexema
             self.avanzar()
-            if self.token_actual and self.token_actual.token == 90:
+            if self.token_actual and self.token_actual.token == 90:  # ++
                 self.avanzar()
-                return {'ok': True, 's': var + ' ++s '}
-            if self.token_actual and self.token_actual.token == 100:
+                return {'ok': True, 's': var + '++s '}  # ✅ CORREGIDO
+            if self.token_actual and self.token_actual.token == 100:  # --
                 self.avanzar()
-                return {'ok': True, 's': var + ' --s '}
-            return {'ok': True, 's': var + ' '}
+                return {'ok': True, 's': var + '--s '}  # ✅ CORREGIDO
+            return {'ok': True, 's': var + ' '}  # variable simple
 
         # Constante o número
         if self.token_actual.token == 110:
@@ -133,6 +133,7 @@ class DescensoFuncionesPostfija:
             return {'ok': True, 's': val + ' '}
 
         return {'ok': False}
+
 
     def op_token(self, token):
         return {
@@ -151,11 +152,31 @@ class DescensoFuncionesPostfija:
         else:
             print("❌ Error descendente: expresión incompleta o tokens de más.")
         return None
+    
+variables = {}
+
+def leer_variable(nombre):
+    return variables.get(nombre.strip(), 0)
+
+def asignar_variable(nombre, valor):
+    variables[nombre.strip()] = valor
+    print(f"📝 {nombre.strip()} = {valor}")
+
 
 
 def evaluar_postfija(postfija, variables=None):
+    import math
+
     if variables is None:
         variables = {}
+
+    def leer_variable(nombre):
+        return variables.get(nombre.strip(), 0)
+
+    def asignar_variable(nombre, valor):
+        nombre = nombre.strip()
+        variables[nombre] = valor
+        print(f"📝 {nombre} = {valor}")
 
     pila = []
     tokens = postfija.strip().split()
@@ -163,36 +184,47 @@ def evaluar_postfija(postfija, variables=None):
     for token in tokens:
         if token.replace('.', '', 1).isdigit():
             pila.append(float(token))
-        elif token in variables:
-            pila.append(variables[token])
-        elif token.endswith('++s'):
-            var = token[:-4]
+
+        elif token.endswith('++s'):  # post-incremento
+            var = token[:-3].strip()
             if var:
-                if var not in variables:
-                    variables[var] = 0
-                pila.append(variables[var])
-                variables[var] += 1
-        elif token.endswith('--s'):
-            var = token[:-4]
+                val = leer_variable(var)
+                pila.append(val)
+                asignar_variable(var, val + 1)
+                print(f"🔁 POSTINC: {var} antes = {val}, después = {val + 1}")
+            else:
+                print(f"❌ Error: variable no identificada en token '{token}'")
+
+        elif token.endswith('--s'):  # post-decremento
+            var = token[:-3].strip()
             if var:
-                if var not in variables:
-                    variables[var] = 0
-                pila.append(variables[var])
-                variables[var] -= 1
-        elif token.endswith('++p'):
-            var = token[:-4]
+                val = leer_variable(var)
+                pila.append(val)
+                asignar_variable(var, val - 1)
+                print(f"🔁 POSTDEC: {var} antes = {val}, después = {val - 1}")
+            else:
+                print(f"❌ Error: variable no identificada en token '{token}'")
+
+        elif token.endswith('++p'):  # pre-incremento
+            var = token[:-3].strip()
             if var:
-                if var not in variables:
-                    variables[var] = 0
-                variables[var] += 1
-                pila.append(variables[var])
-        elif token.endswith('--p'):
-            var = token[:-4]
+                val = leer_variable(var) + 1
+                asignar_variable(var, val)
+                pila.append(val)
+                print(f"🔁 PREINC: {var} → {val}")
+            else:
+                print(f"❌ Error: variable no identificada en token '{token}'")
+
+        elif token.endswith('--p'):  # pre-decremento
+            var = token[:-3].strip()
             if var:
-                if var not in variables:
-                    variables[var] = 0
-                variables[var] -= 1
-                pila.append(variables[var])
+                val = leer_variable(var) - 1
+                asignar_variable(var, val)
+                pila.append(val)
+                print(f"🔁 PREDEC: {var} → {val}")
+            else:
+                print(f"❌ Error: variable no identificada en token '{token}'")
+
         elif token in ['+', '-', '*', '/', '^']:
             if len(pila) < 2:
                 print(f"❌ Error: operador '{token}' sin suficientes operandos.")
@@ -209,6 +241,7 @@ def evaluar_postfija(postfija, variables=None):
                 pila.append(a / b if b != 0 else float('inf'))
             elif token == '^':
                 pila.append(a ** b)
+
         elif token in ['sin', 'cos', 'tan', 'log', 'log10', 'sqrt', 'abs']:
             if not pila:
                 print(f"❌ Error: función '{token}' sin operando.")
@@ -216,13 +249,17 @@ def evaluar_postfija(postfija, variables=None):
             a = pila.pop()
             func = getattr(math, token)
             pila.append(func(a))
+
         elif token.upper() in ['PI', 'EULER']:
             pila.append(math.pi if token.upper() == 'PI' else math.e)
+
         else:
-            print(f"⚠️ Token no reconocido: {token}")
-            return None
+            val = leer_variable(token)
+            pila.append(val)
 
     return pila[-1] if pila else None
+
+
 
 
 
