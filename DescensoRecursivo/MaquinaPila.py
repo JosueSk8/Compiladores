@@ -14,32 +14,31 @@ class MaquinaPila:
                 self.etiquetas[inst[1]] = i
 
         self.pc = 0
+        print("\n💻 Ejecución paso a paso:\n" + "-" * 50)
         while self.pc < len(self.instrucciones):
             inst = self.instrucciones[self.pc]
 
-            # DEBUG opcional
-            print(f"[{self.pc}] Ejecutando: {inst} | Pila: {self.stack}")
+            # Formato bonito para debug
+            print(f"\n🔹 Paso {self.pc}:")
+            print(f"   📥 Instrucción → {inst}")
+            print(f"   📦 Pila antes  → {self.stack}")
 
             try:
                 if inst[0] == 'constpush':
                     self.stack.append(float(inst[1]))
 
                 elif inst[0] == 'varpush':
-                    # Empuja solo el nombre como string
                     self.stack.append(inst[1])
 
                 elif inst[0] in ('add', 'sub', 'mul', 'div', 'gt', 'lt', 'ge', 'le', 'eq', 'ne', 'and', 'or'):
                     if len(self.stack) < 2:
                         raise RuntimeError(f"Faltan operandos para '{inst[0]}'")
-
                     b = self.stack.pop()
                     a = self.stack.pop()
-
                     if isinstance(a, str):
                         a = self.vars.get(a, 0)
                     if isinstance(b, str):
                         b = self.vars.get(b, 0)
-
                     resultado = self.operacion(inst[0], a, b)
                     self.stack.append(resultado)
 
@@ -53,6 +52,7 @@ class MaquinaPila:
 
                 elif inst[0] == 'jump':
                     self.pc = self.etiquetas[inst[1]]
+                    print(f"   🔁 Saltando a etiqueta '{inst[1]}' → PC = {self.pc}")
                     continue
 
                 elif inst[0] == 'jump_false':
@@ -63,6 +63,7 @@ class MaquinaPila:
                         cond = self.vars.get(cond, 0)
                     if not cond:
                         self.pc = self.etiquetas[inst[1]]
+                        print(f"   ❗ Condición falsa. Saltando a '{inst[1]}' → PC = {self.pc}")
                         continue
 
                 elif inst[0] == 'assign':
@@ -73,6 +74,7 @@ class MaquinaPila:
                     if not isinstance(varname, str):
                         raise RuntimeError(f"Se esperaba nombre de variable, no: {varname}")
                     self.vars[varname] = val
+                    print(f"   📝 Asignación → {varname} = {val}")
 
                 elif inst[0] == 'print':
                     if not self.stack:
@@ -81,7 +83,7 @@ class MaquinaPila:
                     if isinstance(val, str):
                         val = self.vars.get(val, val)
                     self.salida.append(str(val))
-                    print(">>>", val)
+                    print(f"   🖨️ Salida → {val}")
 
                 elif inst[0] == 'pop':
                     if not self.stack:
@@ -89,9 +91,10 @@ class MaquinaPila:
                     self.stack.pop()
 
                 elif inst[0] == 'label':
-                    pass
+                    pass  # Ya se manejó en el mapeo
 
                 elif inst[0] == 'stop':
+                    print("   ⛔ Programa detenido.")
                     break
 
                 else:
@@ -100,7 +103,11 @@ class MaquinaPila:
             except Exception as e:
                 raise RuntimeError(f"[ERROR en instrucción #{self.pc}]: {inst} -> {e}")
 
+            print(f"   📦 Pila después → {self.stack}")
+            print("-" * 50)
             self.pc += 1
+
+        print("\n✅ Ejecución completada.")
 
     def operacion(self, op, a, b):
         if op == 'add': return a + b
