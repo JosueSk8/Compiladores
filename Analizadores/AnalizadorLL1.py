@@ -1,6 +1,10 @@
 
 from os import system
 
+import tkinter as tk
+from tkinter import scrolledtext
+import textwrap 
+
 def construir_tabla_LL1(gramatica, first, follow):
     tabla = {nt: {} for nt in gramatica}
 
@@ -125,7 +129,108 @@ def asignarToken_Terminal(terminales):
             return mapa  # Finaliza y retorna el mapa si no hubo reinicio
 
 
+
+
+
 def analizar_ll1(tokens, tabla_ll1, simbolo_inicial, mapa, cadena_original):
+    cadena_mostrar = cadena_original + '$'
+    pila = [mapa.get("$", "$"), simbolo_inicial]
+    i = 0
+
+    ventana = tk.Tk()
+    ventana.title("Análisis LL(1)")
+    ventana.geometry("1500x800")
+    color_fondo = "#1e1e1e"
+    color_texto = "white"
+    ventana.configure(bg=color_fondo)
+
+    # Título
+    tk.Label(
+        ventana, text="Análisis Sintáctico LL(1)",
+        font=("Arial", 16, "bold"), bg=color_fondo, fg=color_texto
+    ).pack(pady=5)
+
+    # Cabecera fija
+    encabezado = tk.Text(
+        ventana, height=3, font=("Consolas", 12),
+        bg=color_fondo, fg=color_texto, borderwidth=0
+    )
+    encabezado.pack(fill="x")
+    encabezado.insert(tk.END, "┌" + "─" * 37 + "┬" + "─" * 82 + "┬" + "─" * 36 + "┐\n")
+    encabezado.insert(tk.END, "│ {:<35} │ {:<80} │ {:<34} │\n".format("Pila", "Entrada", "Acción"))
+    encabezado.insert(tk.END, "├" + "─" * 37 + "┼" + "─" * 82 + "┼" + "─" * 36 + "┤\n")
+    encabezado.config(state="disabled")
+
+    # Consola desplazable
+    consola = scrolledtext.ScrolledText(
+        ventana, font=("Consolas", 12),
+        bg=color_fondo, fg=color_texto,
+        height=40, width=170, state='normal'
+    )
+    consola.pack(expand=True, fill='both')
+
+    def log_fila(pila_str, entrada_str, accion_str):
+        consola.config(state='normal')
+        entrada_lineas = textwrap.wrap(entrada_str.strip(), width=80)
+        if not entrada_lineas:
+            entrada_lineas = [""]
+
+        consola.insert(tk.END, f"│ {pila_str:<35} │ {entrada_lineas[0]:<80} │ {accion_str:<34} │\n")
+        for linea in entrada_lineas[1:]:
+            consola.insert(tk.END, f"│ {'':<35} │ {linea:<80} │ {'':<34} │\n")
+        consola.insert(tk.END, "├" + "─" * 37 + "┼" + "─" * 82 + "┼" + "─" * 36 + "┤\n")
+        consola.config(state='disabled')  #  Hacerlo de solo lectura
+        consola.see(tk.END)
+
+    # Análisis LL(1)
+    while pila:
+        tope = pila.pop()
+        actual = tokens[i] if i < len(tokens) else None
+        pila_mostrar = pila.copy()
+        pila_str = '$ ' + ' '.join(str(x) for x in pila_mostrar[1:]) if pila_mostrar else '$'
+        entrada_str = cadena_mostrar[i:]
+
+        if tope == actual:
+            log_fila(pila_str, entrada_str, f"✔ Pop {str(tope)}")
+            i += 1
+        elif tope in tabla_ll1:
+            if actual in tabla_ll1[tope]:
+                produccion = tabla_ll1[tope][actual]
+                if produccion != ['ε']:
+                    pila.extend(reversed(produccion))
+                produccion_str = ' '.join(str(x) for x in produccion)
+                log_fila(pila_str, entrada_str, f"➡ {str(tope)} → {produccion_str}")
+            else:
+                log_fila(pila_str, entrada_str, f"❌ Sin entrada [{str(tope)}][{str(actual)}]")
+                break
+        else:
+            log_fila(pila_str, entrada_str, f"❌ Símbolo inesperado '{str(tope)}'")
+            break
+
+    # Resultado final
+    consola.config(state='normal')
+    if i == len(tokens):
+        consola.insert(tk.END, "\n✅ Cadena aceptada correctamente\n")
+        return True
+    else:
+        consola.insert(tk.END, "\n❌ Cadena no aceptada\n")
+        return False
+    consola.config(state='disabled')  # Deshabilitar edición
+
+    # Forzar vista al inicio
+    consola.yview_moveto(0.0)
+
+    ventana.mainloop()
+
+
+
+
+
+
+
+
+#consola
+"""def analizar_ll1(tokens, tabla_ll1, simbolo_inicial, mapa, cadena_original):
     # Agregamos '$' al final para marcar fin
     cadena_mostrar = cadena_original + '$'
 
@@ -167,7 +272,7 @@ def analizar_ll1(tokens, tabla_ll1, simbolo_inicial, mapa, cadena_original):
         return True
     else:
         print("❌ Error: tokens restantes sin analizar\n")
-        return False
+        return False"""
 
 
 

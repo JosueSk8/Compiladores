@@ -12,7 +12,7 @@ from AFDS_AFNS.AFD_LR0 import *
 from AFDS_AFNS.AFD_LR1 import *
 from Analizadores.AnalizadorLR1 import *
 from Analizadores.AnalizadorLALR import *
-
+from Utilidades.InterfazGraficas import  mostrar_interfaz
 
 titulo = """
 
@@ -269,7 +269,10 @@ def AnalisisLL1():
     
     
     while True:
-        sigma = input("\nIngrese una cadena sigma: ")
+        #sigma = input("\nIngrese una cadena sigma: ")
+        sigma = mostrar_interfaz()
+        if sigma is None:
+            return
        
         print("\n\n")
         cadena_simbolica = generar_cadena_simbólica(sigma, AFD)
@@ -283,7 +286,6 @@ def AnalisisLL1():
         tokens_numericos_sigma = [token.token for token in tokens_sigma]
         tokens_numericos_sigma.append(mapa["$"])  # Añadir fin de cadena
 
-        # ❗ Eliminar tokens que no pertenecen a los terminales válidos (como 50 = espacio)
         tokens_numericos_sigma = filtrar_tokens_relevantes(tokens_numericos_sigma, mapa.values())
 
 
