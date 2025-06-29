@@ -129,14 +129,11 @@ def asignarToken_Terminal(terminales):
             return mapa  # Finaliza y retorna el mapa si no hubo reinicio
 
 
-
-
-
-def analizar_ll1(tokens, tabla_ll1, simbolo_inicial, mapa, cadena_original):
-    cadena_mostrar = cadena_original + '$'
+def analizar_ll1(tokens, tabla_ll1, simbolo_inicial, mapa, cadena_original, tokens_lexicos):
     pila = [mapa.get("$", "$"), simbolo_inicial]
     i = 0
 
+    # Interfaz
     ventana = tk.Tk()
     ventana.title("Análisis LL(1)")
     ventana.geometry("1500x800")
@@ -179,7 +176,7 @@ def analizar_ll1(tokens, tabla_ll1, simbolo_inicial, mapa, cadena_original):
         for linea in entrada_lineas[1:]:
             consola.insert(tk.END, f"│ {'':<35} │ {linea:<80} │ {'':<34} │\n")
         consola.insert(tk.END, "├" + "─" * 37 + "┼" + "─" * 82 + "┼" + "─" * 36 + "┤\n")
-        consola.config(state='disabled')  #  Hacerlo de solo lectura
+        consola.config(state='disabled')
         consola.see(tk.END)
 
     # Análisis LL(1)
@@ -188,7 +185,9 @@ def analizar_ll1(tokens, tabla_ll1, simbolo_inicial, mapa, cadena_original):
         actual = tokens[i] if i < len(tokens) else None
         pila_mostrar = pila.copy()
         pila_str = '$ ' + ' '.join(str(x) for x in pila_mostrar[1:]) if pila_mostrar else '$'
-        entrada_str = cadena_mostrar[i:]
+
+        # Mostrar entrada a partir del token i, usando lexemas
+        entrada_str = ' '.join(token.lexema for token in tokens_lexicos[i:])
 
         if tope == actual:
             log_fila(pila_str, entrada_str, f"✔ Pop {str(tope)}")
@@ -211,22 +210,15 @@ def analizar_ll1(tokens, tabla_ll1, simbolo_inicial, mapa, cadena_original):
     consola.config(state='normal')
     if i == len(tokens):
         consola.insert(tk.END, "\n✅ Cadena aceptada correctamente\n")
-        return True
+        resultado = True
     else:
         consola.insert(tk.END, "\n❌ Cadena no aceptada\n")
-        return False
-    consola.config(state='disabled')  # Deshabilitar edición
-
-    # Forzar vista al inicio
+        resultado = False
+    consola.config(state='disabled')
     consola.yview_moveto(0.0)
 
     ventana.mainloop()
-
-
-
-
-
-
+    return resultado
 
 
 #consola

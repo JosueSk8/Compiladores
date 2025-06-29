@@ -1,6 +1,8 @@
 import tkinter as tk
 from tkinter import messagebox
 from os import system
+import re
+
 from Analizadores.AnalizadorLexico import generar_cadena_simbólica, lexemas
 from Analizadores.AnalizadorLALR import analizar_lalr
 from Analizadores.AnalizadorLL1 import construir_gramatica_desde_cadena
@@ -10,7 +12,6 @@ from Analizadores.AnalizadorLR1 import items_LR1
 from Analizadores.AnalizadorLALR import construir_tabla_LALR1
 from DescensoRecursivo.DescensoFunciones import DescensoFuncionesPostfija, evaluar_postfija, corregir_tokens
 
-import re
 variables = {}
 
 mapa = {
@@ -18,11 +19,11 @@ mapa = {
     'num': 110, 'id': 120, 'pyc': 140, '++': 90, '--': 100, '$': 0
 }
 mapa_inverso = {v: k for k, v in mapa.items()}
-for t in (101, 102, 103, 104, 105, 106, 107, 108, 109):
+for t in range(101, 110):
     mapa_inverso[t] = 'funcion'
 mapa_inverso[120] = 'id'
 
-def Hock_3_desde_ventana(cadena=None):
+def Hock_3_desde_ventana(cadena=None, salida_text=None):
     afds = cargar_afds("Almacen/AFD_Hocks.json")
     afd = afds[2]  # HOC 3
     gramaticas = cargar_gramaticas("Almacen/hocks_gramaticas.json")
@@ -35,10 +36,9 @@ def Hock_3_desde_ventana(cadena=None):
     estados_lr1, transiciones_lr1 = items_LR1(migramatica, first, simbolo_inicial)
     _, accion, goto = construir_tabla_LALR1(estados_lr1, transiciones_lr1, migramatica)
 
-    print("\n🧾 Análisis de la entrada:\n")
-
+    print("\n📟 Análisis de la entrada:\n")
     instrucciones = re.findall(r'[^;]+;', cadena)
-    consultadas = []  # lista para guardar variables llamadas
+    consultadas = []
 
     for linea in instrucciones:
         linea = linea.strip()
@@ -49,7 +49,7 @@ def Hock_3_desde_ventana(cadena=None):
         simb = generar_cadena_simbólica(linea, afd)
         tokens = lexemas(afd, linea, simb)
         corregir_tokens(tokens)
-        tokens = [tok for tok in tokens if tok.token not in (130,)]  # elimina espacios
+        tokens = [tok for tok in tokens if tok.token not in (130,)]
 
         print("\n🔎 Tokens:")
         for t in tokens:
@@ -67,7 +67,6 @@ def Hock_3_desde_ventana(cadena=None):
             print("❌ Error sintáctico.")
             continue
 
-        # Asignación: id = expr;
         if len(tokens) >= 4 and tokens[0].token == 120 and tokens[1].token == 80:
             var = tokens[0].lexema
             expr_tokens = tokens[2:-1]
@@ -81,7 +80,6 @@ def Hock_3_desde_ventana(cadena=None):
             else:
                 print("❌ Error sintáctico en la expresión.")
 
-        # Consulta de variable: id;
         elif len(tokens) == 2 and tokens[0].token == 120 and tokens[1].token == 140:
             var = tokens[0].lexema
             consultadas.append(var)
@@ -90,9 +88,8 @@ def Hock_3_desde_ventana(cadena=None):
             else:
                 print(f"⚠️ Variable '{var}' no declarada.")
 
-        # Instrucciones sueltas como: a++;, --b;, ++a;, b--;
         elif len(tokens) == 3 and tokens[2].token == 140:
-            if tokens[0].token == 120 and tokens[1].token in (90, 100):  # a ++ ;
+            if tokens[0].token == 120 and tokens[1].token in (90, 100):
                 parser = DescensoFuncionesPostfija(tokens[:2])
                 postfija = parser.analizar()
                 print("📤 Postfija:", postfija)
@@ -101,7 +98,7 @@ def Hock_3_desde_ventana(cadena=None):
                     print(f"✅ Modificada: {tokens[0].lexema}")
                 else:
                     print("❌ Error en instrucción unitaria.")
-            elif tokens[0].token in (90, 100) and tokens[1].token == 120:  # ++ a ;
+            elif tokens[0].token in (90, 100) and tokens[1].token == 120:
                 parser = DescensoFuncionesPostfija(tokens[:2])
                 postfija = parser.analizar()
                 print("📤 Postfija:", postfija)
@@ -111,7 +108,6 @@ def Hock_3_desde_ventana(cadena=None):
                 else:
                     print("❌ Error en instrucción unitaria.")
 
-        # Expresión directa (sin asignación): sin(a * b);
         else:
             parser = DescensoFuncionesPostfija(tokens)
             postfija = parser.analizar()
@@ -122,54 +118,55 @@ def Hock_3_desde_ventana(cadena=None):
             else:
                 print("❌ Error sintáctico al evaluar expresión.")
 
-    # Mostrar solo las variables consultadas, si hay
-    if consultadas:
-        print("\n📦 Salida:")
-        for var in consultadas:
-            if var in variables:
-                print(f"{var} = {variables[var]}")
-            else:
-                print(f"⚠️ Variable '{var}' no declarada.")
-    else:
-        print("\n📦 Variables actuales:")
-        for k, v in variables.items():
-            print(f"{k} = {v}")
+    if salida_text:
+        salida_text.configure(state='normal')
+        salida_text.delete("1.0", tk.END)
+        salida = ""
+        if consultadas:
 
-    system("pause")
-    system("cls")
-
-
+            for var in consultadas:
+                if var in variables:
+                    salida += f"{var} = {variables[var]}\n"
+                else:
+                    salida += f"⚠️ Variable '{var}' no declarada.\n"
+        salida_text.insert(tk.END, salida.strip())
+        salida_text.configure(state='disabled')
 
 def Hoc3():
-    system("cls")
     def analizar_desde_textbox():
         cadena = entrada.get("1.0", tk.END).strip()
         if not cadena:
             messagebox.showwarning("Aviso", "Por favor escribe al menos una expresión.")
             return
         try:
-            Hock_3_desde_ventana(cadena)
+            Hock_3_desde_ventana(cadena, salida_text=salida)
         except Exception as e:
-            messagebox.showerror("Error", f"Ocurrió un error:\n{e}")
+            salida.configure(state='normal')
+            salida.delete("1.0", tk.END)
+            salida.insert(tk.END, f"❌ Error: {e}")
+            salida.configure(state='disabled')
 
     ventana = tk.Tk()
     ventana.title("HOC 3 - Funciones, Variables y Evaluación")
-    ventana.geometry("700x500")
-    ventana.configure(bg="#0d7ae1")  # Fondo azul
+    ventana.geometry("800x600")
+    ventana.configure(bg="#0d7ae1")
 
     try:
-        ventana.iconbitmap("Utilidades/dragon.ico")  # Icono
+        ventana.iconbitmap("Utilidades/dragon.ico")
     except Exception as e:
         print(f"⚠️ No se pudo cargar el icono: {e}")
 
     tk.Label(ventana, text="Ingresa expresiones o asignaciones (una por línea):",
-             font=("Arial", 12), bg="#0d7ae1", fg="black").pack(pady=5)  # Texto negro
+             font=("Arial", 12), bg="#0d7ae1", fg="black").pack(pady=5)
 
-    entrada = tk.Text(ventana, height=22, width=80, font=("Courier", 11), bg="white")
+    entrada = tk.Text(ventana, height=15, width=90, font=("Courier", 11), bg="white")
     entrada.pack(padx=10, pady=10)
 
     tk.Button(ventana, text="Analizar", command=analizar_desde_textbox,
-              bg="green", fg="white", font=("Arial", 11)).pack(pady=10)  # Botón verde
+              bg="green", fg="white", font=("Arial", 11)).pack(pady=10)
+
+    salida = tk.Text(ventana, height=12, width=90, font=("Courier", 11), bg="white", fg="black")
+    salida.configure(state='disabled')
+    salida.pack(padx=10, pady=5)
 
     ventana.mainloop()
-

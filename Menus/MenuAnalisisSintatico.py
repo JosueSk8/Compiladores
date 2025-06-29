@@ -294,9 +294,9 @@ def AnalisisLL1():
         print("\n\n\tTokens numéricos de la cadena a analizar:\n")
         print(f"\t{tokens_numericos_sigma}")
         print("\n\n\n")
-        system("pause") 
-
-        resultado = analizar_ll1(tokens_numericos_sigma, tabla_tokens_final, simbolo_inicial, mapa, sigma)
+        system("pause")
+        resultado = analizar_ll1(tokens_numericos_sigma, tabla_tokens_final, simbolo_inicial, mapa, sigma, tokens_sigma)
+        #resultado = analizar_ll1(tokens_numericos_sigma, tabla_tokens_final, simbolo_inicial, mapa, sigma)
         print("\nResultado del análisis:", "✅ Cadena aceptada" if resultado else "❌ Error de análisis")
 
         dic = {'si': 1, 'no': 0}
