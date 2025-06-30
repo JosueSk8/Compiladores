@@ -1,3 +1,5 @@
+import math
+
 class MaquinaPila:
     def __init__(self, instrucciones):
         self.instrucciones = instrucciones
@@ -18,7 +20,6 @@ class MaquinaPila:
         while self.pc < len(self.instrucciones):
             inst = self.instrucciones[self.pc]
 
-            # Formato bonito para debug
             print(f"\n🔹 Paso {self.pc}:")
             print(f"   📥 Instrucción → {inst}")
             print(f"   📦 Pila antes  → {self.stack}")
@@ -49,6 +50,15 @@ class MaquinaPila:
                     if isinstance(val, str):
                         val = self.vars.get(val, 0)
                     self.stack.append(not val)
+
+                elif inst[0] in ('sin', 'cos', 'tan', 'exp', 'log', 'log10', 'sqrt', 'int', 'abs'):
+                    if not self.stack:
+                        raise RuntimeError(f"Falta operando para '{inst[0]}'")
+                    val = self.stack.pop()
+                    if isinstance(val, str):
+                        val = self.vars.get(val, 0)
+                    resultado = getattr(math, inst[0])(val)
+                    self.stack.append(resultado)
 
                 elif inst[0] == 'jump':
                     self.pc = self.etiquetas[inst[1]]

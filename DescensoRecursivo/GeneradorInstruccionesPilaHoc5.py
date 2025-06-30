@@ -6,8 +6,9 @@ class GeneradorInstruccionesPilaHoc5:
         self.codigo = []
         self.etiqueta_counter = 0
         self.funciones = {
-            'sin': 'sin', 'cos': 'cos', 'atan': 'atan', 'exp': 'exp',
-            'log': 'log', 'log10': 'log10', 'sqrt': 'sqrt', 'int': 'int', 'abs': 'abs'
+            'sin': 'sin', 'cos': 'cos', 'tan': 'tan', 'exp': 'exp',
+            'log': 'log', 'log10': 'log10', 'sqrt': 'sqrt',
+            'int': 'int', 'abs': 'abs'
         }
         self.constantes = {
             'PI': math.pi, 'EULER': math.e, 'GAMMA': 0.57721,
@@ -22,7 +23,7 @@ class GeneradorInstruccionesPilaHoc5:
     def analizar(self, arbol):
         self.codigo = []
         self.generar_codigo(arbol)
-        self.codigo.append(('stop',))
+        self.codigo.append(("stop",))
         return self.codigo
 
     def generar_codigo(self, nodo):
@@ -89,12 +90,10 @@ class GeneradorInstruccionesPilaHoc5:
         self.codigo.append(("jump", etq_fin))
         self.codigo.append(("label", etq_else))
 
-        if len(hijos) > 5:
-            parte_else = hijos[5]
-            if isinstance(parte_else, dict):
-                hijos_else = parte_else.get("hijos", [])
-                if len(hijos_else) >= 2:
-                    self.generar_codigo(hijos_else[1])
+        if len(hijos) > 5 and hijos[5]["nodo"] == "else":
+            hijos_else = hijos[5].get("hijos", [])
+            if len(hijos_else) >= 2:
+                self.generar_codigo(hijos_else[1])
 
         self.codigo.append(("label", etq_fin))
 
@@ -112,6 +111,14 @@ class GeneradorInstruccionesPilaHoc5:
     def generar_expresion(self, nodo):
         tipo = nodo["nodo"]
         hijos = nodo.get("hijos", [])
+
+        # Funciones como sin(…), cos(…), etc.
+        if tipo == "expr" and len(hijos) == 4:
+            posible_func = hijos[0]
+            if posible_func["nodo"] in self.funciones and hijos[1]["nodo"] == "(" and hijos[3]["nodo"] == ")":
+                self.generar_expresion(hijos[2])
+                self.codigo.append((posible_func["nodo"],))
+                return
 
         if tipo == "expr":
             if len(hijos) == 1:
@@ -131,9 +138,6 @@ class GeneradorInstruccionesPilaHoc5:
             self.codigo.append(("varpush", nodo["valor"]))
         elif tipo == "(" and len(hijos) == 3:
             self.generar_expresion(hijos[1])
-        elif tipo in self.funciones:
-            self.generar_expresion(hijos[2])  # función ( expr )
-            self.codigo.append((tipo,))
         elif tipo in self.constantes:
             self.codigo.append(("constpush", self.constantes[tipo]))
 

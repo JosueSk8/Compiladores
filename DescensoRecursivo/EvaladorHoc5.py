@@ -1,3 +1,4 @@
+
 from DescensoRecursivo.DescensoFunciones import DescensoFuncionesPostfija
 
 def corregir_tokens_hoc5(tokens, palabras_reservadas):
@@ -11,21 +12,24 @@ def corregir_tokens_hoc5(tokens, palabras_reservadas):
         lower = texto.lower()
         upper = texto.upper()
 
-        # Palabras reservadas como 'if', 'print', etc.
+        # Palabras reservadas y funciones
         if lower in palabras_reservadas:
             lex.token = palabras_reservadas[lower]
+            lex.lexema = lower  # Asegura que el parser reciba 'sin', 'cos', etc.
 
         # Constantes matemáticas como PI, EULER, etc.
         elif upper in constantes:
-            lex.token = 210  # 'num'
+            lex.token = 210  # num
+            lex.lexema = str(constantes[upper])
 
-        # Si es identificador y no es reservada
+        # Revalidación de identificadores
         elif lex.token == 220 and lower not in palabras_reservadas:
             lex.token = 220
 
-        # Si es un número mal detectado
+        # Corrección para números mal tipificados
         elif texto.replace('.', '', 1).isdigit():
             lex.token = 210
+
 
 
 class EvaluadorHoc5:

@@ -22,6 +22,10 @@ mapa_inverso = {
     160: '(', 170: ')', 180: '{', 190: '}', 200: 'pyc',
     210: 'num', 220: 'id', 230: 'espacio', 240: 'tabulacion', 250: 'ε',
 
+    # Funciones
+    101: 'cos', 102: 'tan', 103: 'exp', 104: 'log', 105: 'log10',
+    106: 'sqrt', 107: 'int', 108: 'abs', 109: 'sin',
+
     # Palabras reservadas
     304: 'if', 301: 'else', 302: 'while', 303: 'print',
 
@@ -30,16 +34,21 @@ mapa_inverso = {
 
     0: '$'
 }
-
 palabras_reservadas = {
     "if": 304,
     "else": 301,
     "while": 302,
     "print": 303,
-    "for": 305,  # si decides agregarlo luego
+    "for": 305,
     "sin": 109, "cos": 101, "tan": 102,
-    "log": 104, "sqrt": 106
+    "exp": 103, "log": 104,
+    "log10": 105, "sqrt": 106, "int": 107,
+    "abs": 108
 }
+
+
+
+
 
 def Hock_5_desde_ventana(cadena=None):
     afds = cargar_afds("Almacen/AFD_Hocks.json")
