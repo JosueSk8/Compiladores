@@ -1,8 +1,18 @@
+import math
+
 class GeneradorInstruccionesPilaHoc5:
     def __init__(self, simbolos):
         self.simbolos = simbolos
         self.codigo = []
         self.etiqueta_counter = 0
+        self.funciones = {
+            'sin': 'sin', 'cos': 'cos', 'atan': 'atan', 'exp': 'exp',
+            'log': 'log', 'log10': 'log10', 'sqrt': 'sqrt', 'int': 'int', 'abs': 'abs'
+        }
+        self.constantes = {
+            'PI': math.pi, 'EULER': math.e, 'GAMMA': 0.57721,
+            'DEG': 57.295779, 'PHI': 1.618033
+        }
 
     def nueva_etiqueta(self):
         etq = f"L{self.etiqueta_counter}"
@@ -19,7 +29,7 @@ class GeneradorInstruccionesPilaHoc5:
         tipo = nodo["nodo"]
         hijos = nodo.get("hijos", [])
 
-        if tipo == "Ep" or tipo == "lista":
+        if tipo in ("Ep", "lista"):
             for hijo in hijos:
                 self.generar_codigo(hijo)
 
@@ -27,6 +37,32 @@ class GeneradorInstruccionesPilaHoc5:
             if len(hijos) >= 3 and hijos[0]["nodo"] == "id" and hijos[1]["nodo"] == "=":
                 var = hijos[0]["valor"]
                 self.generar_expresion(hijos[2])
+                self.codigo.append(("varpush", var))
+                self.codigo.append(("assign",))
+
+            elif len(hijos) == 3 and hijos[1]["nodo"] == "++":
+                var = hijos[0]["valor"]
+                self.codigo.append(("varpush", var))
+                self.codigo.append(("constpush", 1.0))
+                self.codigo.append(("add",))
+                self.codigo.append(("varpush", var))
+                self.codigo.append(("assign",))
+
+            elif len(hijos) == 3 and hijos[1]["nodo"] == "--":
+                var = hijos[0]["valor"]
+                self.codigo.append(("varpush", var))
+                self.codigo.append(("constpush", 1.0))
+                self.codigo.append(("sub",))
+                self.codigo.append(("varpush", var))
+                self.codigo.append(("assign",))
+
+            elif len(hijos) == 3 and hijos[1]["nodo"] in ('+=', '-=', '*=', '/='):
+                op = hijos[1]["nodo"]
+                var = hijos[0]["valor"]
+                self.codigo.append(("varpush", var))
+                self.generar_expresion(hijos[2])
+                opmap = {'+=': 'add', '-=': 'sub', '*=': 'mul', '/=': 'div'}
+                self.codigo.append((opmap[op],))
                 self.codigo.append(("varpush", var))
                 self.codigo.append(("assign",))
 
@@ -40,27 +76,25 @@ class GeneradorInstruccionesPilaHoc5:
             elif hijos[0]["nodo"] == "while":
                 self.generar_while(hijos)
 
-            elif hijos[0]["nodo"] == "for":
-                self.generar_for(hijos)
-
         elif tipo == "bloque":
-            self.generar_codigo(hijos[1])  # hijos = [{, lista, }]
+            self.generar_codigo(hijos[1])
 
     def generar_if(self, hijos):
         etq_else = self.nueva_etiqueta()
         etq_fin = self.nueva_etiqueta()
 
-        self.generar_expresion(hijos[2])  # expr
+        self.generar_expresion(hijos[2])
         self.codigo.append(("jump_false", etq_else))
-
-        self.generar_codigo(hijos[4])  # bloque del if
-
+        self.generar_codigo(hijos[4])
         self.codigo.append(("jump", etq_fin))
         self.codigo.append(("label", etq_else))
 
         if len(hijos) > 5:
-            # hijos[5] = elseParte → hijos[1] es el bloque
-            self.generar_codigo(hijos[5]["hijos"][1])
+            parte_else = hijos[5]
+            if isinstance(parte_else, dict):
+                hijos_else = parte_else.get("hijos", [])
+                if len(hijos_else) >= 2:
+                    self.generar_codigo(hijos_else[1])
 
         self.codigo.append(("label", etq_fin))
 
@@ -69,30 +103,11 @@ class GeneradorInstruccionesPilaHoc5:
         etq_salida = self.nueva_etiqueta()
 
         self.codigo.append(("label", etq_inicio))
-        self.generar_expresion(hijos[2])  # expr
+        self.generar_expresion(hijos[2])
         self.codigo.append(("jump_false", etq_salida))
-        self.generar_codigo(hijos[4])  # bloque
+        self.generar_codigo(hijos[4])
         self.codigo.append(("jump", etq_inicio))
         self.codigo.append(("label", etq_salida))
-
-    def generar_for(self, hijos):
-        # hijos = ['for', '(', inst, ';', expr, ';', inst, ')', bloque]
-        ini = hijos[2]
-        condicion = hijos[4]
-        incremento = hijos[6]
-        bloque = hijos[8]
-
-        etq_inicio = self.nueva_etiqueta()
-        etq_fin = self.nueva_etiqueta()
-
-        self.generar_codigo(ini)            # Inicialización
-        self.codigo.append(("label", etq_inicio))
-        self.generar_expresion(condicion)   # Condición
-        self.codigo.append(("jump_false", etq_fin))
-        self.generar_codigo(bloque)         # Cuerpo
-        self.generar_codigo(incremento)     # Incremento
-        self.codigo.append(("jump", etq_inicio))
-        self.codigo.append(("label", etq_fin))
 
     def generar_expresion(self, nodo):
         tipo = nodo["nodo"]
@@ -106,7 +121,7 @@ class GeneradorInstruccionesPilaHoc5:
                 self.generar_expresion(hijos[2])
                 op = hijos[1]["valor"]
                 self.op_to_instr(op)
-            elif len(hijos) == 2:  # negación: ! expr
+            elif len(hijos) == 2:
                 self.generar_expresion(hijos[1])
                 self.codigo.append(("not",))
 
@@ -114,25 +129,21 @@ class GeneradorInstruccionesPilaHoc5:
             self.codigo.append(("constpush", float(nodo["valor"])))
         elif tipo == "id":
             self.codigo.append(("varpush", nodo["valor"]))
-        elif tipo == "(":
-            self.generar_expresion(hijos[1])  # ( expr )
+        elif tipo == "(" and len(hijos) == 3:
+            self.generar_expresion(hijos[1])
+        elif tipo in self.funciones:
+            self.generar_expresion(hijos[2])  # función ( expr )
+            self.codigo.append((tipo,))
+        elif tipo in self.constantes:
+            self.codigo.append(("constpush", self.constantes[tipo]))
 
     def op_to_instr(self, op):
         mapa_ops = {
-            '+': 'add',
-            '-': 'sub',
-            '*': 'mul',
-            '/': 'div',
-            '>': 'gt',
-            '<': 'lt',
-            '>=': 'ge',
-            '<=': 'le',
-            '==': 'eq',
-            '!=': 'ne',
-            '&&': 'and',
-            '!!': 'or',
+            '+': 'add', '-': 'sub', '*': 'mul', '/': 'div',
+            '>': 'gt', '<': 'lt', '>=': 'ge', '<=': 'le',
+            '==': 'eq', '!=': 'ne', '&&': 'and', '!!': 'or'
         }
         if op in mapa_ops:
             self.codigo.append((mapa_ops[op],))
         else:
-            self.codigo.append((op,))
+            raise RuntimeError(f"Operador desconocido: {op}")

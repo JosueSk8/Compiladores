@@ -1,17 +1,46 @@
+from DescensoRecursivo.DescensoFunciones import DescensoFuncionesPostfija
+
+def corregir_tokens_hoc5(tokens, palabras_reservadas):
+    constantes = DescensoFuncionesPostfija([]).constantes
+
+    # Elimina tabulaciones
+    tokens[:] = [t for t in tokens if t.token != 240]
+
+    for lex in tokens:
+        texto = lex.lexema.strip()
+        lower = texto.lower()
+        upper = texto.upper()
+
+        # Palabras reservadas como 'if', 'print', etc.
+        if lower in palabras_reservadas:
+            lex.token = palabras_reservadas[lower]
+
+        # Constantes matemáticas como PI, EULER, etc.
+        elif upper in constantes:
+            lex.token = 210  # 'num'
+
+        # Si es identificador y no es reservada
+        elif lex.token == 220 and lower not in palabras_reservadas:
+            lex.token = 220
+
+        # Si es un número mal detectado
+        elif texto.replace('.', '', 1).isdigit():
+            lex.token = 210
+
+
 class EvaluadorHoc5:
     def __init__(self, instrucciones):
         self.instrucciones = instrucciones
         self.variables = {}
         self.etiquetas = {}
-        self.pc = 0  # contador de programa
+        self.pc = 0
 
     def ejecutar(self):
-        # Primera pasada para registrar etiquetas
+        # Registrar etiquetas
         for i, instruccion in enumerate(self.instrucciones):
             if instruccion[0] == "label":
                 self.etiquetas[instruccion[1]] = i
 
-        # Segunda pasada: ejecución
         self.pc = 0
         while self.pc < len(self.instrucciones):
             instruccion = self.instrucciones[self.pc]
@@ -36,12 +65,11 @@ class EvaluadorHoc5:
                 continue
 
             elif tipo == "label":
-                pass  # ya fueron procesadas antes
+                pass
 
             self.pc += 1
 
     def obtener_valor(self, operando):
-        # Operando puede ser variable, número o temporal
         if isinstance(operando, (int, float)):
             return operando
         if operando in self.variables:
@@ -49,42 +77,9 @@ class EvaluadorHoc5:
         try:
             return float(operando)
         except ValueError:
-            return 0  # Por defecto si no se reconoce
+            return 0
 
     def mostrar_variables(self):
-        print("\n📦 Variables actuales:")
+        print("\n\U0001F4E6 Variables actuales:")
         for k, v in self.variables.items():
             print(f"{k} = {v}")
-
-from DescensoRecursivo.DescensoFunciones import DescensoFuncionesPostfija
-
-def corregir_tokens_hoc5(tokens, palabras_reservadas):
-    constantes = DescensoFuncionesPostfija([]).constantes
-
-    tokens[:] = [t for t in tokens if t.token != 240]
-
-    for lex in tokens:
-        texto = lex.lexema.strip()
-        lower = texto.lower()
-        upper = texto.upper()
-
-        #  Palabras reservadas (if, else, while, print, for, funciones...)
-        if lower in palabras_reservadas:
-            lex.token = palabras_reservadas[lower]
-
-        #  Constantes matemáticas (PI, EULER...) se reconocen como 'num' (token 210)
-        elif upper in constantes:
-            lex.token = 210
-
-        # ⚠ Si ya fue reconocido correctamente por el AFD, no lo cambies
-
-        #  Si sigue siendo alfabético y no está en reservadas, es id
-        elif lex.token == 220 and lower not in palabras_reservadas:
-            lex.token = 220
-
-        #  Si es un número entero o decimal mal detectado, lo corregimos a 210
-        elif texto.replace('.', '', 1).isdigit():
-            lex.token = 210
-
-
-
