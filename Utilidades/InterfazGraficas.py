@@ -21,7 +21,7 @@ def mostrar_interfaz():
     ventana.title("Ingresar cadena sigma")
     ventana.geometry("800x500")
 
-    etiqueta = tk.Label(ventana, text="Ingrese una cadena sigma (gramática):", font=("Arial", 14))
+    etiqueta = tk.Label(ventana, text="Ingrese una cadena sigma :", font=("Arial", 14))
     etiqueta.pack(pady=10)
 
     entrada_texto = tk.Text(ventana, height=18, width=90, font=("Consolas", 12), wrap=tk.WORD)

@@ -1,3 +1,4 @@
+
 import tkinter as tk
 from tkinter import messagebox
 from os import system
@@ -38,7 +39,10 @@ def Hock_3_desde_ventana(cadena=None, salida_text=None):
 
     print("\n📟 Análisis de la entrada:\n")
     instrucciones = re.findall(r'[^;]+;', cadena)
-    consultadas = []
+
+    if salida_text:
+        salida_text.configure(state='normal')
+        salida_text.delete("1.0", tk.END)
 
     for linea in instrucciones:
         linea = linea.strip()
@@ -67,6 +71,8 @@ def Hock_3_desde_ventana(cadena=None, salida_text=None):
             print("❌ Error sintáctico.")
             continue
 
+        resultado_linea = ""
+
         if len(tokens) >= 4 and tokens[0].token == 120 and tokens[1].token == 80:
             var = tokens[0].lexema
             expr_tokens = tokens[2:-1]
@@ -82,11 +88,12 @@ def Hock_3_desde_ventana(cadena=None, salida_text=None):
 
         elif len(tokens) == 2 and tokens[0].token == 120 and tokens[1].token == 140:
             var = tokens[0].lexema
-            consultadas.append(var)
             if var in variables:
                 print(f"📌 {var} = {variables[var]}")
+                resultado_linea += f"{var} = {variables[var]}\n"
             else:
                 print(f"⚠️ Variable '{var}' no declarada.")
+                resultado_linea += f"⚠️ Variable '{var}' no declarada.\n"
 
         elif len(tokens) == 3 and tokens[2].token == 140:
             if tokens[0].token == 120 and tokens[1].token in (90, 100):
@@ -96,8 +103,6 @@ def Hock_3_desde_ventana(cadena=None, salida_text=None):
                 if postfija:
                     evaluar_postfija(postfija, variables)
                     print(f"✅ Modificada: {tokens[0].lexema}")
-                else:
-                    print("❌ Error en instrucción unitaria.")
             elif tokens[0].token in (90, 100) and tokens[1].token == 120:
                 parser = DescensoFuncionesPostfija(tokens[:2])
                 postfija = parser.analizar()
@@ -105,8 +110,6 @@ def Hock_3_desde_ventana(cadena=None, salida_text=None):
                 if postfija:
                     evaluar_postfija(postfija, variables)
                     print(f"✅ Modificada: {tokens[1].lexema}")
-                else:
-                    print("❌ Error en instrucción unitaria.")
 
         else:
             parser = DescensoFuncionesPostfija(tokens)
@@ -118,19 +121,12 @@ def Hock_3_desde_ventana(cadena=None, salida_text=None):
             else:
                 print("❌ Error sintáctico al evaluar expresión.")
 
-    if salida_text:
-        salida_text.configure(state='normal')
-        salida_text.delete("1.0", tk.END)
-        salida = ""
-        if consultadas:
+        if salida_text and resultado_linea:
+            salida_text.insert(tk.END, resultado_linea)
 
-            for var in consultadas:
-                if var in variables:
-                    salida += f"{var} = {variables[var]}\n"
-                else:
-                    salida += f"⚠️ Variable '{var}' no declarada.\n"
-        salida_text.insert(tk.END, salida.strip())
+    if salida_text:
         salida_text.configure(state='disabled')
+
 
 def Hoc3():
     def analizar_desde_textbox():
